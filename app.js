@@ -3,10 +3,14 @@
 
 const http = require("node:http");
 const fs = require("node:fs");
+const crypto = require("node:crypto");
 const path = require("node:path");
 
 const PORT = Number.parseInt(process.env.PORT || "3000", 10);
 const PUBLIC_DIR = path.join(__dirname, "public");
+const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(__dirname, "data");
+const USERS_FILE = path.join(DATA_DIR, "users.json");
+const STARTING_BALANCE = 1250;
 const BOT_TOKEN = String(
   process.env.BOT_TOKEN ||
   process.env.API_TOKEN ||
@@ -164,6 +168,203 @@ function getWebhookConfig() {
 const webhookConfig = getWebhookConfig();
 const webhookPath = webhookConfig ? webhookConfig.pathname : "/webhook";
 
+
+function sendJson(response, statusCode, payload) {
+  const body = Buffer.from(JSON.stringify(payload));
+  response.writeHead(statusCode, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": body.length,
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+  });
+  response.end(body);
+}
+
+function verifyTelegramInitData(initData) {
+  if (!BOT_TOKEN || typeof initData !== "string" || !initData || initData.length > 10000) {
+    return null;
+  }
+
+  try {
+    const params = new URLSearchParams(initData);
+    const receivedHash = params.get("hash");
+    const authDate = Number(params.get("auth_date"));
+    const userText = params.get("user");
+
+    if (!receivedHash || !/^[a-f0-9]{64}$/i.test(receivedHash) || !Number.isFinite(authDate) || !userText) {
+      return null;
+    }
+
+    const nowSeconds = Math.floor(Date.now() / 1000);
+    if (authDate > nowSeconds + 60 || nowSeconds - authDate > 24 * 60 * 60) {
+      return null;
+    }
+
+    params.delete("hash");
+    params.delete("signature");
+    const dataCheckString = [...params.entries()]
+      .sort(([left], [right]) => left.localeCompare(right))
+      .map(([key, value]) => key + "=" + value)
+      .join("\n");
+
+    const secretKey = crypto.createHmac("sha256", "WebAppData").update(BOT_TOKEN).digest();
+    const calculatedHash = crypto.createHmac("sha256", secretKey).update(dataCheckString).digest();
+    const suppliedHash = Buffer.from(receivedHash, "hex");
+
+    if (suppliedHash.length !== calculatedHash.length || !crypto.timingSafeEqual(suppliedHash, calculatedHash)) {
+      return null;
+    }
+
+    const user = JSON.parse(userText);
+    if (!user || !Number.isSafeInteger(Number(user.id)) || Number(user.id) <= 0 || user.is_bot) {
+      return null;
+    }
+
+    return {
+      id: String(user.id),
+      firstName: String(user.first_name || "Игрок").slice(0, 64),
+      lastName: String(user.last_name || "").slice(0, 64),
+      username: String(user.username || "").slice(0, 64),
+      languageCode: String(user.language_code || "").slice(0, 16),
+      photoUrl: typeof user.photo_url === "string" && user.photo_url.startsWith("https://")
+        ? user.photo_url.slice(0, 1000)
+        : ""
+    };
+  } catch (error) {
+    return null;
+  }
+}
+
+async function readUsersDatabase() {
+  try {
+    const raw = await fs.promises.readFile(USERS_FILE, "utf8");
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed.users !== "object" || Array.isArray(parsed.users)) {
+      throw new Error("Invalid users database format");
+    }
+    return parsed;
+  } catch (error) {
+    if (error.code === "ENOENT") return { users: {} };
+    throw error;
+  }
+}
+
+async function writeUsersDatabase(database) {
+  await fs.promises.mkdir(DATA_DIR, { recursive: true });
+  const temporaryFile = USERS_FILE + ".tmp";
+  await fs.promises.writeFile(temporaryFile, JSON.stringify(database, null, 2), "utf8");
+  await fs.promises.rename(temporaryFile, USERS_FILE);
+}
+
+let userDatabaseQueue = Promise.resolve();
+
+function getOrCreateUser(telegramUser) {
+  const operation = userDatabaseQueue.then(async () => {
+    const database = await readUsersDatabase();
+    const now = new Date().toISOString();
+    const existing = database.users[telegramUser.id];
+    let user;
+    let changed = false;
+
+    if (!existing) {
+      user = {
+        id: telegramUser.id,
+        firstName: telegramUser.firstName,
+        lastName: telegramUser.lastName,
+        username: telegramUser.username,
+        languageCode: telegramUser.languageCode,
+        photoUrl: telegramUser.photoUrl,
+        balance: STARTING_BALANCE,
+        totalWon: 0,
+        totalLost: 0,
+        gamesPlayed: 0,
+        biggestWin: 0,
+        maxMultiplier: 0,
+        maxBalance: STARTING_BALANCE,
+        createdAt: now,
+        updatedAt: now,
+        lastActiveAt: now
+      };
+      database.users[telegramUser.id] = user;
+      changed = true;
+    } else {
+      user = existing;
+      const profileFields = ["firstName", "lastName", "username", "languageCode", "photoUrl"];
+      for (const field of profileFields) {
+        if (user[field] !== telegramUser[field]) {
+          user[field] = telegramUser[field];
+          changed = true;
+        }
+      }
+
+      const numericDefaults = {
+        balance: STARTING_BALANCE,
+        totalWon: 0,
+        totalLost: 0,
+        gamesPlayed: 0,
+        biggestWin: 0,
+        maxMultiplier: 0,
+        maxBalance: Number(user.balance) || STARTING_BALANCE
+      };
+      for (const [field, fallback] of Object.entries(numericDefaults)) {
+        if (!Number.isFinite(Number(user[field]))) {
+          user[field] = fallback;
+          changed = true;
+        }
+      }
+      user.lastActiveAt = now;
+      user.updatedAt = now;
+      changed = true;
+    }
+
+    if (changed) await writeUsersDatabase(database);
+    return user;
+  });
+
+  userDatabaseQueue = operation.catch((error) => {
+    console.error("Не удалось обновить базу пользователей:", error.message);
+  });
+  return operation;
+}
+
+function publicProfile(user) {
+  return {
+    id: user.id,
+    firstName: user.firstName,
+    lastName: user.lastName,
+    username: user.username,
+    photoUrl: user.photoUrl,
+    balance: Number(user.balance) || 0,
+    totalWon: Number(user.totalWon) || 0,
+    totalLost: Number(user.totalLost) || 0,
+    gamesPlayed: Number(user.gamesPlayed) || 0,
+    biggestWin: Number(user.biggestWin) || 0,
+    maxMultiplier: Number(user.maxMultiplier) || 0,
+    maxBalance: Number(user.maxBalance) || 0,
+    createdAt: user.createdAt
+  };
+}
+
+async function getLeaderboard(currentUserId, limit) {
+  await userDatabaseQueue;
+  const database = await readUsersDatabase();
+  const players = Object.values(database.users)
+    .map((user) => ({
+      id: String(user.id),
+      firstName: String(user.firstName || "Игрок"),
+      username: String(user.username || ""),
+      balance: Number(user.balance) || 0
+    }))
+    .sort((left, right) => right.balance - left.balance || left.id.localeCompare(right.id));
+
+  const rank = players.findIndex((player) => player.id === String(currentUserId));
+  return {
+    players: players.slice(0, limit),
+    totalPlayers: players.length,
+    currentUserRank: rank >= 0 ? rank + 1 : null
+  };
+}
+
 function sendText(response, statusCode, text, contentType) {
   const body = Buffer.from(text);
   response.writeHead(statusCode, {
@@ -252,6 +453,37 @@ const server = http.createServer(async (request, response) => {
       ok: true,
       service: "botovskiy-mini-app"
     }), "application/json; charset=utf-8");
+    return;
+  }
+
+  if (pathname === "/api/me" || pathname === "/api/leaderboard") {
+    if (request.method !== "GET") {
+      sendJson(response, 405, { error: "Method Not Allowed" });
+      return;
+    }
+
+    const telegramUser = verifyTelegramInitData(request.headers["x-telegram-init-data"]);
+    if (!telegramUser) {
+      sendJson(response, 401, { error: "Откройте приложение через Telegram, чтобы загрузить профиль." });
+      return;
+    }
+
+    try {
+      const user = await getOrCreateUser(telegramUser);
+
+      if (pathname === "/api/me") {
+        sendJson(response, 200, { user: publicProfile(user) });
+        return;
+      }
+
+      const requestedLimit = Number.parseInt(requestUrl.searchParams.get("limit") || "50", 10);
+      const limit = Number.isFinite(requestedLimit) ? Math.min(100, Math.max(1, requestedLimit)) : 50;
+      const leaderboard = await getLeaderboard(user.id, limit);
+      sendJson(response, 200, leaderboard);
+    } catch (error) {
+      console.error("Ошибка API профиля/рейтинга:", error.message);
+      sendJson(response, 500, { error: "Не удалось загрузить данные. Попробуйте позже." });
+    }
     return;
   }
 

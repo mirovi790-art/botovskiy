@@ -1,0 +1,3 @@
+# User account data is stored on the BotHost server, not in Git.
+/data/
+*.tmp
