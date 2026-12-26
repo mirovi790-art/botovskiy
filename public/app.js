@@ -378,7 +378,22 @@
     button.addEventListener("click", () => selectWheelMode(button.dataset.wheelMode));
   });
 
-  function showGamesCatalog() {\n    const catalog = document.getElementById("games-catalog");\n    const room = document.getElementById("wheel-room");\n    if (catalog) catalog.hidden = false;\n    if (room) room.hidden = true;\n  }\n\n  function openWheelRoom(mode) {\n    const catalog = document.getElementById("games-catalog");\n    const room = document.getElementById("wheel-room");\n    if (catalog) catalog.hidden = true;\n    if (room) room.hidden = false;\n    selectWheelMode(mode);\n    loadWheelState();\n    window.scrollTo({ top: 0, behavior: "smooth" });\n  }\n\n  document.querySelectorAll("[data-open-wheel]").forEach((card) => {\n    card.addEventListener("click", () => openWheelRoom(card.dataset.openWheel));\n  });\n\n  document.getElementById("wheel-back")?.addEventListener("click", showGamesCatalog);
+  function showGamesCatalog() {
+    const catalog = document.getElementById("games-catalog");
+    const room = document.getElementById("wheel-room");
+    if (catalog) catalog.hidden = false;
+    if (room) room.hidden = true;
+  }
+
+  function openWheelRoom(mode) {
+    const catalog = document.getElementById("games-catalog");
+    const room = document.getElementById("wheel-room");
+    if (catalog) catalog.hidden = true;
+    if (room) room.hidden = false;
+    selectWheelMode(mode);
+    loadWheelState();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }\n\n  document.querySelectorAll("[data-open-wheel]").forEach((card) => {\n    card.addEventListener("click", () => openWheelRoom(card.dataset.openWheel));\n  });\n\n  document.getElementById("wheel-back")?.addEventListener("click", showGamesCatalog);
 
   document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-bet-type]");
