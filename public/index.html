@@ -99,6 +99,51 @@
         </section>
       
         </section>
+        <section class="page-view page-view--games" data-view="Игры" hidden>
+          <div class="page-heading game-heading">
+            <span class="section-kicker">HOLLOW CAZ • ROULETTE CLUB</span>
+            <h1>Рулетка</h1>
+            <p>Выбери режим и испытай удачу</p>
+          </div>
+          <div class="wheel-mode-switch" role="group" aria-label="Режим рулетки">
+            <button type="button" class="wheel-mode is-active" data-wheel-mode="Wheel">Wheel <small>Классика</small></button>
+            <button type="button" class="wheel-mode" data-wheel-mode="Wheel+">Wheel+ <small>Множители до ×500</small></button>
+          </div>
+          <div class="wheel-game-card">
+            <div class="wheel-topline"><span class="wheel-round-label">РАУНД <strong id="wheel-round">—</strong></span><span class="wheel-live"><i></i> ИГРА</span></div>
+            <div class="wheel-specials" id="wheel-specials" aria-label="Особые множители">
+              <span class="wheel-special-placeholder">В Wheel+ три числа получают особые множители</span>
+            </div>
+            <div class="wheel-stage">
+              <div class="wheel-pointer"></div>
+              <div class="wheel-disc" id="wheel-disc"><div class="wheel-numbers" id="wheel-numbers"></div><div class="wheel-hub"><span>H</span><small>CAZ</small></div></div>
+              <div class="wheel-ball" id="wheel-ball"></div>
+            </div>
+            <div class="wheel-result" id="wheel-result" aria-live="polite"><span>ПОСЛЕДНИЙ РЕЗУЛЬТАТ</span><strong>—</strong><small>Сделай ставку и запусти колесо</small></div>
+            <div class="wheel-history" id="wheel-history"><span>История:</span><div class="wheel-history-items">—</div></div>
+          </div>
+          <div class="wheel-bet-card">
+            <div class="wheel-bet-header"><div><span class="section-kicker">ТВОЯ СТАВКА</span><h2>Выбери числа</h2></div><div class="wheel-balance">Баланс <strong id="wheel-balance">—</strong></div></div>
+            <div class="wheel-bet-categories">
+              <button type="button" data-bet-type="color" data-bet-value="red" class="bet-chip bet-red">Красное <b>×2</b></button>
+              <button type="button" data-bet-type="color" data-bet-value="black" class="bet-chip bet-black">Чёрное <b>×2</b></button>
+              <button type="button" data-bet-type="parity" data-bet-value="even" class="bet-chip">Чёт <b>×2</b></button>
+              <button type="button" data-bet-type="parity" data-bet-value="odd" class="bet-chip">Нечёт <b>×2</b></button>
+              <button type="button" data-bet-type="range" data-bet-value="low" class="bet-chip">1–18 <b>×2</b></button>
+              <button type="button" data-bet-type="range" data-bet-value="high" class="bet-chip">19–36 <b>×2</b></button>
+            </div>
+            <div class="wheel-dozens">
+              <button type="button" data-bet-type="dozen" data-bet-value="1" class="bet-chip">1–12 <b>×3</b></button>
+              <button type="button" data-bet-type="dozen" data-bet-value="2" class="bet-chip">13–24 <b>×3</b></button>
+              <button type="button" data-bet-type="dozen" data-bet-value="3" class="bet-chip">25–36 <b>×3</b></button>
+            </div>
+            <div class="wheel-number-grid" id="wheel-number-grid"></div>
+            <div class="wheel-selected" id="wheel-selected">Выбери одно или несколько полей ставки</div>
+            <div class="wheel-stake-row"><label for="wheel-stake">Ставка на выбранное поле</label><div class="wheel-stake-controls"><button type="button" id="wheel-stake-minus" aria-label="Уменьшить ставку">−</button><input id="wheel-stake" type="number" min="1" step="1" value="10" inputmode="numeric"><button type="button" id="wheel-stake-plus" aria-label="Увеличить ставку">+</button></div></div>
+            <div class="wheel-actions"><button type="button" class="wheel-clear" id="wheel-clear">Очистить</button><button type="button" class="wheel-spin" id="wheel-spin">Крутить колесо <span>↗</span></button></div>
+            <p class="wheel-rules-note">Выплаты указаны с учётом ставки. Все монеты Hollow Caz виртуальные.</p>
+          </div>
+        </section>
         <section class="page-view page-view--rating" data-view="Рейтинг" hidden>
           <div class="page-heading">
             <span class="section-kicker">HOLLOW CAZ COMMUNITY</span>
