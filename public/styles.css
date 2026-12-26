@@ -912,7 +912,7 @@ button { font: inherit; }
   }
 
   .game-art {
-    inset-bottom: 39px;
+    inset: 0 0 39px;
   }
 
   .game-card-footer {
@@ -933,5 +933,140 @@ button { font: inherit; }
 
   .bottom-nav {
     min-height: 66px;
+  }
+}
+
+
+/* Alignment fixes for SVG mascot, game art and bottom navigation. */
+.mascot-machine {
+  width: auto;
+  height: 94%;
+  max-width: none;
+  right: 3px;
+  bottom: 1px;
+}
+
+.game-art--slots svg {
+  width: auto;
+  height: 88%;
+  max-width: 82%;
+  max-height: 100%;
+}
+
+.game-art--cards .playing-card--back {
+  left: calc(50% - 22px);
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+}
+
+.game-art--cards .playing-card--front {
+  left: calc(50% + 23px);
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(13deg);
+}
+
+.game-card {
+  isolation: isolate;
+}
+
+.game-card-footer {
+  flex: 0 0 auto;
+}
+
+.game-title {
+  line-height: 1.15;
+  display: block;
+}
+
+.game-arrow {
+  line-height: 1;
+  padding-bottom: 2px;
+}
+
+.balance-copy {
+  align-content: center;
+}
+
+.balance-label {
+  line-height: 1.2;
+}
+
+.balance-value {
+  display: block;
+  line-height: 1.08;
+}
+
+.bottom-nav svg {
+  width: 23px;
+  height: 23px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-icon {
+  height: 27px;
+  display: grid;
+  place-items: center;
+}
+
+@media (max-height: 760px) {
+  .mascot-machine {
+    height: 94%;
+    width: auto;
+    right: 3px;
+    bottom: 1px;
+  }
+
+  .game-art--slots svg {
+    height: 86%;
+    max-width: 82%;
+  }
+
+  .playing-card {
+    width: 52px;
+    height: 70px;
+    padding: 6px;
+  }
+
+  .playing-card--front b {
+    font-size: 13px;
+  }
+
+  .playing-card--front span {
+    font-size: 31px;
+  }
+
+  .game-die {
+    font-size: 27px;
+  }
+}
+
+@media (max-width: 380px) {
+  .mascot-machine {
+    height: 94%;
+    width: auto;
+    right: 1px;
+  }
+
+  .game-art--slots svg {
+    height: 84%;
+  }
+
+  .playing-card {
+    width: 48px;
+    height: 66px;
+    padding: 5px;
+  }
+
+  .playing-card--front b {
+    font-size: 12px;
+  }
+
+  .playing-card--front span {
+    font-size: 29px;
   }
 }
