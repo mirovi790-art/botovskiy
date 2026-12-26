@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800;900;1000&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=13" />
+    <link rel="stylesheet" href="./styles.css?v=14" />
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="./app.js?v=13" defer></script>
+    <script src="./app.js?v=14" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -108,28 +108,22 @@
             </div>
             <div class="games-catalog-grid">
               <button type="button" class="catalog-game-card catalog-game-card--wheel" data-open-wheel="Wheel">
-                <span class="catalog-game-art" aria-hidden="true"><span class="catalog-wheel-preview"></span></span>
-                <span class="catalog-game-copy"><strong>Wheel</strong><small>Классическая рулетка • 0–36</small></span>
-                <span class="catalog-game-arrow" aria-hidden="true">›</span>
+                <span class="catalog-game-art" aria-hidden="true"><span class="catalog-wheel-preview"><i></i></span><b class="catalog-game-tag">0–36</b></span>
+                <span class="catalog-game-copy"><strong>Wheel</strong><small>Классическая рулетка</small></span>
               </button>
               <button type="button" class="catalog-game-card catalog-game-card--wheelplus" data-open-wheel="Wheel+">
-                <span class="catalog-game-art" aria-hidden="true"><span class="catalog-wheel-preview catalog-wheel-preview--plus"></span><b>×500</b></span>
-                <span class="catalog-game-copy"><strong>Wheel+</strong><small>Особые множители до ×500</small></span>
-                <span class="catalog-game-arrow" aria-hidden="true">›</span>
+                <span class="catalog-game-art" aria-hidden="true"><span class="catalog-wheel-preview catalog-wheel-preview--plus"><i></i></span><b class="catalog-game-tag">×500</b></span>
+                <span class="catalog-game-copy"><strong>Wheel+</strong><small>Рулетка с множителями</small></span>
               </button>
             </div>
             <div class="catalog-coming-soon"><span>✦</span><div><strong>Новые игры уже в пути</strong><small>Добавим их в каталог следующими обновлениями</small></div></div>
           </div>
-          <div id="wheel-room" hidden>
+          <div id="wheel-room" data-active-mode="Wheel" hidden>
           <button type="button" class="wheel-back" id="wheel-back">← Ко всем играм</button>
-          <div class="page-heading game-heading">
+          <div class="page-heading game-heading wheel-heading">
             <span class="section-kicker">HOLLOW CAZ • ROULETTE CLUB</span>
-            <h1>Рулетка</h1>
-            <p>Выбери режим и испытай удачу</p>
-          </div>
-          <div class="wheel-mode-switch" role="group" aria-label="Режим рулетки">
-            <button type="button" class="wheel-mode is-active" data-wheel-mode="Wheel">Wheel <small>Классика</small></button>
-            <button type="button" class="wheel-mode" data-wheel-mode="Wheel+">Wheel+ <small>Множители до ×500</small></button>
+            <h1 id="wheel-mode-title">Wheel</h1>
+            <p id="wheel-mode-description">Классическая европейская рулетка • 0–36</p>
           </div>
           <div class="wheel-game-card">
             <div class="wheel-topline"><span class="wheel-round-label">РАУНД <strong id="wheel-round">—</strong></span><span class="wheel-live"><i></i> ИГРА</span></div>
@@ -159,7 +153,10 @@
               <button type="button" data-bet-type="dozen" data-bet-value="2" class="bet-chip">13–24 <b>×3</b></button>
               <button type="button" data-bet-type="dozen" data-bet-value="3" class="bet-chip">25–36 <b>×3</b></button>
             </div>
-            <div class="wheel-number-grid" id="wheel-number-grid"></div>
+            <button type="button" class="wheel-number-toggle" id="wheel-number-toggle" aria-expanded="false" aria-controls="wheel-number-grid">
+              <span class="wheel-number-toggle-icon">▦</span><span>Числа 0–36</span><b id="wheel-number-toggle-count">Открыть</b>
+            </button>
+            <div class="wheel-number-grid" id="wheel-number-grid" hidden></div>
             <div class="wheel-selected" id="wheel-selected">Выбери одно или несколько полей ставки</div>
             <div class="wheel-stake-row"><label for="wheel-stake">Ставка на выбранное поле</label><div class="wheel-stake-controls"><button type="button" id="wheel-stake-minus" aria-label="Уменьшить ставку">−</button><input id="wheel-stake" type="number" min="1" step="1" value="10" inputmode="numeric"><button type="button" id="wheel-stake-plus" aria-label="Увеличить ставку">+</button></div></div>
             <div class="wheel-actions"><button type="button" class="wheel-clear" id="wheel-clear">Очистить</button><button type="button" class="wheel-spin" id="wheel-spin">Крутить колесо <span>↗</span></button></div>
