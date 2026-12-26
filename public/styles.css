@@ -1253,3 +1253,101 @@ button { font: inherit; }
 .wheel-pointer { top:-9px; border-left-width:12px; border-right-width:12px; border-top-width:25px; }
 .wheel-ball { z-index:5; width:11px; height:11px; }
 @media(min-width:420px){.catalog-game-card{grid-template-columns:112px minmax(0,1fr) 30px;min-height:120px}.catalog-game-art{width:104px;height:96px}.catalog-wheel-preview{width:82px;height:82px}}
+
+
+/* v14 — Hollow Caz arcade finish: square game tiles, warm casino palette, compact controls */
+.games-catalog-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+.catalog-game-card { position:relative; display:flex; min-width:0; aspect-ratio:1/1; flex-direction:column; justify-content:flex-end; padding:0; overflow:hidden; border:2px solid #ffd66d; border-radius:22px; color:#fff5df; text-align:left; box-shadow:0 4px 0 #9e451f,0 8px 15px rgba(87,37,19,.2),inset 0 0 0 1px rgba(255,255,255,.2); isolation:isolate; transition:transform .16s ease,filter .16s ease; }
+.catalog-game-card:before { content:""; position:absolute; z-index:1; inset:5px; border:1px solid rgba(255,239,182,.3); border-radius:16px; pointer-events:none; }
+.catalog-game-card:active { transform:translateY(2px) scale(.985); filter:brightness(1.05); }
+.catalog-game-card--wheel { background:radial-gradient(circle at 50% 35%,#62d98c 0,#15965e 40%,#07523b 100%); }
+.catalog-game-card--wheelplus { background:radial-gradient(circle at 50% 35%,#76c5ff 0,#3478dc 43%,#252b83 100%); }
+.catalog-game-art { position:absolute; inset:0 0 45px; display:grid; place-items:center; overflow:hidden; border:0; border-radius:0; background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%); }
+.catalog-wheel-preview { position:relative; display:block; width:clamp(92px,28vw,132px); aspect-ratio:1; border:7px solid #ffdc7d; border-radius:50%; background:conic-gradient(#176b4d 0deg 9.73deg,#b63843 9.73deg 19.46deg,#25232b 19.46deg 29.19deg,#b63843 29.19deg 38.92deg,#25232b 38.92deg 48.65deg,#b63843 48.65deg 58.38deg,#25232b 58.38deg 68.11deg,#b63843 68.11deg 77.84deg,#25232b 77.84deg 87.57deg,#b63843 87.57deg 97.3deg,#25232b 97.3deg 107.03deg,#b63843 107.03deg 116.76deg,#25232b 116.76deg 126.49deg,#b63843 126.49deg 136.22deg,#25232b 136.22deg 145.95deg,#b63843 145.95deg 155.68deg,#25232b 155.68deg 165.41deg,#b63843 165.41deg 175.14deg,#25232b 175.14deg 184.87deg,#b63843 184.87deg 194.6deg,#25232b 194.6deg 204.33deg,#b63843 204.33deg 214.06deg,#25232b 214.06deg 223.79deg,#b63843 223.79deg 233.52deg,#25232b 233.52deg 243.25deg,#b63843 243.25deg 252.98deg,#25232b 252.98deg 262.71deg,#b63843 262.71deg 272.44deg,#25232b 272.44deg 282.17deg,#b63843 282.17deg 291.9deg,#25232b 291.9deg 301.63deg,#b63843 301.63deg 311.36deg,#25232b 311.36deg 321.09deg,#b63843 321.09deg 330.82deg,#25232b 330.82deg 340.55deg,#b63843 340.55deg 350.28deg,#25232b 350.28deg 360deg); box-shadow:0 0 0 3px rgba(255,243,191,.45),0 6px 12px rgba(36,25,16,.3),inset 0 0 0 3px rgba(255,244,197,.5); transform:rotate(-4.86deg); }
+.catalog-wheel-preview:before { content:""; position:absolute; inset:8%; border:1px solid rgba(255,240,184,.65); border-radius:50%; }
+.catalog-wheel-preview:after { content:""; position:absolute; inset:32%; border:4px solid #ffe6a0; border-radius:50%; background:radial-gradient(circle at 35% 25%,#fff0a5,#d17b2c 68%,#79341e); box-shadow:0 2px 5px rgba(0,0,0,.35); }
+.catalog-wheel-preview i { position:absolute; z-index:2; top:-10px; left:calc(50% - 8px); width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:17px solid #fff4c0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+.catalog-wheel-preview--plus { filter:drop-shadow(0 0 8px rgba(255,255,255,.45)); }
+.catalog-game-tag { position:absolute; right:5px; bottom:4px; padding:4px 7px; border:1px solid #fff0a5; border-radius:8px; color:#713a1d; background:linear-gradient(#fff0a1,#ffbe45); font-size:10px; font-weight:1000; box-shadow:0 2px 0 rgba(92,43,20,.4); }
+.catalog-game-copy { position:relative; z-index:2; display:grid; min-height:46px; gap:0; padding:5px 10px 6px; border-top:1px solid rgba(255,235,174,.42); background:linear-gradient(180deg,rgba(75,29,44,.88),rgba(47,17,36,.97)); }
+.catalog-game-copy strong { color:#fff3d8; font:800 clamp(16px,4.5vw,20px)/1.1 "Baloo 2","Nunito",sans-serif; }
+.catalog-game-copy small { color:#f3d9b8; font-size:9px; font-weight:800; line-height:1.2; }
+.catalog-coming-soon { display:flex; align-items:center; gap:10px; padding:12px 14px; border:1.5px dashed rgba(255,235,182,.7); border-radius:17px; color:#fff5df; background:rgba(102,44,22,.18); }
+.catalog-coming-soon>span { color:#fff0a0; font-size:22px; }
+.catalog-coming-soon div { display:grid; gap:2px; }
+.catalog-coming-soon strong { font-size:11px; font-weight:1000; }
+.catalog-coming-soon small { color:#ffe2b7; font-size:9px; font-weight:700; }
+#wheel-room[hidden],#games-catalog[hidden],#wheel-number-grid[hidden] { display:none !important; }
+.wheel-heading { padding:2px 3px 4px; }
+.wheel-heading .section-kicker { color:#fff0b7; }
+.wheel-heading h1 { color:#fff8e6; text-shadow:0 2px 0 rgba(104,48,18,.4); }
+.wheel-heading p { color:#fff0d3; }
+.wheel-back { justify-self:start; min-height:34px; padding:5px 13px; border:1.5px solid #fff0c8; border-radius:999px; color:#71371e; background:linear-gradient(#fff8e8,#ffe4b4); box-shadow:0 3px 0 #b95b20; font-size:10px; font-weight:1000; transition:transform .14s ease,filter .14s ease; }
+.wheel-back:active { transform:translateY(2px); }
+.wheel-game-card,.wheel-bet-card { padding:13px; border:2px solid #ffe1a0; border-radius:21px; color:#63301f; background:linear-gradient(180deg,#fff8e9,#ffe8c5); box-shadow:0 4px 0 #a94a1d,0 8px 16px rgba(91,38,17,.16),inset 0 1px 0 #fff; }
+.wheel-topline,.wheel-bet-header { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.wheel-round-label { color:#9b6749; font-size:9px; font-weight:1000; letter-spacing:.6px; }
+.wheel-round-label strong { color:#73371f; }
+.wheel-live { display:flex; align-items:center; gap:5px; color:#267c4b; font-size:9px; font-weight:1000; letter-spacing:.6px; }
+.wheel-live i { width:7px;height:7px;border-radius:50%;background:#48b66c;box-shadow:0 0 0 3px rgba(72,182,108,.14); }
+.wheel-specials { display:flex; min-height:35px; align-items:center; justify-content:center; gap:6px; margin:8px 0 2px; flex-wrap:wrap; }
+.wheel-special-placeholder { color:#a57958; font-size:9px; font-weight:850; text-align:center; }
+.wheel-multiplier { padding:5px 8px; border:1.5px solid #e8ad42; border-radius:10px; color:#70401e; background:linear-gradient(#fff0a4,#ffd06a); box-shadow:0 2px 0 #c17a2b; font-size:10px; font-weight:1000; }
+.wheel-stage { position:relative; width:min(78vw,310px); max-width:100%; aspect-ratio:1; margin:9px auto 12px; display:grid; place-items:center; isolation:isolate; }
+.wheel-disc { position:relative; width:100%; height:100%; aspect-ratio:1; overflow:hidden; border:9px solid #d88a32; border-radius:50%; background:#26232a; box-shadow:0 0 0 3px #fff0ad,0 0 0 6px #9b4a21,0 7px 15px rgba(63,31,16,.3),inset 0 0 0 3px rgba(255,231,165,.65); transform:rotate(0deg); will-change:transform; }
+.wheel-disc:before { content:""; position:absolute; z-index:1; inset:5%; border:2px solid rgba(255,225,147,.75); border-radius:50%; box-shadow:0 0 0 2px rgba(38,25,24,.35); pointer-events:none; }
+.wheel-disc:after { content:""; position:absolute; z-index:1; inset:19%; border:2px solid rgba(255,224,145,.55); border-radius:50%; pointer-events:none; }
+.wheel-numbers { position:absolute; inset:0; z-index:2; }
+.wheel-pocket { position:absolute; left:50%; top:50%; display:grid; width:20px; height:22px; margin:0; place-items:center; color:#fff9e9; font-size:10px; font-weight:1000; line-height:1; font-variant-numeric:tabular-nums; text-shadow:0 1px 2px rgba(0,0,0,.85); transform:translate(-50%,-50%); }
+.wheel-pocket.is-winning { color:#fff; text-shadow:0 0 5px #fff,0 0 12px #ffe16c; }
+.wheel-hub { position:absolute; z-index:4; left:50%;top:50%;display:grid;width:27%;aspect-ratio:1;place-content:center;border:4px solid #ffe7a0;border-radius:50%;color:#fff1b9;background:radial-gradient(circle at 35% 25%,#c77b36,#8c3d25 64%,#55241e);box-shadow:0 0 0 3px rgba(75,36,23,.7),0 4px 10px rgba(0,0,0,.38),inset 0 1px 4px rgba(255,255,255,.3);text-align:center;transform:translate(-50%,-50%); }
+.wheel-hub span { font:800 28px "Baloo 2",sans-serif; line-height:.85; }
+.wheel-hub small { font-size:7px; font-weight:1000; letter-spacing:1px; }
+.wheel-pointer { position:absolute; z-index:6; top:-8px;left:50%;width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:25px solid #fff1a7;filter:drop-shadow(0 2px 2px rgba(67,30,15,.55));transform:translateX(-50%); }
+.wheel-ball { position:absolute; z-index:5; left:50%;top:5%;width:11px;height:11px;border:1px solid #9a6d4c;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9d4c9 65%,#766c68);box-shadow:0 2px 4px rgba(25,15,12,.55);transform:translate(-50%,-50%); }
+.wheel-result { display:grid; min-height:66px; justify-items:center; align-content:center; gap:1px; border:1.5px solid #f1d29a; border-radius:14px; background:linear-gradient(#fffdf5,#fff0d6); }
+.wheel-result span { color:#a57958; font-size:8px; font-weight:1000; letter-spacing:.8px; }
+.wheel-result strong { color:#743a20; font:800 26px "Baloo 2",sans-serif; line-height:1.1; }
+.wheel-result small { color:#9a6d4c; font-size:9px; font-weight:800; }
+.wheel-result.has-win { border-color:#e5ad45; background:linear-gradient(#fff8d8,#ffe5a7); box-shadow:inset 0 0 16px rgba(255,192,60,.18); }
+.wheel-result.has-win strong { color:#8b4a20; text-shadow:0 0 9px rgba(255,194,61,.38); }
+.wheel-history { display:flex; align-items:center; gap:8px; margin-top:9px; color:#9a6d4c; font-size:9px; font-weight:1000; }
+.wheel-history-items { display:flex; gap:5px; flex-wrap:wrap; }
+.wheel-history-items b { display:grid; width:22px;height:22px;place-items:center;border:1px solid rgba(255,255,255,.45);border-radius:50%;color:white;font-size:9px;box-shadow:0 2px 0 rgba(80,35,18,.2); }
+.wheel-history-items .red { background:#b3313c; }.wheel-history-items .black { background:#28252b; }.wheel-history-items .green { background:#176b4d; }
+.wheel-bet-card { display:grid; gap:10px; }
+.wheel-bet-header h2 { margin:0;color:#71371f;font:800 21px "Baloo 2",sans-serif;line-height:1; }
+.wheel-balance { color:#a57958;font-size:9px;font-weight:900;white-space:nowrap; }
+.wheel-balance strong { color:#71371f;font-size:13px; }
+.wheel-bet-categories,.wheel-dozens { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+.bet-chip { min-width:0;min-height:39px;padding:6px 4px;border:1.5px solid #e8c18a;border-radius:13px;color:#75432a;background:linear-gradient(#fffdf6,#ffedcf);box-shadow:0 2px 0 #d9a66c;font-size:9px;font-weight:1000;transition:transform .14s ease,filter .14s ease,box-shadow .14s ease; }
+.bet-chip b { color:#b16b26;font-size:8px; }
+.bet-chip.bet-red { color:#fff8e9;border-color:#a92d3c;background:linear-gradient(#cf4b54,#a52d38);box-shadow:0 2px 0 #76212e; }
+.bet-chip.bet-black { color:#fff8e9;border-color:#3a3336;background:linear-gradient(#4b4547,#211f24);box-shadow:0 2px 0 #111; }
+.bet-chip.is-selected { border-color:#fff0a8;color:#70401e;background:linear-gradient(#fff0a5,#ffc54e);box-shadow:0 2px 0 #b86a25,inset 0 1px #fff9d6; }
+.bet-chip.is-selected b { color:#875021; }
+.bet-chip:active,.wheel-clear:active,.wheel-spin:active,.wheel-number-toggle:active { transform:translateY(1px);filter:brightness(1.03); }
+.wheel-number-toggle { display:flex; min-height:43px; align-items:center; gap:9px; padding:6px 11px; border:1.5px solid #e8bf83; border-radius:14px; color:#754128; background:linear-gradient(#fffdf6,#ffebc9); box-shadow:0 2px 0 #d9a66c; font-size:11px; font-weight:1000; text-align:left; transition:transform .14s ease,background .14s ease; }
+.wheel-number-toggle-icon { display:grid;width:26px;height:26px;place-items:center;border-radius:9px;color:#fff4d8;background:linear-gradient(#d57b32,#a94c25);font-size:15px; }
+.wheel-number-toggle b { margin-left:auto; color:#ae6a2c; font-size:9px; }
+.wheel-number-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; padding:2px 1px; animation:numberGridIn .2s ease both; }
+.wheel-number { min-height:36px;border:1.5px solid rgba(255,255,255,.55);border-radius:10px;color:#fff8e9;background:linear-gradient(#c74650,#9e2937);box-shadow:0 2px 0 #70202b;font-size:11px;font-weight:1000;transition:transform .12s ease,filter .12s ease; }
+.wheel-number.black { background:linear-gradient(#4a4547,#211f24);box-shadow:0 2px 0 #111; }
+.wheel-number.green { background:linear-gradient(#23825d,#126044);box-shadow:0 2px 0 #0b4933; }
+.wheel-number.is-selected { outline:2px solid #e6a83f;outline-offset:1px;color:#6b391d;background:linear-gradient(#fff0a5,#ffc44d);box-shadow:0 2px 0 #ae6427; }
+.wheel-number.zero { grid-column:span 7; }
+.wheel-selected { min-height:16px;color:#a47755;font-size:9px;font-weight:900; }
+.wheel-stake-row { display:flex;align-items:center;justify-content:space-between;gap:8px;color:#8f5d40;font-size:10px;font-weight:900; }
+.wheel-stake-controls { display:flex;align-items:center;gap:6px; }
+.wheel-stake-controls button { width:33px;height:33px;border:1.5px solid #e3b46d;border-radius:11px;color:#71401f;background:linear-gradient(#fff0a3,#ffc65b);box-shadow:0 2px 0 #bc742b;font-size:18px;font-weight:1000; }
+.wheel-stake-controls input { width:74px;height:33px;border:1.5px solid #dfb47d;border-radius:10px;outline:none;color:#71371f;background:#fffaf0;font:1000 12px "Nunito",sans-serif;text-align:center; }
+.wheel-stake-controls input:focus { border-color:#bd722d;box-shadow:0 0 0 3px rgba(211,132,48,.15); }
+.wheel-actions { display:grid;grid-template-columns:.75fr 1.5fr;gap:9px; }
+.wheel-clear,.wheel-spin { min-height:46px;border-radius:14px;font:1000 12px "Nunito",sans-serif;transition:transform .14s ease,filter .14s ease,box-shadow .14s ease; }
+.wheel-clear { border:1.5px solid #dfbd91;color:#986a4c;background:linear-gradient(#fffdf7,#f8e6cb);box-shadow:0 3px 0 #d4ae80; }
+.wheel-spin { border:1.5px solid #fff0a4;color:#69351d;background:linear-gradient(180deg,#ffe98e,#ffb632);box-shadow:0 4px 0 #a34a1c,inset 0 1px white; }
+.wheel-spin:disabled { opacity:.55;filter:saturate(.6); }
+.wheel-rules-note { margin:0;color:#a77c5d;font-size:8px;font-weight:800;line-height:1.35;text-align:center; }
+@keyframes numberGridIn { from { opacity:0;transform:translateY(-5px) } to { opacity:1;transform:translateY(0) } }
+@media(max-width:370px){.catalog-game-card{border-radius:18px}.catalog-game-copy{padding:5px 8px}.catalog-game-copy small{font-size:8px}.wheel-stage{width:min(78vw,280px)}.wheel-number-grid{gap:4px}.wheel-number{min-height:32px}.wheel-bet-card,.wheel-game-card{padding:10px}}
+@media(prefers-reduced-motion:reduce){.catalog-game-card,.bet-chip,.wheel-number-toggle,.wheel-spin{transition:none}.wheel-number-grid{animation:none}}
