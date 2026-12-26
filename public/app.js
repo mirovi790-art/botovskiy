@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  // Start the Telegram Mini App and match its surrounding chrome to Hollow Caz.
+  // Start the Telegram Mini App and match its header and background to Hollow Caz.
   const webApp = window.Telegram && window.Telegram.WebApp
     ? window.Telegram.WebApp
     : null;

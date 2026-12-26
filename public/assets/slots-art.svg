@@ -1,42 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 230" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 230" fill="none" shape-rendering="geometricPrecision">
   <defs>
-    <linearGradient id="cabinet" x1="80" y1="34" x2="240" y2="204" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#8B3F25"/><stop offset=".42" stop-color="#5B2B21"/><stop offset="1" stop-color="#351B20"/>
+    <linearGradient id="machineGold" x1="92" y1="25" x2="225" y2="204" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF19B"/><stop offset=".32" stop-color="#FFC84D"/><stop offset=".72" stop-color="#EF8D21"/><stop offset="1" stop-color="#B6531C"/>
     </linearGradient>
-    <linearGradient id="gold" x1="93" y1="28" x2="223" y2="202" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFF2A5"/><stop offset=".24" stop-color="#FFD05A"/><stop offset=".57" stop-color="#F29A27"/><stop offset="1" stop-color="#B65319"/>
+    <linearGradient id="machineDark" x1="93" y1="35" x2="219" y2="199" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#713124"/><stop offset="1" stop-color="#30152D"/>
     </linearGradient>
-    <linearGradient id="reel" x1="102" y1="73" x2="218" y2="152" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFF8E6"/><stop offset=".5" stop-color="#F7E5C5"/><stop offset="1" stop-color="#D9B58A"/>
+    <linearGradient id="reels" x1="112" y1="78" x2="207" y2="155" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF9E9"/><stop offset="1" stop-color="#E8D0A9"/>
     </linearGradient>
-    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#FF795D"/><stop offset="1" stop-color="#BE332B"/>
-    </linearGradient>
-    <filter id="drop" x="12" y="8" width="296" height="222" filterUnits="userSpaceOnUse">
-      <feGaussianBlur stdDeviation="7"/>
-    </filter>
   </defs>
-  <ellipse cx="158" cy="212" rx="111" ry="11" fill="#733719" opacity=".18" filter="url(#drop)"/>
-  <path d="M119 39c-9-18 2-29 14-23 8-16 25-11 27 3 14-6 28 5 19 20" fill="url(#gold)" stroke="#A84D1A" stroke-width="4" stroke-linejoin="round"/>
-  <path d="m124 32-7-18 19 8 13-16 10 18 21-7-8 20" fill="#FFE78D" stroke="#B35B1D" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M71 50c0-15 12-27 27-27h120c15 0 27 12 27 27v122c0 20-16 36-36 36H107c-20 0-36-16-36-36z" fill="url(#cabinet)" stroke="#7D371F" stroke-width="7"/>
-  <path d="M82 54c0-11 9-20 20-20h112c11 0 20 9 20 20v112c0 14-11 25-25 25h-102c-14 0-25-11-25-25z" fill="url(#gold)" stroke="#FFE6A0" stroke-width="3"/>
-  <rect x="91" y="68" width="134" height="94" rx="17" fill="#49221F" stroke="#9D4A20" stroke-width="6"/>
-  <rect x="99" y="75" width="118" height="80" rx="11" fill="url(#reel)" stroke="#FFF3D4" stroke-width="3"/>
-  <path d="M138.5 77v76M177.5 77v76" stroke="#C99E72" stroke-width="2.5"/>
-  <path d="M140 79v72M179 79v72" stroke="#FFF9E9" stroke-width="1" opacity=".75"/>
-  <g fill="url(#red)" stroke="#A72F28" stroke-width="1.5" font-family="Nunito, Arial, sans-serif" font-size="52" font-weight="1000" text-anchor="middle">
-    <text x="119" y="133">7</text><text x="158" y="133">7</text><text x="197" y="133">7</text>
+  <ellipse cx="160" cy="209" rx="91" ry="9" fill="#120D2D" opacity=".25"/>
+  <path d="M120 43c-8-16 0-27 12-22 8-14 22-12 28 1 11-7 25 3 19 20" fill="#FFC94A" stroke="#8D421C" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m122 36-8-17 20 8 13-18 12 20 20-8-7 19" fill="#FFF0A0" stroke="#A9561D" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M74 55c0-16 13-29 29-29h111c16 0 29 13 29 29v111c0 21-17 38-38 38H112c-21 0-38-17-38-38z" fill="url(#machineDark)" stroke="#4A1A30" stroke-width="7"/>
+  <path d="M84 57c0-11 9-21 21-21h108c12 0 21 10 21 21v103c0 16-13 29-29 29h-92c-16 0-29-13-29-29z" fill="url(#machineGold)" stroke="#FFE59A" stroke-width="3"/>
+  <path d="M94 74c0-8 7-15 15-15h100c8 0 15 7 15 15v81c0 9-7 16-16 16h-98c-9 0-16-7-16-16z" fill="#4B2030" stroke="#8B421F" stroke-width="5"/>
+  <rect x="104" y="76" width="100" height="76" rx="9" fill="url(#reels)" stroke="#FFF5D9" stroke-width="3"/>
+  <path d="M137 79v70M171 79v70" stroke="#C49B71" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="900" text-anchor="middle" fill="#D94B3B" stroke="#9D312B" stroke-width="1.2" paint-order="stroke">
+    <text x="120" y="130">7</text><text x="154" y="130">7</text><text x="188" y="130">7</text>
   </g>
-  <path d="M232 72c24-13 37 0 37 18v48c0 15-10 25-25 25h-11" fill="url(#gold)" stroke="#9E491B" stroke-width="6"/>
-  <path d="m254 79 15-28" stroke="#8E421B" stroke-width="9" stroke-linecap="round"/>
-  <circle cx="276" cy="42" r="17" fill="url(#red)" stroke="#A63A28" stroke-width="5"/>
-  <path d="M84 178h151" stroke="#FFDF83" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-  <circle cx="108" cy="178" r="5" fill="#FFF0B2"/><circle cx="160" cy="178" r="5" fill="#FFF0B2"/><circle cx="212" cy="178" r="5" fill="#FFF0B2"/>
-  <path d="M103 47c19-10 96-11 115 0" stroke="#FFF3B5" stroke-width="3" stroke-linecap="round" opacity=".75"/>
-  <circle cx="46" cy="160" r="20" fill="url(#gold)" stroke="#AD5A20" stroke-width="4"/>
-  <circle cx="46" cy="160" r="13" stroke="#FFF1B0" stroke-width="2"/>
-  <path d="m46 151 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#FFF2AF"/>
-  <circle cx="276" cy="181" r="14" fill="url(#gold)" stroke="#AD5A20" stroke-width="3"/>
-  <path d="m276 174 2.5 5 5.5 1-4 4 1 5-5-2.5-5 2.5 1-5-4-4 5.5-1z" fill="#FFF2AF"/>
+  <path d="M228 77c22-12 34 0 34 17v39c0 13-9 22-22 22h-12" fill="url(#machineGold)" stroke="#8D421C" stroke-width="5"/>
+  <path d="m248 83 11-26" stroke="#873D1D" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="265" cy="49" r="16" fill="#F04B40" stroke="#9D2D28" stroke-width="4"/>
+  <path d="M87 173h147" stroke="#FFE694" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="111" cy="173" r="4" fill="#FFF7C6"/><circle cx="160" cy="173" r="4" fill="#FFF7C6"/><circle cx="209" cy="173" r="4" fill="#FFF7C6"/>
+  <circle cx="48" cy="148" r="18" fill="#FFC94A" stroke="#A9551B" stroke-width="3"/>
+  <path d="m48 137 3.5 7 7.5 1-5.5 5.2 1.3 7.6-6.8-3.6-6.8 3.6 1.3-7.6-5.5-5.2 7.5-1z" fill="#FFF2AE"/>
+  <circle cx="273" cy="175" r="14" fill="#FFC94A" stroke="#A9551B" stroke-width="3"/>
+  <path d="m273 166 3 5.5 6 1-4.5 4.2 1.1 6-5.6-2.8-5.6 2.8 1.1-6-4.5-4.2 6-1z" fill="#FFF2AE"/>
 </svg>

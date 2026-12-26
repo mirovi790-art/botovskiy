@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800;900;1000&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=3" />
+    <link rel="stylesheet" href="./styles.css?v=4" />
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="./app.js?v=3" defer></script>
+    <script src="./app.js?v=4" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -30,14 +30,11 @@
       </header>
 
       <main class="main-content">
-        <section class="hero-card" aria-label="Игровой автомат Hollow Caz">
-          <div class="hero-orbit hero-orbit--one" aria-hidden="true"></div>
-          <div class="hero-orbit hero-orbit--two" aria-hidden="true"></div>
-          <span class="hero-coin hero-coin--one" aria-hidden="true">✦</span>
-          <span class="hero-coin hero-coin--two" aria-hidden="true">✦</span>
-          <span class="hero-spark hero-spark--one" aria-hidden="true">✧</span>
-          <span class="hero-spark hero-spark--two" aria-hidden="true">✦</span>
-          <img class="hero-machine" src="./assets/hero-mascot.webp" alt="" />
+        <section class="announcement-slot" aria-label="Область объявлений владельца" data-owner-announcement="true">
+          <span class="announcement-orbit announcement-orbit--one" aria-hidden="true"></span>
+          <span class="announcement-orbit announcement-orbit--two" aria-hidden="true"></span>
+          <span class="announcement-glint announcement-glint--one" aria-hidden="true"></span>
+          <span class="announcement-glint announcement-glint--two" aria-hidden="true"></span>
         </section>
 
         <section class="balance-card" id="balance" aria-label="Твой баланс">
@@ -75,16 +72,16 @@
 
         <section class="bonus-card" id="daily-bonus" aria-labelledby="bonus-title">
           <div class="gift-illustration" aria-hidden="true">
-            <span class="gift-halo"></span>
-            <svg viewBox="0 0 112 112">
-              <path d="M17 43h78v57H17z" fill="#E83E45" stroke="#8E2B37" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M10 35h92v18H10z" fill="#FFC044" stroke="#8E2B37" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M48 36h17v64H48z" fill="#FFE18A"/>
-              <path d="M53 36c-28 1-37-7-29-18 8-11 24 0 29 18z" fill="#FFCF50" stroke="#B65A27" stroke-width="4"/>
-              <path d="M59 36c4-26 24-37 31-24 7 13-9 23-31 24z" fill="#FFCF50" stroke="#B65A27" stroke-width="4"/>
-              <path d="M17 53h78v10H17z" fill="#B92D37" opacity=".55"/>
-              <path d="M48 53h17v47H48z" fill="#FFE18A"/>
-              <path d="M29 66h10M73 66h10" stroke="#FFB5A2" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            <svg viewBox="0 0 112 112" shape-rendering="geometricPrecision">
+              <path d="M17 44h78v57H17z" fill="#E94249" stroke="#812A37" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M10 34h92v19H10z" fill="#FFC847" stroke="#8E3B2A" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M47 35h18v66H47z" fill="#FFF0A1"/>
+              <path d="M55 35C25 36 17 22 28 15c10-7 23 5 27 20Z" fill="#FFD45B" stroke="#A84D27" stroke-width="4"/>
+              <path d="M57 35c1-24 24-34 32-21 8 12-8 23-32 21Z" fill="#FFD45B" stroke="#A84D27" stroke-width="4"/>
+              <path d="M17 53h78v9H17z" fill="#B52C3C" opacity=".55"/>
+              <path d="M47 53h18v48H47z" fill="#FFF0A1"/>
+              <path d="M27 67h12M73 67h12" stroke="#FFB3A4" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="56" cy="35" r="6" fill="#FFF0A1" stroke="#A84D27" stroke-width="2.5"/>
             </svg>
           </div>
           <div class="bonus-copy">
@@ -97,24 +94,24 @@
 
       <nav class="bottom-nav" aria-label="Основная навигация">
         <button class="nav-item is-active" type="button" data-tab="Главная" aria-current="page">
-          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 2.2 10.7v2.1h2.1V21h6.1v-6.2h3.2V21h6.1v-8.2h2.1v-2.1L12 2.8Z" fill="currentColor"/><path d="M9.1 21v-6.2h5.8V21" fill="none" stroke="#FFF0D0" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
           <span>Главная</span>
         </button>
         <button class="nav-item" type="button" data-tab="Рейтинг">
-          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4"/><path d="M12 12v5M8 21h8M9 17h6v4H9z"/></svg></span>
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.5h10v5.1a5 5 0 0 1-10 0V3.5Z" fill="currentColor"/><path d="M7 6H3.5v2a4.2 4.2 0 0 0 4.2 4.2M17 6h3.5v2a4.2 4.2 0 0 1-4.2 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 13v4.5M8 21h8M9 17.5h6V21H9z" fill="currentColor"/></svg></span>
           <span>Рейтинг</span>
         </button>
         <button class="nav-item" type="button" data-tab="Бонусы">
-          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10h18v11H3zM2 7h20v4H2z"/><path d="M12 7v14M12 7C7 7 4 6 5 3c1-3 5-1 7 4ZM12 7c0-4 4-6 6-4 2 3-1 4-6 4Z"/></svg></span>
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.5h18V21H3zM2 6h20v4H2z" fill="currentColor"/><path d="M11 6v15h2V6" fill="#FFF0D0"/><path d="M11 6C5.5 6 4.2 4.9 5 2.8 6.1.1 10.5 2 12 6M13 6c1.4-4 5.6-5.8 6.8-3.1C20.8 5 18.5 6 13 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
           <span>Бонусы</span>
         </button>
         <button class="nav-item" type="button" data-tab="Профиль">
-          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span>
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.1" fill="currentColor"/><path d="M4.2 21c.3-4.5 3.4-7.1 7.8-7.1s7.5 2.6 7.8 7.1H4.2Z" fill="currentColor"/></svg></span>
           <span>Профиль</span>
         </button>
       </nav>
 
-      <footer class="app-version" aria-label="Версия приложения">v3</footer>
+      <footer class="app-version" aria-label="Версия приложения">v4</footer>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
