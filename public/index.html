@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800;900;1000&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=18" />
+    <link rel="stylesheet" href="./styles.css?v=19" />
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="./app.js?v=18" defer></script>
+    <script src="./app.js?v=19" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -109,7 +109,7 @@
             <div class="games-catalog-grid">
               <button type="button" class="catalog-game-card catalog-game-card--wheel" data-open-wheel="Wheel">
                 <span class="catalog-game-art" aria-hidden="true">
-                  <svg class="catalog-game-emblem" viewBox="0 0 180 150" role="img" aria-label="">
+                  <svg class="catalog-game-emblem" viewBox="0 0 180 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
                     <defs><radialGradient id="cwGold"><stop stop-color="#fff5bb"/><stop offset=".7" stop-color="#f8b83f"/><stop offset="1" stop-color="#a94b22"/></radialGradient><linearGradient id="cwRim" x2="0" y2="1"><stop stop-color="#fff0a5"/><stop offset=".55" stop-color="#e79a32"/><stop offset="1" stop-color="#8f3c25"/></linearGradient></defs>
                     <ellipse cx="90" cy="130" rx="57" ry="9" fill="#4a281e" opacity=".3"/>
                     <circle cx="90" cy="72" r="61" fill="url(#cwRim)" stroke="#74351f" stroke-width="5"/>
@@ -144,7 +144,7 @@
               </button>
               <button type="button" class="catalog-game-card catalog-game-card--wheelplus" data-open-wheel="Wheel+">
                 <span class="catalog-game-art" aria-hidden="true">
-                  <svg class="catalog-game-emblem catalog-game-emblem--plus" viewBox="0 0 180 150" role="img" aria-label="">
+                  <svg class="catalog-game-emblem catalog-game-emblem--plus" viewBox="0 0 180 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
                     <circle cx="90" cy="72" r="61" fill="#ffda79" stroke="#74351f" stroke-width="5"/>
                     <circle cx="90" cy="72" r="52" fill="#26356f" stroke="#fff0b0" stroke-width="3"/>
                     <g transform="translate(90 72)">
@@ -160,8 +160,6 @@
                     </g>
                     <circle cx="90" cy="72" r="16" fill="#ffdb75" stroke="#8e4a25" stroke-width="4"/>
                     <circle cx="90" cy="72" r="6" fill="#fff7cf"/>
-                    <g fill="#fff3c2" stroke="#8e4a25" stroke-width="2"><rect x="14" y="12" width="48" height="22" rx="9" transform="rotate(-12 14 12)"/><rect x="119" y="12" width="48" height="22" rx="9" transform="rotate(12 119 12)"/></g>
-                    <g fill="#75401f" font-family="Nunito,sans-serif" font-size="12" font-weight="1000" text-anchor="middle"><text x="39" y="29">×150</text><text x="143" y="29">×500</text></g>
                     <path d="m81 8 9-12 9 12-9 8Z" fill="#fff2b0" stroke="#74351f" stroke-width="2"/>
                   </svg>
                   <b class="catalog-game-tag">×500</b>
@@ -233,8 +231,6 @@
             <div class="wheel-number-grid" id="wheel-number-grid" hidden></div>
             <div class="wheel-selection-summary" id="wheel-selected">Выбери поля ставки выше</div>
 
-            <div class="wheel-actions"><button type="button" class="wheel-clear" id="wheel-clear">Сбросить</button><button type="button" class="wheel-spin" id="wheel-spin">Крутить колесо <span>↗</span></button></div>
-            <p class="wheel-rules-note">Выплаты указаны с учётом ставки. Все монеты Hollow Caz виртуальные.</p>
           </div>
           </div>
         </section>
