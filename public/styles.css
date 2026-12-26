@@ -2869,7 +2869,7 @@ body.wheel-screen-active #wheel-room[hidden] { display:none!important; }
 #wheel-room .wheel-number-grid[hidden] { display:none!important; }
 #wheel-room .wheel-number.is-selected { outline:2px solid #ffe8ad;outline-offset:1px; }
 @media(max-width:380px) {
-  .wheel-screen-header { height:68px;min-height:68px;padding:0 17px; }
+  .wheel-screen-header { height:calc(68px + env(safe-area-inset-top));min-height:calc(68px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 17px 0; }
   .wheel-history-section { padding:17px 17px 12px; }
   #wheel-room .wheel-history { min-height:59px;padding:6px 8px;gap:5px; }
   #wheel-room .wheel-history-items { gap:6px; }
@@ -2878,7 +2878,7 @@ body.wheel-screen-active #wheel-room[hidden] { display:none!important; }
   #wheel-room .wheel-specials { top:32px;left:11%;right:11%;gap:6px; }
   #wheel-room .wheel-special-card { min-height:55px; }
   #wheel-room .wheel-disc { top:136px;width:min(108vw,368px);height:min(108vw,368px); }
-  #wheel-room .wheel-pointer { top:131px; }
+  #wheel-room .wheel-pointer { top:116px; }
   #wheel-room .wheel-my-bets { margin:16px 17px 0; }
   #wheel-room .wheel-balance-row { margin:16px 17px 10px; }
   #wheel-room .wheel-bet-card { margin:0 17px;gap:10px; }
@@ -2906,3 +2906,7 @@ body.wheel-screen-active #wheel-room[hidden] { display:none!important; }
     transform:translate(-50%,-50%) translateY(-158px);
   }
 }
+
+/* Pointer tip meets the outer edge of the roulette arc. */
+#wheel-room .wheel-pointer { top:126px; }
+@media(max-width:380px) { #wheel-room .wheel-pointer { top:116px; } }
