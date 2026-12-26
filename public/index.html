@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800;900;1000&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=19" />
+    <link rel="stylesheet" href="./styles.css?v=20" />
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="./app.js?v=19" defer></script>
+    <script src="./app.js?v=20" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -170,68 +170,101 @@
             <div class="catalog-coming-soon"><span>✦</span><div><strong>Новые игры уже в пути</strong><small>Добавим их в каталог следующими обновлениями</small></div></div>
           </div>
           <div id="wheel-room" data-active-mode="Wheel" hidden>
-          <button type="button" class="wheel-back" id="wheel-back">← Ко всем играм</button>
-          <div class="page-heading game-heading wheel-heading">
-            <span class="section-kicker">HOLLOW CAZ • ROULETTE CLUB</span>
-            <h1 id="wheel-mode-title">Wheel</h1>
-            <p id="wheel-mode-description">Классическая европейская рулетка • 0–36</p>
-          </div>
-          <div class="wheel-history" id="wheel-history"><span>История:</span><div class="wheel-history-items">—</div></div>
-          <div class="wheel-game-card">
-            <div class="wheel-topline"><span class="wheel-round-label">РАУНД <strong id="wheel-round">—</strong></span><span class="wheel-live"><i></i> ИГРА</span></div>
-            <div class="wheel-specials" id="wheel-specials" aria-label="Особые множители">
-              <span class="wheel-special-placeholder">В Wheel+ три числа получают особые множители</span>
-            </div>
-            <div class="wheel-stage">
-              <div class="wheel-pointer"></div>
-              <div class="wheel-disc" id="wheel-disc"><div class="wheel-numbers" id="wheel-numbers"></div><div class="wheel-hub"><span>H</span><small>CAZ</small></div></div>
-              <div class="wheel-ball" id="wheel-ball"></div>
-            </div>
-            <div class="wheel-result" id="wheel-result" aria-live="polite"><span>ПОСЛЕДНИЙ РЕЗУЛЬТАТ</span><strong>—</strong><small>Сделай ставку и запусти колесо</small></div>
-          </div>
-          <section class="wheel-my-bets" id="wheel-my-bets" aria-live="polite">
-            <div class="wheel-my-bets-heading"><strong>Ваши ставки</strong><span id="wheel-my-bets-count">0 выбрано</span></div>
-            <div class="wheel-my-bets-list" id="wheel-my-bets-list"><span>Вы ещё не делали ставок</span></div>
-            <div class="wheel-my-bets-total"><span>Сумма ставок</span><strong id="wheel-my-bets-total">0</strong></div>
-          </section>
-          <div class="wheel-round-status" id="wheel-round-status" aria-live="polite"><strong>Ожидание ставок</strong><span>Первая ставка откроет общий раунд на 15 секунд</span></div>
-          <div class="wheel-bet-card" id="wheel-bet-card">
-            <div class="wheel-bet-header"><div><span class="section-kicker">ТВОЯ СТАВКА</span><h2>Выбери числа</h2></div><div class="wheel-balance">Баланс <strong id="wheel-balance">—</strong></div></div>
-            <div class="wheel-stake-panel">
-              <div class="wheel-stake-heading"><span>СУММА СТАВКИ</span><small>На каждое выбранное поле</small></div>
-              <div class="wheel-stake-quick" role="group" aria-label="Быстрый выбор суммы">
-                <button type="button" data-stake-quick="10" class="is-active">10</button>
-                <button type="button" data-stake-quick="25">25</button>
-                <button type="button" data-stake-quick="50">50</button>
-                <button type="button" data-stake-quick="100">100</button>
-              </div>
-              <div class="wheel-stake-row"><label for="wheel-stake">Своя сумма</label><div class="wheel-stake-controls"><button type="button" id="wheel-stake-minus" aria-label="Уменьшить ставку">−</button><input id="wheel-stake" type="number" min="1" step="1" value="10" inputmode="numeric"><button type="button" id="wheel-stake-plus" aria-label="Увеличить ставку">+</button></div></div>
-              <div class="wheel-total-row"><span>Общая сумма</span><strong id="wheel-total-stake">0 монет</strong></div>
-            </div>
-            <div class="wheel-bet-section">
-              <div class="wheel-bet-section-title"><span>ВНЕШНИЕ СТАВКИ</span><small>Выбери один или несколько вариантов</small></div>
-              <div class="wheel-bet-categories">
-                <button type="button" data-bet-type="color" data-bet-value="red" class="bet-chip bet-red"><span class="bet-chip-main">Красное</span><b>×2</b></button>
-                <button type="button" data-bet-type="color" data-bet-value="black" class="bet-chip bet-black"><span class="bet-chip-main">Чёрное</span><b>×2</b></button>
-                <button type="button" data-bet-type="parity" data-bet-value="even" class="bet-chip"><span class="bet-chip-main">Чёт</span><b>×2</b></button>
-                <button type="button" data-bet-type="parity" data-bet-value="odd" class="bet-chip"><span class="bet-chip-main">Нечёт</span><b>×2</b></button>
-                <button type="button" data-bet-type="range" data-bet-value="low" class="bet-chip"><span class="bet-chip-main">1–18</span><b>×2</b></button>
-                <button type="button" data-bet-type="range" data-bet-value="high" class="bet-chip"><span class="bet-chip-main">19–36</span><b>×2</b></button>
-              </div>
-              <div class="wheel-bet-section-title wheel-bet-section-title--dozens"><span>ДЮЖИНЫ</span><small>Выплата ×3</small></div>
-              <div class="wheel-dozens">
-                <button type="button" data-bet-type="dozen" data-bet-value="1" class="bet-chip"><span class="bet-chip-main">1–12</span><b>×3</b></button>
-                <button type="button" data-bet-type="dozen" data-bet-value="2" class="bet-chip"><span class="bet-chip-main">13–24</span><b>×3</b></button>
-                <button type="button" data-bet-type="dozen" data-bet-value="3" class="bet-chip"><span class="bet-chip-main">25–36</span><b>×3</b></button>
-              </div>
-            </div>
-            <button type="button" class="wheel-number-toggle" id="wheel-number-toggle" aria-expanded="false" aria-controls="wheel-number-grid">
-              <span class="wheel-number-toggle-icon">▦</span><span>Выбрать конкретное число</span><b id="wheel-number-toggle-count">Открыть</b>
-            </button>
-            <div class="wheel-number-grid" id="wheel-number-grid" hidden></div>
-            <div class="wheel-selection-summary" id="wheel-selected">Выбери поля ставки выше</div>
+            <header class="wheel-screen-header">
+              <button type="button" class="wheel-back" id="wheel-back" aria-label="Назад к играм">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <h1 id="wheel-mode-title">Wheel Plus</h1>
+              <span id="wheel-mode-description" hidden>Классическая европейская рулетка 0–36</span>
+            </header>
 
-          </div>
+            <section class="wheel-history-section" aria-label="История игр">
+              <div class="wheel-section-label">История игр</div>
+              <div class="wheel-history" id="wheel-history">
+                <div class="wheel-history-items"><span class="wheel-history-empty">Пока нет раундов</span></div>
+                <span class="wheel-history-next" aria-hidden="true">›</span>
+              </div>
+            </section>
+
+            <section class="wheel-arena-card" aria-label="Рулетка">
+              <div class="wheel-round-status" id="wheel-round-status" aria-live="polite">
+                <strong>Ожидание ставок</strong><span>Первой ставкой откроется раунд на 15 секунд</span>
+              </div>
+              <div class="wheel-specials" id="wheel-specials" aria-label="Особые множители">
+                <div class="wheel-special-card is-placeholder"><strong class="wheel-special-number">XX</strong><span class="wheel-special-value">× —</span></div>
+                <div class="wheel-special-card is-placeholder"><strong class="wheel-special-number">XX</strong><span class="wheel-special-value">× —</span></div>
+                <div class="wheel-special-card is-placeholder"><strong class="wheel-special-number">XX</strong><span class="wheel-special-value">× —</span></div>
+              </div>
+              <div class="wheel-stage">
+                <div class="wheel-disc" id="wheel-disc">
+                  <div class="wheel-numbers" id="wheel-numbers"></div>
+                  <div class="wheel-hub"><span>HC</span><small>HOLLOW CAZ</small></div>
+                </div>
+                <div class="wheel-pointer" aria-hidden="true"></div>
+                <div class="wheel-ball" id="wheel-ball"></div>
+                <div class="wheel-result wheel-empty-overlay" id="wheel-result" aria-live="polite">
+                  <span class="wheel-prompt-icon" aria-hidden="true">
+                    <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#ffc94a" stroke="#74321a" stroke-width="3"/><path d="m19 25 7 3 6-7 6 7 8-3" fill="none" stroke="#65301f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 39c4 7 20 7 24 0" fill="none" stroke="#65301f" stroke-width="3" stroke-linecap="round"/><path d="m19 16 2-4 2 4 4 2-4 2-2 4-2-4-4-2zM43 14l2-4 2 4 4 2-4 2-2 4-2-4-4-2z" fill="#65301f"/></svg>
+                  </span>
+                  <strong>Сделай ставку!</strong>
+                  <small>Удача уже рядом</small>
+                </div>
+              </div>
+            </section>
+
+            <section class="wheel-my-bets" id="wheel-my-bets" aria-live="polite">
+              <div class="wheel-my-bets-heading"><strong>Ваши ставки</strong></div>
+              <div class="wheel-my-bets-list" id="wheel-my-bets-list"><span>Вы еще не делали ставок</span></div>
+              <div class="wheel-my-bets-total"><span>Сумма ставок:</span><strong id="wheel-my-bets-total">0</strong><img src="./assets/hollow-coin.svg" alt="" /></div>
+            </section>
+
+            <section class="wheel-balance-row" aria-label="Баланс">
+              <span>Ваш баланс</span>
+              <strong><b id="wheel-balance">—</b><img src="./assets/hollow-coin.svg" alt="" /></strong>
+            </section>
+
+            <section class="wheel-bet-card" id="wheel-bet-card">
+              <div class="wheel-stake-entry">
+                <input id="wheel-stake" type="number" min="1" max="1000000" step="1" placeholder="Ваша ставка" inputmode="numeric" aria-label="Ваша ставка" />
+                <button type="button" id="wheel-stake-double" aria-label="Удвоить ставку">×2</button>
+                <button type="button" id="wheel-stake-half" aria-label="Разделить ставку пополам">/2</button>
+              </div>
+              <div class="wheel-stake-add" role="group" aria-label="Добавить к ставке">
+                <button type="button" data-stake-add="10">+10</button>
+                <button type="button" data-stake-add="100">+100</button>
+                <button type="button" data-stake-add="1000">+1K</button>
+                <button type="button" data-stake-add="25000">+25K</button>
+              </div>
+
+              <div class="wheel-table-title">Стол ставок</div>
+              <div class="wheel-bet-table">
+                <div class="wheel-bet-row wheel-bet-row--three">
+                  <button type="button" data-bet-type="color" data-bet-value="red" class="bet-chip bet-red"><span>Красное</span><b>×2</b></button>
+                  <button type="button" data-bet-type="number" data-bet-value="0" class="bet-chip bet-green"><span>0</span><b>×30</b></button>
+                  <button type="button" data-bet-type="color" data-bet-value="black" class="bet-chip bet-black"><span>Черное</span><b>×2</b></button>
+                </div>
+                <div class="wheel-bet-row wheel-bet-row--two">
+                  <button type="button" data-bet-type="parity" data-bet-value="even" class="bet-chip bet-blue"><span>Четное</span><b>×2</b></button>
+                  <button type="button" data-bet-type="parity" data-bet-value="odd" class="bet-chip bet-yellow"><span>Нечетное</span><b>×2</b></button>
+                </div>
+                <div class="wheel-bet-row wheel-bet-row--two">
+                  <button type="button" data-bet-type="range" data-bet-value="low" class="bet-chip bet-purple"><span>1 - 18</span><b>×2</b></button>
+                  <button type="button" data-bet-type="range" data-bet-value="high" class="bet-chip bet-purple"><span>19 - 36</span><b>×2</b></button>
+                </div>
+                <div class="wheel-bet-row wheel-bet-row--three wheel-dozens">
+                  <button type="button" data-bet-type="dozen" data-bet-value="1" class="bet-chip bet-purple"><span>1 - 12</span><b>×3</b></button>
+                  <button type="button" data-bet-type="dozen" data-bet-value="2" class="bet-chip bet-purple"><span>13 - 24</span><b>×3</b></button>
+                  <button type="button" data-bet-type="dozen" data-bet-value="3" class="bet-chip bet-purple"><span>25 - 36</span><b>×3</b></button>
+                </div>
+              </div>
+
+              <button type="button" class="wheel-number-toggle" id="wheel-number-toggle" aria-expanded="false" aria-controls="wheel-number-grid">
+                <span class="wheel-number-toggle-symbol" aria-hidden="true">↗</span>
+                <span>Поставить на число</span>
+                <b>×30</b>
+              </button>
+              <div class="wheel-number-grid" id="wheel-number-grid" hidden></div>
+            </section>
           </div>
         </section>
         <section class="page-view page-view--rating" data-view="Рейтинг" hidden>
