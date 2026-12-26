@@ -1913,3 +1913,260 @@ button { font: inherit; }
   .wheel-round-status { align-items:flex-start;flex-direction:column;gap:4px; }
   .wheel-round-status span { text-align:left; }
 }
+
+
+/* Hollow Caz roulette refresh v18 — one coherent warm arcade skin */
+#games-catalog .games-catalog-grid { gap:12px; }
+#games-catalog .catalog-game-card {
+  position:relative;
+  aspect-ratio:1/1;
+  min-height:0;
+  border:2px solid rgba(255,226,151,.95);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 4px 0 #8e3b1e,0 9px 18px rgba(76,29,13,.22),inset 0 1px 0 rgba(255,255,255,.5);
+}
+#games-catalog .catalog-game-art {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+  border-radius:0;
+  background:radial-gradient(ellipse at 50% 42%,rgba(255,247,205,.36),rgba(255,255,255,0) 68%);
+}
+#games-catalog .catalog-game-emblem {
+  width:100%;
+  height:100%;
+  max-height:none;
+  padding:4%;
+  overflow:visible;
+  transform:none;
+  filter:drop-shadow(0 7px 5px rgba(55,24,17,.32));
+}
+#games-catalog .catalog-game-card:active .catalog-game-emblem { transform:scale(.965); }
+#games-catalog .catalog-game-copy {
+  position:absolute;
+  z-index:2;
+  right:0;
+  bottom:0;
+  left:0;
+  min-height:48px;
+  padding:7px 10px 8px;
+  border-top:1px solid rgba(255,244,204,.42);
+  background:linear-gradient(180deg,rgba(75,30,26,.76),rgba(48,20,25,.96));
+  backdrop-filter:blur(7px);
+}
+#games-catalog .catalog-game-copy strong { font-size:clamp(17px,4.8vw,21px); }
+#games-catalog .catalog-game-copy small { font-size:9px; }
+#games-catalog .catalog-game-tag { right:8px;top:8px;bottom:auto;z-index:3; }
+
+/* The whole roulette screen follows the Hollow Caz gold / orange / plum palette. */
+#wheel-room { gap:10px; }
+#wheel-room .wheel-back {
+  min-height:38px;
+  padding:7px 13px;
+  border:1px solid rgba(255,229,169,.7);
+  border-radius:14px;
+  color:#fff5d8;
+  background:linear-gradient(180deg,#9b4524,#71301f);
+  box-shadow:0 3px 0 #58251c;
+  font-weight:900;
+}
+#wheel-room .wheel-heading { margin:2px 0 4px; }
+#wheel-room .wheel-heading h1 { color:#fff4d1;text-shadow:0 2px 0 #8d3c1d,0 4px 0 #60291b; }
+#wheel-room .wheel-heading p { color:#ffe4b2; }
+#wheel-room .wheel-game-card {
+  padding:13px;
+  border:2px solid #ffe2a0;
+  border-radius:24px;
+  color:#fff3d6;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,197,75,.22),transparent 54%),
+    linear-gradient(155deg,#51213b 0%,#32162f 54%,#251b34 100%);
+  box-shadow:0 5px 0 #722f25,0 10px 22px rgba(55,17,25,.23),inset 0 1px 0 rgba(255,255,255,.16);
+}
+#wheel-room .wheel-topline { color:#ffe8b7; }
+#wheel-room .wheel-round-label,#wheel-room .wheel-live { font-weight:1000;letter-spacing:.55px; }
+#wheel-room .wheel-live i { box-shadow:0 0 0 4px rgba(95,220,128,.15),0 0 10px #67db8a; }
+#wheel-room .wheel-specials { min-height:72px;margin:9px 0 4px;gap:8px; }
+#wheel-room .wheel-special-placeholder {
+  border:1px dashed rgba(255,220,148,.42);
+  border-radius:15px;
+  color:#f2d4a9;
+  background:rgba(255,255,255,.055);
+  font-size:11px;
+}
+#wheel-room .wheel-special-card {
+  border:1.5px solid #ffd77d;
+  border-radius:15px;
+  color:#63301f;
+  background:linear-gradient(180deg,#fff5c9,#ffca67);
+  box-shadow:0 3px 0 #a94a28,inset 0 1px 0 #fff;
+}
+#wheel-room .wheel-stage {
+  width:min(82vw,330px);
+  margin:12px auto 15px;
+  padding:6px;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff2c7 0 62%,#f6c65e 63% 67%,#9a4827 68% 71%,transparent 72%);
+  filter:drop-shadow(0 8px 8px rgba(8,4,20,.36));
+}
+#wheel-room .wheel-disc {
+  border:8px solid #e8ad4c;
+  outline:3px solid #fff0b5;
+  outline-offset:-2px;
+  box-shadow:0 0 0 3px #8e4426,0 0 0 6px #f7d88e,inset 0 0 0 3px rgba(255,241,190,.8);
+}
+#wheel-room .wheel-hub {
+  border:4px solid #ffe6a0;
+  color:#fff3c7;
+  background:radial-gradient(circle at 34% 25%,#f6c15e 0%,#c06a30 45%,#7a3425 100%);
+  box-shadow:0 0 0 3px #71371f,0 4px 10px rgba(30,17,13,.4),inset 0 2px 4px rgba(255,255,255,.55);
+}
+#wheel-room .wheel-result {
+  border:1px solid rgba(255,224,164,.38);
+  border-radius:16px;
+  color:#ffe9bf;
+  background:rgba(255,255,255,.075);
+}
+#wheel-room .wheel-result strong { color:#fff2c8;text-shadow:0 2px 0 rgba(88,35,22,.55); }
+#wheel-room .wheel-history { color:#f4d8b0; }
+#wheel-room .wheel-history-items { flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none; }
+#wheel-room .wheel-history-items::-webkit-scrollbar { display:none; }
+#wheel-room .wheel-history-items b { flex:0 0 29px;width:29px;height:29px;font-size:12px; }
+
+#wheel-room .wheel-my-bets {
+  display:grid;
+  gap:8px;
+  padding:12px;
+  border:1.5px solid rgba(255,224,164,.8);
+  border-radius:19px;
+  color:#63301f;
+  background:linear-gradient(180deg,#fff8e9,#ffe8c5);
+  box-shadow:0 4px 0 #a94a1d,0 8px 16px rgba(91,38,17,.13),inset 0 1px 0 #fff;
+}
+.wheel-my-bets-heading,.wheel-my-bets-total { display:flex;align-items:center;justify-content:space-between;gap:8px; }
+.wheel-my-bets-heading strong { color:#66311f;font-size:14px;font-weight:1000; }
+.wheel-my-bets-heading span { color:#a57951;font-size:10px;font-weight:900; }
+.wheel-my-bets-list {
+  display:grid;
+  gap:5px;
+  max-height:118px;
+  overflow:auto;
+  padding:8px 10px;
+  border-radius:13px;
+  color:#8f806f;
+  background:rgba(105,57,38,.07);
+  font-size:12px;
+  text-align:center;
+}
+.wheel-my-bet-row { display:flex;justify-content:space-between;gap:10px;color:#75432a;font-weight:800; }
+.wheel-my-bet-row strong { color:#4c281d;font-variant-numeric:tabular-nums; }
+.wheel-my-bets-total { padding-top:7px;border-top:1px solid rgba(145,82,43,.16);color:#946747;font-size:11px;font-weight:900; }
+.wheel-my-bets-total strong { color:#66311f;font-size:13px; }
+
+#wheel-room .wheel-round-status {
+  border:1.5px solid #e8c58a;
+  border-radius:15px;
+  color:#74401f;
+  background:linear-gradient(110deg,#fff7df,#ffe5b6);
+  box-shadow:0 3px 0 rgba(167,91,36,.22),inset 0 1px 0 #fff;
+}
+#wheel-room .wheel-bet-card {
+  display:grid;
+  gap:12px;
+  padding:14px;
+  border:2px solid #ffe1a0;
+  border-radius:23px;
+  color:#63301f;
+  background:linear-gradient(180deg,#fff9ed,#ffe9c9);
+  box-shadow:0 5px 0 #a94a1d,0 10px 20px rgba(91,38,17,.15),inset 0 1px 0 #fff;
+}
+#wheel-room .wheel-bet-header { display:flex;align-items:center;justify-content:space-between;gap:8px; }
+#wheel-room .wheel-bet-header h2 { margin:2px 0 0;color:#65301f;font-size:19px;font-weight:1000; }
+#wheel-room .wheel-balance {
+  display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid #f1d29a;border-radius:999px;
+  color:#9a6a43;background:#fff2d6;font-size:10px;font-weight:900;
+}
+#wheel-room .wheel-balance strong { color:#60301f;font-size:14px;font-weight:1000; }
+#wheel-room .wheel-stake-panel {
+  order:-1;
+  display:grid;
+  gap:9px;
+  padding:11px;
+  border:1px solid rgba(204,139,70,.24);
+  border-radius:16px;
+  background:rgba(255,255,255,.48);
+}
+#wheel-room .wheel-stake-heading { display:flex;justify-content:space-between;gap:8px;color:#77452c;font-size:11px;font-weight:1000; }
+#wheel-room .wheel-stake-heading small { color:#a17b5c;font-size:9px; }
+#wheel-room .wheel-stake-quick { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px; }
+#wheel-room .wheel-stake-quick button {
+  min-height:42px;border:1px solid #efcf94;border-radius:13px;color:#713d28;
+  background:linear-gradient(180deg,#fffdf5,#f8dfb7);box-shadow:0 3px 0 #d6a46a;
+  font-size:13px;font-weight:1000;transition:transform .16s ease,filter .16s ease;
+}
+#wheel-room .wheel-stake-quick button.is-active { color:#fff7e2;border-color:#a64b29;background:linear-gradient(180deg,#f6a63b,#d96525);box-shadow:0 3px 0 #8c3c21; }
+#wheel-room .wheel-stake-row { display:flex;align-items:center;justify-content:space-between;gap:8px;color:#885c3d;font-size:11px;font-weight:900; }
+#wheel-room .wheel-stake-controls { display:flex;align-items:center;gap:5px; }
+#wheel-room .wheel-stake-controls button { width:34px;height:34px;border:1px solid #e6c28d;border-radius:11px;color:#75412b;background:#fff3dc;font-weight:1000; }
+#wheel-room .wheel-stake-controls input { width:92px;height:36px;border:1px solid #e6c28d;border-radius:11px;outline:none;color:#60301f;background:#fffdf6;text-align:center;font-weight:1000; }
+#wheel-room .wheel-total-row { display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid rgba(142,82,44,.16);color:#986d4c;font-size:11px;font-weight:900; }
+#wheel-room .wheel-total-row strong { color:#61301f;font-size:13px; }
+#wheel-room .wheel-bet-section { display:grid;gap:9px; }
+#wheel-room .wheel-bet-section-title { display:flex;align-items:center;justify-content:space-between;gap:8px;color:#71402a;font-size:11px;font-weight:1000; }
+#wheel-room .wheel-bet-section-title small { color:#a27a5b;font-size:9px;font-weight:800; }
+#wheel-room .wheel-bet-categories { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
+#wheel-room .bet-chip {
+  position:relative;display:flex;min-width:0;min-height:48px;align-items:center;justify-content:space-between;gap:5px;
+  padding:0 0 0 13px;overflow:hidden;border:1.5px solid rgba(255,255,255,.5);border-radius:16px;
+  color:#fff9e9;font-size:13px;font-weight:1000;text-align:left;
+  box-shadow:0 3px 0 rgba(76,35,26,.25),inset 0 1px 0 rgba(255,255,255,.18);
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+#wheel-room .bet-chip:active { transform:translateY(2px) scale(.99);filter:brightness(1.08); }
+#wheel-room .bet-chip b {
+  display:grid;min-width:37px;align-self:stretch;place-items:center;padding:0 6px;
+  border-left:1px solid rgba(255,255,255,.17);color:rgba(255,255,255,.95);background:rgba(35,19,49,.16);
+  font-size:11px;font-weight:1000;
+}
+#wheel-room .bet-red { background:linear-gradient(135deg,#ed5b61,#bd263f); }
+#wheel-room .bet-black { background:linear-gradient(135deg,#575565,#292637); }
+#wheel-room .bet-chip[data-bet-type="parity"][data-bet-value="even"] { background:linear-gradient(135deg,#428fe9,#2862bb); }
+#wheel-room .bet-chip[data-bet-type="parity"][data-bet-value="odd"] { background:linear-gradient(135deg,#edb84c,#c98a24); }
+#wheel-room .bet-chip[data-bet-type="range"] { background:linear-gradient(135deg,#9662df,#6938b9); }
+#wheel-room .wheel-dozens { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px; }
+#wheel-room .wheel-dozens .bet-chip { min-height:46px;padding-left:9px;font-size:11px; }
+#wheel-room .bet-chip.is-selected { outline:3px solid #fff0a5;outline-offset:1px;filter:brightness(1.12);box-shadow:0 0 0 2px #c46c25,0 4px 0 rgba(76,35,26,.28); }
+#wheel-room .wheel-number-toggle {
+  min-height:48px;border:1px solid #c8a4ee;border-radius:15px;color:#fff8e8;
+  background:linear-gradient(110deg,#8c50d6,#5543c8);box-shadow:0 4px 0 #49328c;
+  font-size:12px;font-weight:1000;transition:transform .16s ease,filter .16s ease;
+}
+#wheel-room .wheel-number-toggle:active { transform:translateY(2px); }
+#wheel-room .wheel-number-grid { display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px; }
+#wheel-room .wheel-number { min-height:37px;border:1px solid rgba(255,255,255,.22);border-radius:11px;color:white;font-weight:1000; }
+#wheel-room .wheel-number.is-selected { outline:2px solid #ffe9a7;outline-offset:1px; }
+#wheel-room .wheel-selection-summary { color:#986b4a;font-size:10px;font-weight:900; }
+#wheel-room .wheel-actions { display:grid;grid-template-columns:.75fr 1.6fr;gap:8px; }
+#wheel-room .wheel-clear,#wheel-room .wheel-spin {
+  min-height:48px;border-radius:15px;font-weight:1000;transition:transform .16s ease,filter .16s ease;
+}
+#wheel-room .wheel-clear { border:1px solid #e3c18d;color:#865638;background:#fff0d6; }
+#wheel-room .wheel-spin { border:1px solid #ffdc8a;color:#fff9e8;background:linear-gradient(110deg,#f7a932,#e35d25 55%,#c84639);box-shadow:0 4px 0 #8f351f; }
+#wheel-room .wheel-spin:disabled { opacity:.5;filter:grayscale(.25); }
+#wheel-room .wheel-rules-note { color:#a17a5b;font-size:9px; }
+#wheel-room .wheel-bet-card.is-round-locked { display:none; }
+#wheel-room .wheel-bet-card.is-round-locked:after { content:none; }
+
+@media(max-width:370px) {
+  #wheel-room .wheel-bet-card { padding:10px;gap:10px; }
+  #wheel-room .bet-chip { min-height:44px;padding-left:9px;font-size:11px; }
+  #wheel-room .bet-chip b { min-width:31px;font-size:10px; }
+  #wheel-room .wheel-dozens .bet-chip { font-size:10px; }
+  #games-catalog .catalog-game-card { border-radius:18px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #games-catalog .catalog-game-emblem,#wheel-room .bet-chip,#wheel-room .wheel-spin { transition:none; }
+}
