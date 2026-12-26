@@ -1889,6 +1889,7 @@ button { font: inherit; }
   text-align:right;
 }
 .wheel-bet-card.is-round-locked {
+  display:none;
   opacity:.46;
   filter:saturate(.62);
   pointer-events:none;
