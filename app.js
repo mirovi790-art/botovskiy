@@ -521,7 +521,7 @@ async function getSharedWheelState(telegramUser) {
       db.wheelRound=(Number(db.wheelRound)||0)+1;
       const historyItem={number:result,color:result===0?"green":WHEEL_RED_NUMBERS.has(result)?"red":"black",mode:round.mode,round:db.wheelRound,createdAt:new Date().toISOString()};
       db.wheelHistory=[historyItem,...(Array.isArray(db.wheelHistory)?db.wheelHistory:[])].slice(0,30);
-      round={...round,status:"complete",result,color:historyItem.color,specials,results,roundNumber:db.wheelRound,completedAt:now};
+      round={...round,status:"complete",result,color:historyItem.color,specials,results,roundNumber:db.wheelRound,completedAt:now,animationStartAt:now+1800};
       db.sharedWheelRound=round;
       await writeUsersDatabase(db);
       settled=round;
@@ -530,7 +530,7 @@ async function getSharedWheelState(telegramUser) {
     if (!user) throw new Error("USER_NOT_FOUND");
     return {balance:Number(user.balance)||0,round:Number(db.wheelRound)||0,history:Array.isArray(db.wheelHistory)?db.wheelHistory.slice(0,10):[],shared:round?{
       id:round.id,mode:round.mode,status:round.status,startedAt:round.startedAt,closesAt:round.closesAt,
-      result:round.status==="complete"?round.result:null,color:round.status==="complete"?round.color:null,
+      result:round.status==="complete"?round.result:null,color:round.status==="complete"?round.color:null,animationStartAt:round.animationStartAt||now,
       specials:round.status==="complete"?round.specials:[],roundNumber:round.roundNumber||null,
       playerCount:Object.keys(round.players||{}).length,
       myBets:round.players&&round.players[telegramUser.id]?round.players[telegramUser.id].bets:[],
