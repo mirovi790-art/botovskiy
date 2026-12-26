@@ -376,10 +376,7 @@
           const number = document.createElement("strong");
           number.className = "wheel-special-number";
           number.textContent = "XX";
-          const multiplier = document.createElement("span");
-          multiplier.className = "wheel-special-value";
-          multiplier.textContent = "× —";
-          card.append(number, multiplier);
+          card.append(number);
           root.appendChild(card);
         }
       }
