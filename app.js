@@ -19,12 +19,13 @@ const fallbackDomain = "bot-1798278982-7214-bart0s.bothost.tech";
 const rawMiniAppUrl = String(
   process.env.MINI_APP_URL ||
   process.env.WEBAPP_URL ||
-  (configuredDomain ? "https://" + configuredDomain : "https://" + fallbackDomain)
+  configuredDomain ||
+  fallbackDomain
 ).trim();
 
-const MINI_APP_URL = rawMiniAppUrl.startsWith("https://")
-  ? rawMiniAppUrl
-  : "https://" + rawMiniAppUrl.replace(/^https?:\/\//i, "");
+const MINI_APP_URL = /^https?:\/\//i.test(rawMiniAppUrl)
+  ? rawMiniAppUrl.replace(/^http:\/\//i, "https://")
+  : "https://" + rawMiniAppUrl;
 
 const WEBHOOK_URL = String(process.env.WEBHOOK_URL || "").trim();
 const WEBHOOK_SECRET = String(process.env.WEBHOOK_SECRET || "").trim();
