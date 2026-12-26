@@ -459,34 +459,64 @@
 
   function animateWheel(result) {
     return new Promise((resolve) => {
-      const index = wheelOrder.indexOf(Number(result));
-      const step = 360 / wheelOrder.length;
-      const sectorCenter = (index + 0.5) * step;
-      const start = performance.now();
-      const duration = 5200;
-      const startBall = performance.now();
-      const initial = Number(wheelDisc.dataset.rotation || 0);
-      const finalRotation = 360 * 7 - sectorCenter;
-      const target = finalRotation - initial;
-      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const actualDuration = reduceMotion ? 700 : duration;
-      function frame(now) {
-        const progress = Math.min(1, (now - start) / actualDuration);
-        const eased = 1 - Math.pow(1 - progress, 4);
-        wheelDisc.style.transform = "rotate(" + (initial + (finalRotation - initial) * eased) + "deg)";
-        const orbit = (1 - eased) * 1450 + 26;
-        const angle = -Math.PI / 2 + (now - startBall) / 170 * (1 - progress * .94);
-        const radius = 46 + orbit / 1450 * 8;
-        wheelBall.style.left = (50 + Math.cos(angle) * radius) + "%";
-        wheelBall.style.top = (50 + Math.sin(angle) * radius) + "%";
-        if (progress < 1) requestAnimationFrame(frame);
-        else {
-          wheelDisc.dataset.rotation = String(finalRotation % 360);
-          wheelBall.style.left = "50%";
-          wheelBall.style.top = "5%";
-          resolve();
-        }
+      if (!wheelDisc || !wheelBall) {
+        resolve();
+        return;
       }
+
+      const index = wheelOrder.indexOf(Number(result));
+      if (index < 0) {
+        resolve();
+        return;
+      }
+
+      const step = 360 / wheelOrder.length;
+      const desiredAngle = ((-(index + 0.5) * step) % 360 + 360) % 360;
+      const initialRotation = Number(wheelDisc.dataset.rotation || 0);
+      const currentAngle = ((initialRotation % 360) + 360) % 360;
+      const alignment = (desiredAngle - currentAngle + 360) % 360;
+      const finalRotation = initialRotation + 360 * 7 + alignment;
+
+      const reduceMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const duration = reduceMotion ? 900 : 6200;
+      const startTime = performance.now();
+      const ballTurns = 8;
+      const ballStartRadius = 43;
+      const ballEndRadius = 36;
+
+      wheelDisc.style.willChange = "transform";
+      wheelBall.style.willChange = "left, top, transform";
+
+      function frame(now) {
+        const linear = Math.min(1, Math.max(0, (now - startTime) / duration));
+        // One shared easing curve drives both objects, so their deceleration stays in sync.
+        const eased = 1 - Math.pow(1 - linear, 3.35);
+        const wheelRotation = initialRotation + (finalRotation - initialRotation) * eased;
+        const ballAngle = -Math.PI / 2 - (Math.PI * 2 * ballTurns * eased);
+        const radiusEase = 1 - Math.pow(1 - eased, 2.2);
+        const ballRadius = ballStartRadius + (ballEndRadius - ballStartRadius) * radiusEase;
+
+        wheelDisc.style.transform = "rotate(" + wheelRotation + "deg)";
+        wheelBall.style.left = (50 + Math.cos(ballAngle) * ballRadius) + "%";
+        wheelBall.style.top = (50 + Math.sin(ballAngle) * ballRadius) + "%";
+
+        if (linear < 1) {
+          requestAnimationFrame(frame);
+          return;
+        }
+
+        // Snap to exact deterministic resting coordinates only after the animation has arrived.
+        wheelDisc.dataset.rotation = String(finalRotation);
+        wheelDisc.style.transform = "rotate(" + finalRotation + "deg)";
+        wheelBall.style.left = "50%";
+        wheelBall.style.top = (50 - ballEndRadius) + "%";
+        wheelBall.style.transform = "translate3d(-50%,-50%,0) scale(1)";
+        wheelDisc.style.willChange = "auto";
+        wheelBall.style.willChange = "auto";
+        resolve();
+      }
+
       requestAnimationFrame(frame);
     });
   }
