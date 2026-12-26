@@ -1222,3 +1222,34 @@ button { font: inherit; }
 .wheel-result.has-win { border-color:rgba(255,220,110,.85); background:linear-gradient(90deg,rgba(115,74,25,.32),rgba(12,9,24,.34)); box-shadow:inset 0 0 18px rgba(255,204,76,.12); }
 .wheel-result.has-win strong { color:#fff0a0; text-shadow:0 0 12px rgba(255,207,75,.6); }
 .wheel-spin:active,.wheel-clear:active,.wheel-back:active,.bet-chip:active { transform:translateY(1px); }
+
+
+/* v13 — game catalog and precision roulette geometry */
+.games-catalog-grid { display:grid; gap:12px; }
+.catalog-game-card { position:relative; display:grid; grid-template-columns:104px minmax(0,1fr) 28px; min-height:112px; align-items:center; gap:12px; padding:10px 13px 10px 10px; overflow:hidden; border:1.5px solid #ffdc79; border-radius:20px; color:#fff5df; text-align:left; box-shadow:0 4px 0 #87381d,0 8px 18px rgba(40,10,32,.2),inset 0 1px 0 rgba(255,255,255,.16); transition:transform .16s ease,filter .16s ease; }
+.catalog-game-card:active { transform:translateY(2px) scale(.99); filter:brightness(1.08); }
+.catalog-game-card--wheel { background:radial-gradient(circle at 20% 50%,rgba(28,220,112,.25),transparent 40%),linear-gradient(115deg,#07552f,#0b281f 68%,#153b2a); }
+.catalog-game-card--wheelplus { background:radial-gradient(circle at 20% 50%,rgba(60,147,255,.34),transparent 42%),linear-gradient(115deg,#164c9b,#171b51 70%,#32206b); }
+.catalog-game-art { position:relative; display:grid; width:96px; height:88px; place-items:center; overflow:hidden; border:1px solid rgba(255,235,180,.28); border-radius:15px; background:rgba(0,0,0,.18); }
+.catalog-wheel-preview { position:relative; display:block; width:76px; height:76px; border:5px solid #e8b34e; border-radius:50%; background:conic-gradient(#146448 0deg 9.73deg,#a52d38 9.73deg 19.46deg,#171821 19.46deg 29.19deg,#a52d38 29.19deg 38.92deg,#171821 38.92deg 48.65deg,#a52d38 48.65deg 58.38deg,#171821 58.38deg 68.11deg,#a52d38 68.11deg 77.84deg,#171821 77.84deg 87.57deg,#a52d38 87.57deg 97.3deg,#171821 97.3deg 107.03deg,#a52d38 107.03deg 116.76deg,#171821 116.76deg 126.49deg,#a52d38 126.49deg 136.22deg,#171821 136.22deg 145.95deg,#a52d38 145.95deg 155.68deg,#171821 155.68deg 165.41deg,#a52d38 165.41deg 175.14deg,#171821 175.14deg 184.87deg,#a52d38 184.87deg 194.6deg,#171821 194.6deg 204.33deg,#a52d38 204.33deg 214.06deg,#171821 214.06deg 223.79deg,#a52d38 223.79deg 233.52deg,#171821 233.52deg 243.25deg,#a52d38 243.25deg 252.98deg,#171821 252.98deg 262.71deg,#a52d38 262.71deg 272.44deg,#171821 272.44deg 282.17deg,#a52d38 282.17deg 291.9deg,#171821 291.9deg 301.63deg,#a52d38 301.63deg 311.36deg,#171821 311.36deg 321.09deg,#a52d38 321.09deg 330.82deg,#171821 330.82deg 340.55deg,#a52d38 340.55deg 350.28deg,#171821 350.28deg 360deg); box-shadow:0 0 0 2px rgba(255,239,181,.25),0 4px 9px rgba(0,0,0,.3); }
+.catalog-wheel-preview:after { content:""; position:absolute; inset:31%; border:3px solid #ffe6a0; border-radius:50%; background:radial-gradient(circle at 35% 30%,#ffd978,#9b552c 70%); }
+.catalog-wheel-preview--plus { filter:drop-shadow(0 0 5px rgba(101,176,255,.65)); }
+.catalog-game-art>b { position:absolute; right:3px; bottom:4px; padding:3px 5px; border:1px solid #ffe58d; border-radius:7px; color:#563018; background:linear-gradient(#fff0a0,#ffb536); font-size:10px; font-weight:1000; }
+.catalog-game-copy { display:grid; min-width:0; gap:4px; }
+.catalog-game-copy strong { color:#fff3d8; font:800 22px/1 "Baloo 2","Nunito",sans-serif; }
+.catalog-game-copy small { color:#f0d2ad; font-size:10px; font-weight:800; line-height:1.3; }
+.catalog-game-arrow { display:grid; width:27px; height:27px; place-items:center; border:1px solid #ffe08a; border-radius:50%; color:#5a2a1c; background:linear-gradient(#ffe98b,#ffb632); font:900 23px/1 Arial,sans-serif; }
+.catalog-coming-soon { display:flex; align-items:center; gap:10px; padding:12px 14px; border:1px dashed rgba(255,222,145,.4); border-radius:16px; color:#f5d8b2; background:rgba(47,15,43,.22); }
+.catalog-coming-soon>span { color:#ffd56b; font-size:22px; }
+.catalog-coming-soon div { display:grid; gap:2px; }
+.catalog-coming-soon strong { font-size:11px; font-weight:1000; }
+.catalog-coming-soon small { color:#d5b08e; font-size:9px; font-weight:700; }
+#wheel-room[hidden],#games-catalog[hidden] { display:none !important; }
+.wheel-stage { width:min(78vw,310px); max-width:100%; isolation:isolate; }
+.wheel-disc { aspect-ratio:1; overflow:visible; border-width:9px; box-shadow:0 0 0 2px #ffd26b,0 0 0 6px #71371f,inset 0 0 0 3px rgba(255,221,139,.55),0 9px 20px rgba(0,0,0,.38); }
+.wheel-disc:after { content:""; position:absolute; z-index:1; inset:4%; border:1px solid rgba(255,230,164,.34); border-radius:50%; pointer-events:none; }
+.wheel-pocket { z-index:2; width:24px; height:24px; margin:0; font-size:clamp(9px,2.7vw,11px); line-height:1; font-variant-numeric:tabular-nums; text-align:center; text-shadow:0 1px 2px #000,0 0 3px #000; }
+.wheel-hub { z-index:4; width:25%; border-width:4px; box-shadow:0 0 0 3px rgba(27,12,25,.75),0 4px 10px rgba(0,0,0,.45),inset 0 1px 4px rgba(255,255,255,.22); }
+.wheel-pointer { top:-9px; border-left-width:12px; border-right-width:12px; border-top-width:25px; }
+.wheel-ball { z-index:5; width:11px; height:11px; }
+@media(min-width:420px){.catalog-game-card{grid-template-columns:112px minmax(0,1fr) 30px;min-height:120px}.catalog-game-art{width:104px;height:96px}.catalog-wheel-preview{width:82px;height:82px}}
