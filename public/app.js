@@ -260,8 +260,12 @@
       wheelNumbers.appendChild(pocket);
     });
     const segments = wheelOrder.map((number, index) => {
-      const color = number === 0 ? "#176d4c" : wheelRed.has(number) ? "#a52d38" : "#171821";
-      return color + " " + (index * step) + "deg " + ((index + 1) * step) + "deg";
+      const color = number === 0 ? "#176d4c" : wheelRed.has(number) ? "#b3313c" : "#28252b";
+      const start = index * step;
+      const end = (index + 1) * step;
+      const seam = Math.min(0.55, step * 0.07);
+      return "rgba(255,224,153,.95) " + start + "deg " + (start + seam) + "deg, " +
+        color + " " + (start + seam) + "deg " + (end - seam) + "deg";
     });
     wheelDisc.style.background = "conic-gradient(" + segments.join(",") + ")";
     const grid = document.getElementById("wheel-number-grid");
@@ -457,12 +461,13 @@
     return new Promise((resolve) => {
       const index = wheelOrder.indexOf(Number(result));
       const step = 360 / wheelOrder.length;
-      const target = 360 * 7 - (index + 0.5) * step;
+      const sectorCenter = (index + 0.5) * step;
       const start = performance.now();
       const duration = 5200;
       const startBall = performance.now();
       const initial = Number(wheelDisc.dataset.rotation || 0);
-      const finalRotation = initial + target;
+      const finalRotation = 360 * 7 - sectorCenter;
+      const target = finalRotation - initial;
       const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const actualDuration = reduceMotion ? 700 : duration;
       function frame(now) {
