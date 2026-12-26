@@ -145,22 +145,23 @@ async function startLongPolling() {
   }
 }
 
-function getWebhookPath() {
-  if (!WEBHOOK_URL) return "/webhook";
+function getWebhookConfig() {
+  if (!WEBHOOK_URL) return null;
 
   try {
     const parsed = new URL(WEBHOOK_URL);
-    if (parsed.pathname && parsed.pathname !== "/") {
-      return parsed.pathname;
+    if (!parsed.pathname || parsed.pathname === "/") {
+      parsed.pathname = "/webhook";
     }
+    return parsed;
   } catch (error) {
     console.error("WEBHOOK_URL имеет неверный формат.");
+    return null;
   }
-
-  return "/webhook";
 }
 
-const webhookPath = getWebhookPath();
+const webhookConfig = getWebhookConfig();
+const webhookPath = webhookConfig ? webhookConfig.pathname : "/webhook";
 
 function sendText(response, statusCode, text, contentType) {
   const body = Buffer.from(text);
@@ -293,9 +294,9 @@ server.listen(PORT, "0.0.0.0", () => {
     return;
   }
 
-  if (WEBHOOK_URL) {
+  if (webhookConfig) {
     const webhookPayload = {
-      url: WEBHOOK_URL,
+      url: webhookConfig.toString(),
       allowed_updates: ["message"],
       drop_pending_updates: false
     };
