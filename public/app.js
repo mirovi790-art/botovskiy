@@ -393,7 +393,13 @@
     selectWheelMode(mode);
     loadWheelState();
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }\n\n  document.querySelectorAll("[data-open-wheel]").forEach((card) => {\n    card.addEventListener("click", () => openWheelRoom(card.dataset.openWheel));\n  });\n\n  document.getElementById("wheel-back")?.addEventListener("click", showGamesCatalog);
+  }
+
+  document.querySelectorAll("[data-open-wheel]").forEach((card) => {
+    card.addEventListener("click", () => openWheelRoom(card.dataset.openWheel));
+  });
+
+  document.getElementById("wheel-back")?.addEventListener("click", showGamesCatalog);
 
   document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-bet-type]");
