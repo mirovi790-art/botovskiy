@@ -508,7 +508,7 @@ async function getSharedWheelState(telegramUser) {
         const user=db.users[userId];
         if (!user) continue;
         const outcome=settleWheelBets(entry.bets,result,round.mode,specials);
-        user.balance=(Number(user.balance)||0)-entry.total+outcome.payout;
+        user.balance=(Number(user.balance)||0)+outcome.payout;
         user.gamesPlayed=(Number(user.gamesPlayed)||0)+1;
         user.totalWon=(Number(user.totalWon)||0)+outcome.payout;
         user.totalLost=(Number(user.totalLost)||0)+Math.max(0,entry.total-outcome.payout);
@@ -559,6 +559,8 @@ async function joinSharedWheel(telegramUser, mode, bets) {
     const previousTotal=existing?existing.total:0;
     if (clean.total>Number(user.balance||0)+previousTotal) throw new Error("NOT_ENOUGH_BALANCE");
     round.players[telegramUser.id]={bets:clean.bets,total:clean.total};
+    user.balance=(Number(user.balance)||0)+previousTotal-clean.total;
+    user.updatedAt=new Date().toISOString();
     await writeUsersDatabase(db);
     return {balance:Number(user.balance)||0,shared:{id:round.id,mode:round.mode,status:round.status,startedAt:round.startedAt,closesAt:round.closesAt,playerCount:Object.keys(round.players).length,myBets:clean.bets}};
   });
