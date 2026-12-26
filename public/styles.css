@@ -2275,3 +2275,615 @@ button { font: inherit; }
   #wheel-room .wheel-special-card { min-width:0; }
   #wheel-room .wheel-stake-quick button { font-size:10px; }
 }
+
+
+/* v20 reference-faithful roulette layout — Hollow Caz palette */
+body.wheel-screen-active {
+  background:#281728;
+  overscroll-behavior-y:contain;
+}
+body.wheel-screen-active .app-shell {
+  width:min(100%,520px);
+  min-height:100dvh;
+  padding:0 0 max(18px,env(safe-area-inset-bottom));
+  overflow:visible;
+  border:0;
+  border-radius:0;
+  background:linear-gradient(180deg,#351a31 0%,#4a2035 42%,#682d2a 100%);
+  box-shadow:none;
+}
+body.wheel-screen-active .topbar,
+body.wheel-screen-active .bottom-nav { display:none!important; }
+body.wheel-screen-active .main-content,
+body.wheel-screen-active .page-view--games {
+  display:block;
+  width:100%;
+  gap:0;
+  padding:0;
+}
+body.wheel-screen-active #wheel-room {
+  display:flex;
+  width:100%;
+  flex-direction:column;
+  gap:0;
+  padding:0 0 18px;
+}
+body.wheel-screen-active #wheel-room[hidden] { display:none!important; }
+.wheel-screen-header {
+  display:flex;
+  height:76px;
+  min-height:76px;
+  align-items:center;
+  gap:14px;
+  padding:0 22px;
+  border-bottom:1px solid rgba(255,230,177,.15);
+  background:linear-gradient(110deg,#3b1a34,#58243a);
+  box-shadow:0 4px 14px rgba(28,10,26,.17);
+}
+.wheel-screen-header h1 {
+  margin:0;
+  color:#fff5de;
+  font:800 24px/1 "Baloo 2","Nunito",sans-serif;
+  letter-spacing:.1px;
+  text-shadow:0 2px 0 rgba(79,30,26,.45);
+}
+.wheel-screen-header .wheel-back {
+  display:grid;
+  width:30px;
+  height:40px;
+  min-height:0;
+  flex:0 0 30px;
+  place-items:center;
+  padding:0;
+  border:0;
+  color:#ffe7b0;
+  background:transparent;
+  box-shadow:none;
+}
+.wheel-screen-header .wheel-back svg { width:24px;height:24px; }
+.wheel-history-section {
+  display:grid;
+  gap:10px;
+  padding:22px 22px 14px;
+}
+.wheel-section-label {
+  color:#ffe8c8;
+  font:700 16px/1.1 "Nunito",sans-serif;
+  letter-spacing:.1px;
+}
+#wheel-room .wheel-history {
+  display:flex;
+  min-height:68px;
+  align-items:center;
+  gap:8px;
+  margin:0;
+  padding:8px 10px;
+  overflow:hidden;
+  border:1px solid rgba(255,224,164,.13);
+  border-radius:18px;
+  color:#fff5e3;
+  background:linear-gradient(180deg,#613047,#48243a);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 10px rgba(29,10,27,.16);
+}
+#wheel-room .wheel-history-items {
+  display:flex;
+  min-width:0;
+  flex:1 1 auto;
+  align-items:center;
+  gap:8px;
+  overflow:hidden;
+  flex-wrap:nowrap;
+}
+#wheel-room .wheel-history-items b {
+  display:grid;
+  width:43px;
+  height:43px;
+  flex:0 0 43px;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:50%;
+  color:#fffaf0;
+  font:700 20px/1 "Nunito",sans-serif;
+  box-shadow:none;
+}
+#wheel-room .wheel-history-items .red { background:#cf3457; }
+#wheel-room .wheel-history-items .black { background:#373849; }
+#wheel-room .wheel-history-items .green { background:#259d51; }
+.wheel-history-empty { padding-left:6px;color:#cbb6bd;font-size:12px; }
+.wheel-history-next {
+  display:grid;
+  width:20px;
+  flex:0 0 20px;
+  place-items:center;
+  color:#f1ddcf;
+  font:400 27px/1 "Nunito",sans-serif;
+}
+.wheel-arena-card {
+  position:relative;
+  height:280px;
+  min-height:280px;
+  margin:0 22px;
+  overflow:hidden;
+  border:1px solid rgba(255,224,164,.16);
+  border-radius:20px;
+  background:
+    radial-gradient(ellipse at 50% 100%,rgba(255,164,64,.18),transparent 54%),
+    linear-gradient(180deg,#422039 0%,#2d1b32 66%,#251b30 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 6px 15px rgba(22,9,24,.25);
+}
+.wheel-arena-card:before {
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:1px solid rgba(255,230,179,.08);
+  border-radius:15px;
+  pointer-events:none;
+}
+#wheel-room .wheel-round-status {
+  position:absolute;
+  z-index:8;
+  top:10px;
+  left:14px;
+  right:14px;
+  display:flex;
+  min-height:20px;
+  justify-content:center;
+  gap:6px;
+  padding:2px 4px;
+  border:0;
+  border-radius:0;
+  color:#f9dcae;
+  background:transparent;
+  box-shadow:none;
+  text-align:center;
+}
+#wheel-room .wheel-round-status strong {
+  color:#ffe8b7;
+  font:900 9px/1.2 "Nunito",sans-serif;
+}
+#wheel-room .wheel-round-status span {
+  color:#c8a9b5;
+  font:700 9px/1.2 "Nunito",sans-serif;
+}
+#wheel-room .wheel-specials {
+  position:absolute;
+  z-index:3;
+  top:34px;
+  left:13%;
+  right:13%;
+  display:grid;
+  min-height:66px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:9px;
+  margin:0;
+  align-items:stretch;
+}
+#wheel-room .wheel-special-card {
+  display:flex;
+  min-width:0;
+  min-height:64px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  padding:5px 3px;
+  border:1px solid rgba(255,222,167,.2);
+  border-radius:12px;
+  color:#ffecc9;
+  background:linear-gradient(180deg,rgba(255,243,216,.10),rgba(255,243,216,.045));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+#wheel-room .wheel-special-card.is-placeholder {
+  border-color:rgba(255,230,180,.12);
+  background:rgba(255,255,255,.035);
+}
+#wheel-room .wheel-special-number {
+  color:#ffe7b5;
+  font:800 24px/.95 "Baloo 2","Nunito",sans-serif;
+  letter-spacing:.5px;
+  text-shadow:0 2px 0 rgba(47,17,29,.5);
+}
+#wheel-room .wheel-special-value {
+  display:grid;
+  min-width:46px;
+  min-height:18px;
+  place-items:center;
+  padding:2px 7px;
+  border:1px solid rgba(255,221,149,.17);
+  border-radius:999px;
+  color:#ffe9bf;
+  background:rgba(214,111,43,.26);
+  font:900 10px/1 "Nunito",sans-serif;
+}
+#wheel-room .wheel-stage {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  border-radius:inherit;
+  background:radial-gradient(ellipse at 50% 100%,rgba(255,173,68,.10),transparent 60%);
+  filter:none;
+}
+#wheel-room .wheel-disc {
+  position:absolute;
+  z-index:2;
+  top:146px;
+  left:50%;
+  width:min(104vw,390px);
+  height:min(104vw,390px);
+  aspect-ratio:1;
+  margin:0;
+  border:9px solid #e8ad4c;
+  border-radius:50%;
+  outline:3px solid rgba(255,231,173,.76);
+  outline-offset:-3px;
+  background-color:#29242a;
+  box-shadow:0 0 0 4px #69313d,0 0 0 7px #c98343,inset 0 0 0 3px rgba(255,241,190,.78);
+  transform:translateX(-50%) rotate(0deg);
+  transform-origin:50% 50%;
+  overflow:hidden;
+}
+#wheel-room .wheel-disc:before {
+  inset:4%;
+  border:2px solid rgba(255,231,180,.95);
+  box-shadow:0 0 0 2px rgba(64,34,26,.42),inset 0 0 8px rgba(0,0,0,.2);
+}
+#wheel-room .wheel-disc:after {
+  inset:18%;
+  border:2px solid rgba(255,227,164,.72);
+}
+#wheel-room .wheel-numbers { position:absolute;inset:0;z-index:2; }
+#wheel-room .wheel-pocket {
+  display:grid;
+  width:28px;
+  height:34px;
+  place-items:center;
+  border:1px solid rgba(255,238,202,.56);
+  border-radius:4px;
+  color:#fff9e9;
+  background:#343141;
+  box-shadow:0 1px 2px rgba(0,0,0,.3);
+  font:900 11px/1 "Nunito",sans-serif;
+  text-shadow:0 1px 2px rgba(0,0,0,.85);
+}
+#wheel-room .wheel-pocket.red { background:linear-gradient(180deg,#db5262,#9e293d); }
+#wheel-room .wheel-pocket.black { background:linear-gradient(180deg,#4b4654,#211d2b); }
+#wheel-room .wheel-pocket.green { background:linear-gradient(180deg,#3aa86c,#176243); }
+#wheel-room .wheel-hub {
+  width:26%;
+  border:4px solid #ffe6a0;
+  color:#fff3c7;
+  background:radial-gradient(circle at 34% 25%,#f6c15e 0%,#c06a30 45%,#7a3425 100%);
+  box-shadow:0 0 0 3px #71371f,0 4px 10px rgba(30,17,13,.4),inset 0 2px 4px rgba(255,255,255,.55);
+}
+#wheel-room .wheel-hub span { font:900 23px/1 "Baloo 2",sans-serif; }
+#wheel-room .wheel-hub small { font-size:6px;letter-spacing:.7px; }
+#wheel-room .wheel-pointer {
+  position:absolute;
+  z-index:5;
+  top:141px;
+  left:50%;
+  width:0;height:0;
+  border-left:11px solid transparent;
+  border-right:11px solid transparent;
+  border-top:20px solid #fff0ad;
+  filter:drop-shadow(0 2px 1px #71371f);
+  transform:translateX(-50%);
+}
+#wheel-room .wheel-ball {
+  z-index:6;
+  width:12px;height:12px;
+  border:1px solid #8e714c;
+  background:radial-gradient(circle at 32% 26%,#fff 0%,#f8f2df 42%,#c7b9a2 76%,#81715f 100%);
+  box-shadow:0 0 0 2px rgba(255,244,213,.38),0 2px 5px rgba(25,15,12,.55);
+}
+#wheel-room .wheel-result.wheel-empty-overlay {
+  position:absolute;
+  z-index:10;
+  top:50%;
+  left:50%;
+  display:flex;
+  width:230px;
+  min-height:132px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:14px 18px;
+  border:1px solid rgba(255,230,178,.11);
+  border-radius:15px;
+  color:#fff2df;
+  background:rgba(44,23,39,.96);
+  box-shadow:0 12px 30px rgba(13,5,17,.4);
+  transform:translate(-50%,-50%);
+}
+#wheel-room .wheel-result.wheel-empty-overlay[hidden] { display:none!important; }
+.wheel-prompt-icon { display:block;width:53px;height:53px; }
+.wheel-prompt-icon svg { width:100%;height:100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18)); }
+#wheel-room .wheel-empty-overlay strong {
+  color:#fff3dd;
+  font:800 16px/1.2 "Nunito",sans-serif;
+}
+#wheel-room .wheel-empty-overlay small {
+  color:#d5b8b8;
+  font:700 10px/1.2 "Nunito",sans-serif;
+}
+#wheel-room .wheel-empty-overlay.has-win { border-color:#efc46d;background:rgba(76,35,43,.97); }
+#wheel-room .wheel-my-bets {
+  display:grid;
+  gap:0;
+  margin:18px 22px 0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  color:#fff0d6;
+  background:transparent;
+  box-shadow:none;
+}
+#wheel-room .wheel-my-bets-heading {
+  display:block;
+  margin:0 0 10px;
+}
+#wheel-room .wheel-my-bets-heading strong {
+  color:#ffe8c8;
+  font:700 16px/1.1 "Nunito",sans-serif;
+}
+#wheel-room .wheel-my-bets-list {
+  display:flex;
+  min-height:102px;
+  max-height:102px;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:10px 12px;
+  border:1px solid rgba(255,227,182,.12);
+  border-radius:17px;
+  color:#bba9b4;
+  background:linear-gradient(180deg,#613047,#48243a);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  font:700 13px/1.25 "Nunito",sans-serif;
+  text-align:center;
+}
+#wheel-room .wheel-my-bet-row {
+  display:flex;
+  width:100%;
+  justify-content:space-between;
+  gap:8px;
+  padding:2px 4px;
+  color:#fff0d8;
+  font-size:11px;
+}
+#wheel-room .wheel-my-bet-row strong { color:#ffd57b; }
+#wheel-room .wheel-my-bets-total {
+  display:flex;
+  min-height:33px;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  margin-top:0;
+  padding:5px 8px;
+  border:0;
+  border-radius:0 0 14px 14px;
+  color:#f4dfd9;
+  background:rgba(27,15,27,.4);
+  font:600 12px/1 "Nunito",sans-serif;
+}
+#wheel-room .wheel-my-bets-total strong { color:#fff5e6;font-size:13px;font-weight:900; }
+#wheel-room .wheel-my-bets-total img { width:14px;height:14px;object-fit:contain; }
+
+#wheel-room .wheel-balance-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:19px 22px 12px;
+  color:#ffe9cf;
+  font:600 16px/1.1 "Nunito",sans-serif;
+}
+#wheel-room .wheel-balance-row strong {
+  display:flex;
+  min-width:92px;
+  min-height:48px;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:7px 15px;
+  border:1px solid rgba(255,230,186,.1);
+  border-radius:999px;
+  color:#fff5e4;
+  background:linear-gradient(180deg,#69364b,#4e2940);
+  font:900 18px/1 "Nunito",sans-serif;
+}
+#wheel-room .wheel-balance-row img { width:19px;height:19px;object-fit:contain; }
+
+#wheel-room .wheel-bet-card {
+  display:grid;
+  gap:12px;
+  margin:0 22px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  color:#fff0df;
+  background:transparent;
+  box-shadow:none;
+}
+#wheel-room .wheel-stake-entry {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 78px 78px;
+  gap:9px;
+}
+#wheel-room .wheel-stake-entry input {
+  width:100%;
+  min-width:0;
+  height:59px;
+  padding:0 17px;
+  border:1px solid rgba(255,229,182,.08);
+  border-radius:999px;
+  outline:none;
+  color:#fff3e1;
+  background:linear-gradient(180deg,#65364c,#4e2a41);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  font:600 16px/1 "Nunito",sans-serif;
+}
+#wheel-room .wheel-stake-entry input::placeholder { color:#c4aeb9;opacity:1; }
+#wheel-room .wheel-stake-entry input::-webkit-outer-spin-button,
+#wheel-room .wheel-stake-entry input::-webkit-inner-spin-button { margin:0;-webkit-appearance:none; }
+#wheel-room .wheel-stake-entry button {
+  min-width:0;
+  height:59px;
+  border:1px solid rgba(255,229,182,.08);
+  border-radius:999px;
+  color:#fff0df;
+  background:linear-gradient(180deg,#65364c,#4e2a41);
+  font:600 16px/1 "Nunito",sans-serif;
+}
+#wheel-room .wheel-stake-add {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+}
+#wheel-room .wheel-stake-add button {
+  min-width:0;
+  height:57px;
+  border:1px solid rgba(255,229,182,.08);
+  border-radius:999px;
+  color:#fff0df;
+  background:linear-gradient(180deg,#65364c,#4e2a41);
+  font:600 15px/1 "Nunito",sans-serif;
+}
+#wheel-room .wheel-table-title {
+  margin:4px 0 2px;
+  color:#ffe9cf;
+  font:600 16px/1.1 "Nunito",sans-serif;
+}
+#wheel-room .wheel-bet-table { display:grid;gap:12px; }
+#wheel-room .wheel-bet-row { display:grid;gap:10px; }
+#wheel-room .wheel-bet-row--three { grid-template-columns:1.45fr 1fr 1.45fr; }
+#wheel-room .wheel-bet-row--two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#wheel-room .wheel-bet-row .bet-chip {
+  display:flex;
+  min-width:0;
+  height:58px;
+  min-height:58px;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  padding:0 0 0 13px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:999px;
+  color:#fffaf0;
+  box-shadow:none;
+  font:700 14px/1 "Nunito",sans-serif;
+  text-align:center;
+  text-shadow:none;
+}
+#wheel-room .wheel-bet-row .bet-chip span { flex:1 1 auto;min-width:0;white-space:nowrap; }
+#wheel-room .wheel-bet-row .bet-chip b {
+  display:flex;
+  width:39px;
+  min-width:39px;
+  height:100%;
+  flex:0 0 39px;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  border-left:1px solid rgba(255,255,255,.09);
+  border-radius:0 999px 999px 0;
+  color:rgba(255,255,255,.78);
+  background:rgba(35,21,53,.17);
+  font:800 11px/1.1 "Nunito",sans-serif;
+}
+#wheel-room .bet-red { background:linear-gradient(110deg,#d73559,#bd2748); }
+#wheel-room .bet-green { background:linear-gradient(110deg,#35ad5b,#258f4c); }
+#wheel-room .bet-black { background:linear-gradient(110deg,#3c4050,#2c2d3b); }
+#wheel-room .bet-blue { background:linear-gradient(110deg,#347bd9,#285ec0); }
+#wheel-room .bet-yellow { background:linear-gradient(110deg,#e4b33f,#c99730); }
+#wheel-room .bet-purple { background:linear-gradient(110deg,#8650d5,#6840bf); }
+#wheel-room .wheel-bet-row .bet-chip.is-selected {
+  outline:3px solid #ffe8ad;
+  outline-offset:1px;
+  filter:brightness(1.13);
+  box-shadow:0 0 0 2px #c87935;
+}
+#wheel-room .wheel-number-toggle {
+  display:flex;
+  min-height:58px;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:0 0 0 16px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:999px;
+  color:#fffaf0;
+  background:linear-gradient(110deg,#7252d7,#5540cf);
+  box-shadow:none;
+  font:700 15px/1 "Nunito",sans-serif;
+}
+#wheel-room .wheel-number-toggle-symbol {
+  display:grid;
+  width:28px;height:28px;
+  flex:0 0 28px;
+  place-items:center;
+  border:1.5px solid rgba(255,255,255,.85);
+  border-radius:50%;
+  font-size:18px;
+}
+#wheel-room .wheel-number-toggle b {
+  display:flex;
+  width:39px;
+  min-height:58px;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 39px;
+  border-left:1px solid rgba(255,255,255,.13);
+  color:rgba(255,255,255,.8);
+  background:rgba(37,20,73,.18);
+  font:800 11px/1 "Nunito",sans-serif;
+}
+#wheel-room .wheel-number-grid {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;
+  padding:10px;
+  border:1px solid rgba(255,226,179,.12);
+  border-radius:16px;
+  background:rgba(255,255,255,.055);
+}
+#wheel-room .wheel-number {
+  min-height:36px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:9px;
+  color:white;
+  font:900 11px/1 "Nunito",sans-serif;
+}
+#wheel-room .wheel-number-grid[hidden] { display:none!important; }
+#wheel-room .wheel-number.is-selected { outline:2px solid #ffe8ad;outline-offset:1px; }
+@media(max-width:380px) {
+  .wheel-screen-header { height:68px;min-height:68px;padding:0 17px; }
+  .wheel-history-section { padding:17px 17px 12px; }
+  #wheel-room .wheel-history { min-height:59px;padding:6px 8px;gap:5px; }
+  #wheel-room .wheel-history-items { gap:6px; }
+  #wheel-room .wheel-history-items b { width:36px;height:36px;flex-basis:36px;font-size:17px; }
+  .wheel-arena-card { height:255px;min-height:255px;margin:0 17px; }
+  #wheel-room .wheel-specials { top:32px;left:11%;right:11%;gap:6px; }
+  #wheel-room .wheel-special-card { min-height:55px; }
+  #wheel-room .wheel-disc { top:136px;width:min(108vw,368px);height:min(108vw,368px); }
+  #wheel-room .wheel-pointer { top:131px; }
+  #wheel-room .wheel-my-bets { margin:16px 17px 0; }
+  #wheel-room .wheel-balance-row { margin:16px 17px 10px; }
+  #wheel-room .wheel-bet-card { margin:0 17px;gap:10px; }
+  #wheel-room .wheel-stake-entry { grid-template-columns:minmax(0,1fr) 62px 62px;gap:7px; }
+  #wheel-room .wheel-stake-entry input,#wheel-room .wheel-stake-entry button { height:54px;font-size:14px; }
+  #wheel-room .wheel-stake-add button { height:50px;font-size:13px; }
+  #wheel-room .wheel-bet-row { gap:7px; }
+  #wheel-room .wheel-bet-table { gap:9px; }
+  #wheel-room .wheel-bet-row .bet-chip { height:52px;min-height:52px;padding-left:9px;font-size:12px; }
+  #wheel-room .wheel-bet-row .bet-chip b { width:32px;min-width:32px;flex-basis:32px;font-size:10px; }
+  #wheel-room .wheel-number-toggle { min-height:52px;font-size:13px; }
+  #wheel-room .wheel-number-toggle b { min-height:52px;width:33px;min-width:33px;flex-basis:33px; }
+}
