@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800;900;1000&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=15" />
+    <link rel="stylesheet" href="./styles.css?v=16" />
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="./app.js?v=15" defer></script>
+    <script src="./app.js?v=16" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -108,11 +108,64 @@
             </div>
             <div class="games-catalog-grid">
               <button type="button" class="catalog-game-card catalog-game-card--wheel" data-open-wheel="Wheel">
-                <span class="catalog-game-art" aria-hidden="true"><span class="catalog-wheel-preview"><i></i></span><b class="catalog-game-tag">0–36</b></span>
+                <span class="catalog-game-art" aria-hidden="true">
+                  <svg class="catalog-game-emblem" viewBox="0 0 180 150" role="img" aria-label="">
+                    <defs><radialGradient id="cwGold"><stop stop-color="#fff5bb"/><stop offset=".7" stop-color="#f8b83f"/><stop offset="1" stop-color="#a94b22"/></radialGradient><linearGradient id="cwRim" x2="0" y2="1"><stop stop-color="#fff0a5"/><stop offset=".55" stop-color="#e79a32"/><stop offset="1" stop-color="#8f3c25"/></linearGradient></defs>
+                    <ellipse cx="90" cy="130" rx="57" ry="9" fill="#4a281e" opacity=".3"/>
+                    <circle cx="90" cy="72" r="61" fill="url(#cwRim)" stroke="#74351f" stroke-width="5"/>
+                    <circle cx="90" cy="72" r="53" fill="#f8d77b" stroke="#fff1b3" stroke-width="3"/>
+                    <g transform="translate(90 72)">
+                      <path d="M0 0V-49A49 49 0 0 1 8.5-48.3Z" fill="#21845a"/>
+                      <path d="M0 0 8.5-48.3A49 49 0 0 1 25-42Z" fill="#b83243"/>
+                      <path d="M0 0 25-42A49 49 0 0 1 42-25Z" fill="#292631"/>
+                      <path d="M0 0 42-25A49 49 0 0 1 48.3-8.5Z" fill="#b83243"/>
+                      <path d="M0 0 48.3-8.5A49 49 0 0 1 49 0Z" fill="#292631"/>
+                      <path d="M0 0 49 0A49 49 0 0 1 42 25Z" fill="#b83243"/>
+                      <path d="M0 0 42 25A49 49 0 0 1 25 42Z" fill="#292631"/>
+                      <path d="M0 0 25 42A49 49 0 0 1 8.5 48.3Z" fill="#b83243"/>
+                      <path d="M0 0 8.5 48.3A49 49 0 0 1-8.5 48.3Z" fill="#292631"/>
+                      <path d="M0 0-8.5 48.3A49 49 0 0 1-25 42Z" fill="#b83243"/>
+                      <path d="M0 0-25 42A49 49 0 0 1-42 25Z" fill="#292631"/>
+                      <path d="M0 0-42 25A49 49 0 0 1-49 0Z" fill="#b83243"/>
+                      <path d="M0 0-49 0A49 49 0 0 1-42-25Z" fill="#292631"/>
+                      <path d="M0 0-42-25A49 49 0 0 1-25-42Z" fill="#b83243"/>
+                      <path d="M0 0-25-42A49 49 0 0 1-8.5-48.3Z" fill="#292631"/>
+                      <path d="M0 0-8.5-48.3A49 49 0 0 1 0-49Z" fill="#b83243"/>
+                    </g>
+                    <circle cx="90" cy="72" r="17" fill="url(#cwGold)" stroke="#7d3b20" stroke-width="4"/>
+                    <circle cx="90" cy="72" r="6" fill="#fff3c0"/>
+                    <path d="m81 8 9-12 9 12-9 8Z" fill="#fff2b0" stroke="#74351f" stroke-width="2"/>
+                    <path d="m90 15 0 12" stroke="#74351f" stroke-width="3" stroke-linecap="round"/>
+                    <path d="m30 30 5-7 5 7-5 7Z M140 30l5-7 5 7-5 7Z" fill="#fff1a8"/>
+                  </svg>
+                  <b class="catalog-game-tag">0–36</b>
+                </span>
                 <span class="catalog-game-copy"><strong>Wheel</strong><small>Классическая рулетка</small></span>
               </button>
               <button type="button" class="catalog-game-card catalog-game-card--wheelplus" data-open-wheel="Wheel+">
-                <span class="catalog-game-art" aria-hidden="true"><span class="catalog-wheel-preview catalog-wheel-preview--plus"><i></i></span><b class="catalog-game-tag">×500</b></span>
+                <span class="catalog-game-art" aria-hidden="true">
+                  <svg class="catalog-game-emblem catalog-game-emblem--plus" viewBox="0 0 180 150" role="img" aria-label="">
+                    <circle cx="90" cy="72" r="61" fill="#ffda79" stroke="#74351f" stroke-width="5"/>
+                    <circle cx="90" cy="72" r="52" fill="#26356f" stroke="#fff0b0" stroke-width="3"/>
+                    <g transform="translate(90 72)">
+                      <path d="M0 0V-47A47 47 0 0 1 18-43Z" fill="#ffb63e"/>
+                      <path d="M0 0 18-43A47 47 0 0 1 43-18Z" fill="#b83243"/>
+                      <path d="M0 0 43-18A47 47 0 0 1 43 18Z" fill="#55bd87"/>
+                      <path d="M0 0 43 18A47 47 0 0 1 18 43Z" fill="#ffb63e"/>
+                      <path d="M0 0 18 43A47 47 0 0 1-18 43Z" fill="#b83243"/>
+                      <path d="M0 0-18 43A47 47 0 0 1-43 18Z" fill="#55bd87"/>
+                      <path d="M0 0-43 18A47 47 0 0 1-43-18Z" fill="#ffb63e"/>
+                      <path d="M0 0-43-18A47 47 0 0 1-18-43Z" fill="#b83243"/>
+                      <path d="M0 0-18-43A47 47 0 0 1 0-47Z" fill="#55bd87"/>
+                    </g>
+                    <circle cx="90" cy="72" r="16" fill="#ffdb75" stroke="#8e4a25" stroke-width="4"/>
+                    <circle cx="90" cy="72" r="6" fill="#fff7cf"/>
+                    <g fill="#fff3c2" stroke="#8e4a25" stroke-width="2"><rect x="14" y="12" width="48" height="22" rx="9" transform="rotate(-12 14 12)"/><rect x="119" y="12" width="48" height="22" rx="9" transform="rotate(12 119 12)"/></g>
+                    <g fill="#75401f" font-family="Nunito,sans-serif" font-size="12" font-weight="1000" text-anchor="middle"><text x="39" y="29">×150</text><text x="143" y="29">×500</text></g>
+                    <path d="m81 8 9-12 9 12-9 8Z" fill="#fff2b0" stroke="#74351f" stroke-width="2"/>
+                  </svg>
+                  <b class="catalog-game-tag">×500</b>
+                </span>
                 <span class="catalog-game-copy"><strong>Wheel+</strong><small>Рулетка с множителями</small></span>
               </button>
             </div>
@@ -140,26 +193,40 @@
           </div>
           <div class="wheel-bet-card">
             <div class="wheel-bet-header"><div><span class="section-kicker">ТВОЯ СТАВКА</span><h2>Выбери числа</h2></div><div class="wheel-balance">Баланс <strong id="wheel-balance">—</strong></div></div>
-            <div class="wheel-bet-categories">
-              <button type="button" data-bet-type="color" data-bet-value="red" class="bet-chip bet-red">Красное <b>×2</b></button>
-              <button type="button" data-bet-type="color" data-bet-value="black" class="bet-chip bet-black">Чёрное <b>×2</b></button>
-              <button type="button" data-bet-type="parity" data-bet-value="even" class="bet-chip">Чёт <b>×2</b></button>
-              <button type="button" data-bet-type="parity" data-bet-value="odd" class="bet-chip">Нечёт <b>×2</b></button>
-              <button type="button" data-bet-type="range" data-bet-value="low" class="bet-chip">1–18 <b>×2</b></button>
-              <button type="button" data-bet-type="range" data-bet-value="high" class="bet-chip">19–36 <b>×2</b></button>
-            </div>
-            <div class="wheel-dozens">
-              <button type="button" data-bet-type="dozen" data-bet-value="1" class="bet-chip">1–12 <b>×3</b></button>
-              <button type="button" data-bet-type="dozen" data-bet-value="2" class="bet-chip">13–24 <b>×3</b></button>
-              <button type="button" data-bet-type="dozen" data-bet-value="3" class="bet-chip">25–36 <b>×3</b></button>
+            <div class="wheel-bet-section">
+              <div class="wheel-bet-section-title"><span>ВНЕШНИЕ СТАВКИ</span><small>Выбери один или несколько вариантов</small></div>
+              <div class="wheel-bet-categories">
+                <button type="button" data-bet-type="color" data-bet-value="red" class="bet-chip bet-red"><span class="bet-chip-main">Красное</span><b>×2</b></button>
+                <button type="button" data-bet-type="color" data-bet-value="black" class="bet-chip bet-black"><span class="bet-chip-main">Чёрное</span><b>×2</b></button>
+                <button type="button" data-bet-type="parity" data-bet-value="even" class="bet-chip"><span class="bet-chip-main">Чёт</span><b>×2</b></button>
+                <button type="button" data-bet-type="parity" data-bet-value="odd" class="bet-chip"><span class="bet-chip-main">Нечёт</span><b>×2</b></button>
+                <button type="button" data-bet-type="range" data-bet-value="low" class="bet-chip"><span class="bet-chip-main">1–18</span><b>×2</b></button>
+                <button type="button" data-bet-type="range" data-bet-value="high" class="bet-chip"><span class="bet-chip-main">19–36</span><b>×2</b></button>
+              </div>
+              <div class="wheel-bet-section-title wheel-bet-section-title--dozens"><span>ДЮЖИНЫ</span><small>Выплата ×3</small></div>
+              <div class="wheel-dozens">
+                <button type="button" data-bet-type="dozen" data-bet-value="1" class="bet-chip"><span class="bet-chip-main">1–12</span><b>×3</b></button>
+                <button type="button" data-bet-type="dozen" data-bet-value="2" class="bet-chip"><span class="bet-chip-main">13–24</span><b>×3</b></button>
+                <button type="button" data-bet-type="dozen" data-bet-value="3" class="bet-chip"><span class="bet-chip-main">25–36</span><b>×3</b></button>
+              </div>
             </div>
             <button type="button" class="wheel-number-toggle" id="wheel-number-toggle" aria-expanded="false" aria-controls="wheel-number-grid">
-              <span class="wheel-number-toggle-icon">▦</span><span>Числа 0–36</span><b id="wheel-number-toggle-count">Открыть</b>
+              <span class="wheel-number-toggle-icon">▦</span><span>Выбрать конкретное число</span><b id="wheel-number-toggle-count">Открыть</b>
             </button>
             <div class="wheel-number-grid" id="wheel-number-grid" hidden></div>
-            <div class="wheel-selected" id="wheel-selected">Выбери одно или несколько полей ставки</div>
-            <div class="wheel-stake-row"><label for="wheel-stake">Ставка на выбранное поле</label><div class="wheel-stake-controls"><button type="button" id="wheel-stake-minus" aria-label="Уменьшить ставку">−</button><input id="wheel-stake" type="number" min="1" step="1" value="10" inputmode="numeric"><button type="button" id="wheel-stake-plus" aria-label="Увеличить ставку">+</button></div></div>
-            <div class="wheel-actions"><button type="button" class="wheel-clear" id="wheel-clear">Очистить</button><button type="button" class="wheel-spin" id="wheel-spin">Крутить колесо <span>↗</span></button></div>
+            <div class="wheel-selection-summary" id="wheel-selected">Выбери поля ставки выше</div>
+            <div class="wheel-stake-panel">
+              <div class="wheel-stake-heading"><span>СУММА СТАВКИ</span><small>На каждое выбранное поле</small></div>
+              <div class="wheel-stake-quick" role="group" aria-label="Быстрый выбор суммы">
+                <button type="button" data-stake-quick="10" class="is-active">10</button>
+                <button type="button" data-stake-quick="25">25</button>
+                <button type="button" data-stake-quick="50">50</button>
+                <button type="button" data-stake-quick="100">100</button>
+              </div>
+              <div class="wheel-stake-row"><label for="wheel-stake">Своя сумма</label><div class="wheel-stake-controls"><button type="button" id="wheel-stake-minus" aria-label="Уменьшить ставку">−</button><input id="wheel-stake" type="number" min="1" step="1" value="10" inputmode="numeric"><button type="button" id="wheel-stake-plus" aria-label="Увеличить ставку">+</button></div></div>
+              <div class="wheel-total-row"><span>Общая сумма</span><strong id="wheel-total-stake">0 монет</strong></div>
+            </div>
+            <div class="wheel-actions"><button type="button" class="wheel-clear" id="wheel-clear">Сбросить</button><button type="button" class="wheel-spin" id="wheel-spin">Крутить колесо <span>↗</span></button></div>
             <p class="wheel-rules-note">Выплаты указаны с учётом ставки. Все монеты Hollow Caz виртуальные.</p>
           </div>
           </div>
