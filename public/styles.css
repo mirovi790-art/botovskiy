@@ -2192,3 +2192,86 @@ button { font: inherit; }
   font-weight:1000;
 }
 #wheel-room > .wheel-history .wheel-history-items { min-width:0; }
+
+
+/* v19 — compact, one-screen roulette betting layout */
+#wheel-room { gap:7px; }
+#wheel-room .wheel-back { min-height:32px;padding:5px 10px;border-radius:11px;font-size:11px; }
+#wheel-room > .wheel-history { min-height:43px;padding:7px 9px;border-radius:14px;gap:7px; }
+#wheel-room > .wheel-history > span { font-size:9px; }
+#wheel-room .wheel-history-items b { flex-basis:25px;width:25px;height:25px;font-size:10px; }
+#wheel-room .wheel-heading { margin:0; }
+#wheel-room .wheel-heading h1 { font-size:20px;line-height:1.05; }
+#wheel-room .wheel-heading p { margin:2px 0;font-size:10px; }
+#wheel-room .wheel-game-card { padding:9px;border-radius:18px; }
+#wheel-room .wheel-topline { font-size:9px; }
+#wheel-room .wheel-specials { min-height:49px;margin:5px 0 0;gap:6px; }
+#wheel-room .wheel-special-card { min-height:44px;padding:5px 7px;border-radius:11px; }
+#wheel-room .wheel-special-number { font-size:19px;line-height:1; }
+#wheel-room .wheel-special-value { font-size:9px;line-height:1; }
+#wheel-room .wheel-special-card small { font-size:7px; }
+#wheel-room .wheel-stage { width:min(66vw,248px);margin:5px auto 7px;padding:3px; }
+#wheel-room .wheel-disc { border-width:5px; }
+#wheel-room .wheel-hub { border-width:3px; }
+#wheel-room .wheel-result { min-height:34px;padding:5px 8px;border-radius:11px; }
+#wheel-room .wheel-result span { font-size:7px; }
+#wheel-room .wheel-result strong { font-size:14px; }
+#wheel-room .wheel-result small { font-size:8px; }
+#wheel-room .wheel-my-bets { gap:5px;padding:8px 10px;border-radius:14px; }
+#wheel-room .wheel-my-bets-heading strong { font-size:11px; }
+#wheel-room .wheel-my-bets-heading span { font-size:9px; }
+#wheel-room .wheel-my-bets-list { max-height:54px;min-height:26px;padding:5px 7px;gap:3px;font-size:10px; }
+#wheel-room .wheel-my-bets-total { padding-top:4px;font-size:9px; }
+#wheel-room .wheel-my-bets-total strong { font-size:11px; }
+#wheel-room .wheel-round-status { min-height:30px;padding:6px 9px;border-radius:11px;font-size:9px; }
+#wheel-room .wheel-bet-card { gap:8px;padding:9px;border-radius:18px; }
+#wheel-room .wheel-bet-header h2 { font-size:15px; }
+#wheel-room .wheel-balance { padding:5px 9px;font-size:9px; }
+#wheel-room .wheel-balance strong { font-size:12px; }
+#wheel-room .wheel-stake-panel { gap:6px;padding:7px;border-radius:12px; }
+#wheel-room .wheel-stake-heading { font-size:9px; }
+#wheel-room .wheel-stake-quick { gap:5px; }
+#wheel-room .wheel-stake-quick button { min-height:31px;border-radius:10px;font-size:11px;box-shadow:0 2px 0 #d6a46a; }
+#wheel-room .wheel-stake-row { font-size:9px; }
+#wheel-room .wheel-stake-controls button { width:28px;height:28px;border-radius:8px; }
+#wheel-room .wheel-stake-controls input { width:72px;height:29px;border-radius:8px;font-size:11px; }
+#wheel-room .wheel-total-row { padding-top:5px;font-size:9px; }
+#wheel-room .wheel-bet-section { gap:6px; }
+#wheel-room .wheel-bet-section-title { font-size:9px; }
+#wheel-room .wheel-bet-categories { gap:6px; }
+#wheel-room .bet-chip { min-height:37px;padding-left:9px;border-radius:12px;font-size:11px; }
+#wheel-room .bet-chip b { min-width:29px;font-size:9px; }
+#wheel-room .wheel-dozens { gap:5px; }
+#wheel-room .wheel-dozens .bet-chip { min-height:35px;font-size:9px; }
+#wheel-room .wheel-number-toggle { min-height:36px;border-radius:11px;font-size:10px; }
+#wheel-room .wheel-number-grid { gap:4px; }
+#wheel-room .wheel-number { min-height:30px;border-radius:8px;font-size:10px; }
+#wheel-room .wheel-selection-summary { font-size:8px; }
+#wheel-room .wheel-actions,#wheel-room .wheel-rules-note { display:none!important; }
+
+/* Correctly proportioned full-bleed square artwork and crisp multiplier badges. */
+#games-catalog .catalog-game-card { aspect-ratio:1/1; }
+#games-catalog .catalog-game-art { position:absolute;inset:0;display:block;width:100%;height:100%;overflow:hidden; }
+#games-catalog .catalog-game-emblem { position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;transform:scale(1.08);transform-origin:center; }
+#games-catalog .catalog-game-emblem--plus { transform:scale(1.1); }
+#games-catalog .catalog-game-tag {
+  display:grid;place-items:center;min-width:42px;min-height:25px;padding:2px 7px;
+  border:1.5px solid rgba(255,255,255,.82);border-radius:999px;
+  color:#fff9e8;font:1000 12px/1 "Nunito",sans-serif;letter-spacing:0;
+  background:linear-gradient(180deg,#f7b83f,#d85a28);
+  box-shadow:0 2px 0 rgba(87,35,22,.55),0 3px 8px rgba(27,15,27,.25);
+  text-shadow:0 1px 1px rgba(80,35,22,.5);
+}
+#games-catalog .catalog-game-card--wheelplus .catalog-game-tag { right:8px;top:8px;bottom:auto; }
+@media(max-height:760px) {
+  #wheel-room { gap:5px; }
+  #wheel-room .wheel-stage { width:min(58vw,210px); }
+  #wheel-room .wheel-game-card { padding:7px; }
+  #wheel-room .wheel-bet-card { gap:6px;padding:7px; }
+  #wheel-room .wheel-my-bets { padding:6px 8px; }
+}
+@media(max-width:370px) {
+  #wheel-room .wheel-stage { width:min(62vw,218px); }
+  #wheel-room .wheel-special-card { min-width:0; }
+  #wheel-room .wheel-stake-quick button { font-size:10px; }
+}
