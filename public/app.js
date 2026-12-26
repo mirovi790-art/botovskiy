@@ -484,9 +484,16 @@
       const ballTurns = 8;
       const ballStartRadius = 43;
       const ballEndRadius = 36;
+      const stageSize = wheelDisc.parentElement
+        ? wheelDisc.parentElement.getBoundingClientRect().width
+        : wheelDisc.getBoundingClientRect().width;
+      const ballStartPx = stageSize * ballStartRadius / 100;
+      const ballEndPx = stageSize * ballEndRadius / 100;
 
+      wheelBall.style.left = "50%";
+      wheelBall.style.top = "50%";
       wheelDisc.style.willChange = "transform";
-      wheelBall.style.willChange = "left, top, transform";
+      wheelBall.style.willChange = "transform";
 
       function frame(now) {
         const linear = Math.min(1, Math.max(0, (now - startTime) / duration));
@@ -495,11 +502,12 @@
         const wheelRotation = initialRotation + (finalRotation - initialRotation) * eased;
         const ballAngle = -Math.PI / 2 - (Math.PI * 2 * ballTurns * eased);
         const radiusEase = 1 - Math.pow(1 - eased, 2.2);
-        const ballRadius = ballStartRadius + (ballEndRadius - ballStartRadius) * radiusEase;
+        const ballRadius = ballStartPx + (ballEndPx - ballStartPx) * radiusEase;
 
         wheelDisc.style.transform = "rotate(" + wheelRotation + "deg)";
-        wheelBall.style.left = (50 + Math.cos(ballAngle) * ballRadius) + "%";
-        wheelBall.style.top = (50 + Math.sin(ballAngle) * ballRadius) + "%";
+        wheelBall.style.transform = "translate3d(-50%,-50%,0) translate3d(" +
+          (Math.cos(ballAngle) * ballRadius) + "px," +
+          (Math.sin(ballAngle) * ballRadius) + "px,0)";
 
         if (linear < 1) {
           requestAnimationFrame(frame);
@@ -510,8 +518,8 @@
         wheelDisc.dataset.rotation = String(finalRotation);
         wheelDisc.style.transform = "rotate(" + finalRotation + "deg)";
         wheelBall.style.left = "50%";
-        wheelBall.style.top = (50 - ballEndRadius) + "%";
-        wheelBall.style.transform = "translate3d(-50%,-50%,0) scale(1)";
+        wheelBall.style.top = "50%";
+        wheelBall.style.transform = "translate3d(-50%,-50%,0) translate3d(0px," + (-ballEndPx) + "px,0)";
         wheelDisc.style.willChange = "auto";
         wheelBall.style.willChange = "auto";
         resolve();
