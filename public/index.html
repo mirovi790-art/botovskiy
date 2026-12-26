@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#fff1d4" />
     <meta name="description" content="Игровой клуб — мини-приложение с играми." />
-    <title>Игровой клуб</title>
+    <title>Hollow Caz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800;900;1000&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <script src="./app.js" defer></script>
@@ -13,12 +16,12 @@
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="На главную">
-          <span class="brand-mark" aria-hidden="true">7</span>
-          <span class="brand-name">Игровой клуб</span>
+        <a class="brand" href="#" aria-label="Hollow Caz — главная">
+          <span class="brand-mark" aria-hidden="true"><img src="./assets/hollow-coin.svg" alt="" /></span>
+          <span class="brand-name">Hollow Caz</span>
         </a>
         <a class="coin-pill" href="#balance" aria-label="Твой баланс: 1250 монет">
-          <span class="coin-icon coin-icon--small" aria-hidden="true">★</span>
+          <img class="coin-art coin-art--small" src="./assets/hollow-coin.svg" alt="" />
           <span class="coin-value" id="top-balance">1 250</span>
           <span class="coin-plus" aria-hidden="true">
             <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
@@ -28,16 +31,9 @@
 
       <main class="main-content">
         <section class="hero-card" aria-labelledby="hero-title">
-          <div class="hero-copy">
-            <span class="eyebrow">ТВОЙ ИГРОВОЙ МИР</span>
-            <h1 id="hero-title">Готов к новой игре?</h1>
-            <p>Выбирай любимый режим и играй просто ради веселья.</p>
-          </div>
-
           <div class="hero-mascot" aria-hidden="true">
             <span class="sparkle sparkle--one">✦</span>
             <span class="sparkle sparkle--two">✧</span>
-            <span class="floating-coin floating-coin--one">★</span>
             <svg class="mascot-machine" viewBox="0 -24 230 254" role="img" aria-label="">
               <ellipse cx="116" cy="210" rx="82" ry="12" fill="#d97832" opacity=".22"/>
               <path d="M75 41c-4-19 10-34 25-32 10-17 36-7 37 10 18-3 31 12 23 29" fill="#ffbf35" stroke="#ad501c" stroke-width="5" stroke-linejoin="round"/>
@@ -60,12 +56,11 @@
               <path d="M81 191l-7 16M157 191l7 16" stroke="#a84e27" stroke-width="4" stroke-linecap="round"/>
             </svg>
           </div>
-          <span class="hero-caption">Играй в своём темпе <span aria-hidden="true">☀</span></span>
         </section>
 
         <section class="balance-card" id="balance" aria-label="Твой баланс">
           <div class="balance-coin" aria-hidden="true">
-            <span class="coin-icon">★</span>
+            <img class="coin-art" src="./assets/hollow-coin.svg" alt="" />
           </div>
           <div class="balance-copy">
             <span class="balance-label">Твой баланс</span>
@@ -85,16 +80,7 @@
           <div class="games-grid">
             <button class="game-card game-card--slots" type="button" data-game="Слоты">
               <span class="game-art game-art--slots" aria-hidden="true">
-                <svg viewBox="0 0 150 112">
-                  <ellipse cx="75" cy="101" rx="55" ry="7" fill="#a94c20" opacity=".2"/>
-                  <path d="M37 24h71c9 0 16 7 16 16v47c0 9-7 16-16 16H37c-9 0-16-7-16-16V40c0-9 7-16 16-16z" fill="#e96b35" stroke="#9b421e" stroke-width="5"/>
-                  <rect x="31" y="32" width="81" height="58" rx="9" fill="#fff0d9" stroke="#9b421e" stroke-width="5"/>
-                  <path d="M58 34v54M85 34v54" stroke="#e5c7a2" stroke-width="3"/>
-                  <g fill="#e44d35" font-family="Arial, sans-serif" font-size="31" font-weight="900" text-anchor="middle"><text x="45" y="71">7</text><text x="72" y="71">7</text><text x="99" y="71">7</text></g>
-                  <path d="M121 37l10-17" stroke="#985020" stroke-width="7" stroke-linecap="round"/>
-                  <circle cx="133" cy="15" r="9" fill="#f15a40" stroke="#a93f26" stroke-width="3"/>
-                  <path d="M44 21l8-13 8 13" fill="#ffcb46" stroke="#b65c24" stroke-width="3" stroke-linejoin="round"/>
-                </svg>
+                <img class="game-art-image" src="./assets/slots-art.svg" alt="" />
               </span>
               <span class="game-card-footer">
                 <span class="game-title">Слоты</span>
@@ -106,18 +92,7 @@
 
             <button class="game-card game-card--more" type="button" data-game="Другие игры">
               <span class="game-art game-art--cards" aria-hidden="true">
-                <span class="playing-card playing-card--back">♦</span>
-                <span class="playing-card playing-card--front"><b>A</b><span>♥</span></span>
-                <span class="game-die" aria-hidden="true">
-                  <svg viewBox="0 0 48 48">
-                    <rect x="5" y="5" width="38" height="38" rx="9" fill="#fff5df" stroke="#cf8a43" stroke-width="3"/>
-                    <circle cx="15" cy="15" r="3.2" fill="#8d5134"/>
-                    <circle cx="33" cy="15" r="3.2" fill="#8d5134"/>
-                    <circle cx="24" cy="24" r="3.2" fill="#8d5134"/>
-                    <circle cx="15" cy="33" r="3.2" fill="#8d5134"/>
-                    <circle cx="33" cy="33" r="3.2" fill="#8d5134"/>
-                  </svg>
-                </span>
+                <img class="game-art-image" src="./assets/other-games-art.svg" alt="" />
               </span>
               <span class="game-card-footer">
                 <span class="game-title">Другие игры</span>
@@ -153,7 +128,7 @@
 
       </main>
 
-      <footer class="app-version" aria-label="Версия приложения">v1</footer>
+      <footer class="app-version" aria-label="Версия приложения">v2</footer>
 
       <nav class="bottom-nav" aria-label="Основная навигация">
         <button class="nav-item is-active" type="button" data-tab="Главная" aria-current="page">
