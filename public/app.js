@@ -298,6 +298,33 @@
       button.classList.toggle("is-selected", wheelBets.has(key));
     });
     const total = Array.from(wheelBets.values()).reduce((sum, amount) => sum + amount, 0);
+    const betList=document.getElementById("wheel-my-bets-list");
+    const betCount=document.getElementById("wheel-my-bets-count");
+    const betTotal=document.getElementById("wheel-my-bets-total");
+    if (betList) {
+      betList.replaceChildren();
+      if (!wheelBets.size) {
+        const empty=document.createElement("span");
+        empty.textContent="Вы ещё не делали ставок";
+        betList.append(empty);
+      } else {
+        const labels={red:"Красное",black:"Чёрное",even:"Чётное",odd:"Нечётное",low:"1–18",high:"19–36","1":"1–12","2":"13–24","3":"25–36"};
+        wheelBets.forEach((amount,key)=>{
+          const split=key.indexOf(":");
+          const type=key.slice(0,split), value=key.slice(split+1);
+          const row=document.createElement("div");
+          row.className="wheel-my-bet-row";
+          const name=document.createElement("span");
+          name.textContent=type==="number"?"Число "+value:(labels[value]||value);
+          const stake=document.createElement("strong");
+          stake.textContent=formatNumber(amount);
+          row.append(name,stake);
+          betList.append(row);
+        });
+      }
+    }
+    if (betCount) betCount.textContent=wheelBets.size+" выбрано";
+    if (betTotal) betTotal.textContent=formatNumber(total)+" монет";
     const selected = document.getElementById("wheel-selected");
     if (selected) {
       selected.textContent = wheelBets.size
@@ -711,7 +738,6 @@
       if (!response.ok) throw new Error(data.error||"Общий раунд недоступен.");
       wheelBalance=Number(data.balance)||0;
       wheelRound=Number(data.round)||0;
-      renderWheelHistory(data.history);
       const shared=data.shared;
       if (shared&&shared.status==="open") {
         sharedRoundId=shared.id;
