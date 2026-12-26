@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800;900;1000&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=16" />
+    <link rel="stylesheet" href="./styles.css?v=17" />
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="./app.js?v=16" defer></script>
+    <script src="./app.js?v=17" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -191,7 +191,8 @@
             <div class="wheel-result" id="wheel-result" aria-live="polite"><span>ПОСЛЕДНИЙ РЕЗУЛЬТАТ</span><strong>—</strong><small>Сделай ставку и запусти колесо</small></div>
             <div class="wheel-history" id="wheel-history"><span>История:</span><div class="wheel-history-items">—</div></div>
           </div>
-          <div class="wheel-bet-card">
+          <div class="wheel-round-status" id="wheel-round-status" aria-live="polite"><strong>Ожидание ставок</strong><span>Первая ставка откроет общий раунд на 15 секунд</span></div>
+          <div class="wheel-bet-card" id="wheel-bet-card">
             <div class="wheel-bet-header"><div><span class="section-kicker">ТВОЯ СТАВКА</span><h2>Выбери числа</h2></div><div class="wheel-balance">Баланс <strong id="wheel-balance">—</strong></div></div>
             <div class="wheel-bet-section">
               <div class="wheel-bet-section-title"><span>ВНЕШНИЕ СТАВКИ</span><small>Выбери один или несколько вариантов</small></div>
