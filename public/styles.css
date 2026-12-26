@@ -1102,3 +1102,113 @@ button { font: inherit; }
     height: 27px;
   }
 }
+
+
+/* Version 1: precise alignment pass for the Telegram Mini App viewport. */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  width: 100%;
+}
+
+.app-version {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding: 9px 0 5px;
+  color: #b28a68;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .45px;
+  line-height: 14px;
+  text-align: center;
+  user-select: none;
+}
+
+.game-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.game-title {
+  min-width: 0;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.game-arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.game-arrow svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  overflow: visible;
+}
+
+.game-arrow svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.coin-value {
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.coin-plus {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  line-height: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-icon {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 380px) {
+  .game-card-footer {
+    gap: 5px;
+    padding-right: 7px;
+    padding-left: 9px;
+  }
+
+  .game-arrow {
+    flex-basis: 26px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .game-title {
+    font-size: 13px;
+  }
+}
