@@ -13,8 +13,8 @@
   webApp.expand();
 
   try {
-    webApp.setHeaderColor("#fff3d9");
-    webApp.setBackgroundColor("#fff3d9");
+    webApp.setHeaderColor("#fff1d2");
+    webApp.setBackgroundColor("#fff1d2");
   } catch (error) {
     // Appearance methods are not available in every Telegram client.
   }
