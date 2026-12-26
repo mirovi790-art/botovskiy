@@ -11,8 +11,7 @@
     </linearGradient>
   </defs>
   <ellipse cx="160" cy="209" rx="91" ry="9" fill="#120D2D" opacity=".25"/>
-  <path d="M120 43c-8-16 0-27 12-22 8-14 22-12 28 1 11-7 25 3 19 20" fill="#FFC94A" stroke="#8D421C" stroke-width="5" stroke-linejoin="round"/>
-  <path d="m122 36-8-17 20 8 13-18 12 20 20-8-7 19" fill="#FFF0A0" stroke="#A9561D" stroke-width="4" stroke-linejoin="round"/>
+  <path d="m155 19 4 8 8 1-6 6 1.5 8-7.5-4-7.5 4 1.5-8-6-6 8-1z" fill="#FFF0A0" opacity=".9"/>
   <path d="M74 55c0-16 13-29 29-29h111c16 0 29 13 29 29v111c0 21-17 38-38 38H112c-21 0-38-17-38-38z" fill="url(#machineDark)" stroke="#4A1A30" stroke-width="7"/>
   <path d="M84 57c0-11 9-21 21-21h108c12 0 21 10 21 21v103c0 16-13 29-29 29h-92c-16 0-29-13-29-29z" fill="url(#machineGold)" stroke="#FFE59A" stroke-width="3"/>
   <path d="M94 74c0-8 7-15 15-15h100c8 0 15 7 15 15v81c0 9-7 16-16 16h-98c-9 0-16-7-16-16z" fill="#4B2030" stroke="#8B421F" stroke-width="5"/>
