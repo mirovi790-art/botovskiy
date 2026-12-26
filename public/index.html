@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800;900;1000&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=12" />
+    <link rel="stylesheet" href="./styles.css?v=13" />
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="./app.js?v=12" defer></script>
+    <script src="./app.js?v=13" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -100,7 +100,28 @@
       
         </section>
         <section class="page-view page-view--games" data-view="Игры" hidden>
-          <button type="button" class="wheel-back" id="wheel-back">← На главную</button>
+          <div id="games-catalog">
+            <div class="page-heading game-heading">
+              <span class="section-kicker">HOLLOW CAZ • GAME CLUB</span>
+              <h1>Другие игры</h1>
+              <p>Выбери игру, в которую хочешь сыграть</p>
+            </div>
+            <div class="games-catalog-grid">
+              <button type="button" class="catalog-game-card catalog-game-card--wheel" data-open-wheel="Wheel">
+                <span class="catalog-game-art" aria-hidden="true"><span class="catalog-wheel-preview"></span></span>
+                <span class="catalog-game-copy"><strong>Wheel</strong><small>Классическая рулетка • 0–36</small></span>
+                <span class="catalog-game-arrow" aria-hidden="true">›</span>
+              </button>
+              <button type="button" class="catalog-game-card catalog-game-card--wheelplus" data-open-wheel="Wheel+">
+                <span class="catalog-game-art" aria-hidden="true"><span class="catalog-wheel-preview catalog-wheel-preview--plus"></span><b>×500</b></span>
+                <span class="catalog-game-copy"><strong>Wheel+</strong><small>Особые множители до ×500</small></span>
+                <span class="catalog-game-arrow" aria-hidden="true">›</span>
+              </button>
+            </div>
+            <div class="catalog-coming-soon"><span>✦</span><div><strong>Новые игры уже в пути</strong><small>Добавим их в каталог следующими обновлениями</small></div></div>
+          </div>
+          <div id="wheel-room" hidden>
+          <button type="button" class="wheel-back" id="wheel-back">← Ко всем играм</button>
           <div class="page-heading game-heading">
             <span class="section-kicker">HOLLOW CAZ • ROULETTE CLUB</span>
             <h1>Рулетка</h1>
@@ -143,6 +164,7 @@
             <div class="wheel-stake-row"><label for="wheel-stake">Ставка на выбранное поле</label><div class="wheel-stake-controls"><button type="button" id="wheel-stake-minus" aria-label="Уменьшить ставку">−</button><input id="wheel-stake" type="number" min="1" step="1" value="10" inputmode="numeric"><button type="button" id="wheel-stake-plus" aria-label="Увеличить ставку">+</button></div></div>
             <div class="wheel-actions"><button type="button" class="wheel-clear" id="wheel-clear">Очистить</button><button type="button" class="wheel-spin" id="wheel-spin">Крутить колесо <span>↗</span></button></div>
             <p class="wheel-rules-note">Выплаты указаны с учётом ставки. Все монеты Hollow Caz виртуальные.</p>
+          </div>
           </div>
         </section>
         <section class="page-view page-view--rating" data-view="Рейтинг" hidden>
@@ -271,7 +293,7 @@
         </button>
       </nav>
 
-      <footer class="app-version" aria-label="Версия приложения">v12</footer>
+      <footer class="app-version" aria-label="Версия приложения">v13</footer>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
