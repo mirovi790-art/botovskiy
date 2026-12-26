@@ -443,6 +443,129 @@ function readRequestBody(request, maxBytes) {
   });
 }
 
+
+const WHEEL_BET_TYPES = new Set(["number", "color", "parity", "range", "dozen"]);
+const WHEEL_TIERS = [50, 100, 150, 300, 500];
+const WHEEL_RED_NUMBERS = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+
+function cleanWheelBets(input) {
+  if (!Array.isArray(input) || input.length < 1 || input.length > 20) throw new Error("INVALID_BETS");
+  const bets = [];
+  let total = 0;
+  for (const bet of input) {
+    const type = String(bet && bet.type || "");
+    const value = String(bet && bet.value || "");
+    const amount = Number(bet && bet.amount);
+    if (!WHEEL_BET_TYPES.has(type) || !Number.isSafeInteger(amount) || amount < 1 || amount > 1000000) throw new Error("INVALID_BETS");
+    const valid = type === "number" ? /^(?:[0-9]|[1-2][0-9]|3[0-6])$/.test(value) :
+      type === "color" ? ["red","black"].includes(value) :
+      type === "parity" ? ["even","odd"].includes(value) :
+      type === "range" ? ["low","high"].includes(value) :
+      ["1","2","3"].includes(value);
+    if (!valid) throw new Error("INVALID_BETS");
+    total += amount;
+    if (!Number.isSafeInteger(total)) throw new Error("INVALID_BETS");
+    bets.push({type,value,amount});
+  }
+  return {bets,total};
+}
+
+function createWheelSpecials() {
+  const nums = Array.from({length:37},(_,i)=>i);
+  const tiers = WHEEL_TIERS.slice();
+  for (let i=nums.length-1;i>0;i--) { const j=crypto.randomInt(0,i+1); [nums[i],nums[j]]=[nums[j],nums[i]]; }
+  for (let i=tiers.length-1;i>0;i--) { const j=crypto.randomInt(0,i+1); [tiers[i],tiers[j]]=[tiers[j],tiers[i]]; }
+  return nums.slice(0,3).map((number,i)=>({number,multiplier:tiers[i]}));
+}
+
+function settleWheelBets(bets, result, mode, specials) {
+  const special = specials.find((item)=>item.number===result);
+  const color = result===0 ? "green" : WHEEL_RED_NUMBERS.has(result) ? "red" : "black";
+  let payout=0, winningMultiplier=0;
+  for (const bet of bets) {
+    let hit=false, multiplier=0;
+    if (bet.type==="number") { hit=Number(bet.value)===result; multiplier=special?special.multiplier:30; }
+    else if (bet.type==="color") { hit=color===bet.value; multiplier=2; }
+    else if (bet.type==="parity") { hit=result!==0&&(result%2===0?"even":"odd")===bet.value; multiplier=2; }
+    else if (bet.type==="range") { hit=result!==0&&(result<=18?"low":"high")===bet.value; multiplier=2; }
+    else if (bet.type==="dozen") { hit=result!==0&&Math.ceil(result/12)===Number(bet.value); multiplier=3; }
+    if (hit) { payout+=bet.amount*multiplier; winningMultiplier=Math.max(winningMultiplier,multiplier); }
+  }
+  return {color,payout,winningMultiplier};
+}
+
+async function getSharedWheelState(telegramUser) {
+  const operation=userDatabaseQueue.then(async()=>{
+    const db=await readUsersDatabase();
+    const now=Date.now();
+    let round=db.sharedWheelRound||null;
+    let settled=null;
+    if (round && round.status==="open" && now>=round.closesAt) {
+      const result=crypto.randomInt(0,37);
+      const specials=round.mode==="Wheel+"?createWheelSpecials():[];
+      const results={};
+      for (const [userId,entry] of Object.entries(round.players||{})) {
+        const user=db.users[userId];
+        if (!user) continue;
+        const outcome=settleWheelBets(entry.bets,result,round.mode,specials);
+        user.balance=(Number(user.balance)||0)-entry.total+outcome.payout;
+        user.gamesPlayed=(Number(user.gamesPlayed)||0)+1;
+        user.totalWon=(Number(user.totalWon)||0)+outcome.payout;
+        user.totalLost=(Number(user.totalLost)||0)+Math.max(0,entry.total-outcome.payout);
+        user.biggestWin=Math.max(Number(user.biggestWin)||0,outcome.payout);
+        user.maxMultiplier=Math.max(Number(user.maxMultiplier)||0,outcome.winningMultiplier);
+        user.maxBalance=Math.max(Number(user.maxBalance)||0,user.balance);
+        user.updatedAt=new Date().toISOString();
+        results[userId]={payout:outcome.payout,stake:entry.total,balance:user.balance,net:outcome.payout-entry.total,winningMultiplier:outcome.winningMultiplier};
+      }
+      db.wheelRound=(Number(db.wheelRound)||0)+1;
+      const historyItem={number:result,color:result===0?"green":WHEEL_RED_NUMBERS.has(result)?"red":"black",mode:round.mode,round:db.wheelRound,createdAt:new Date().toISOString()};
+      db.wheelHistory=[historyItem,...(Array.isArray(db.wheelHistory)?db.wheelHistory:[])].slice(0,30);
+      round={...round,status:"complete",result,color:historyItem.color,specials,results,roundNumber:db.wheelRound,completedAt:now};
+      db.sharedWheelRound=round;
+      await writeUsersDatabase(db);
+      settled=round;
+    }
+    const user=db.users[telegramUser.id];
+    if (!user) throw new Error("USER_NOT_FOUND");
+    return {balance:Number(user.balance)||0,round:Number(db.wheelRound)||0,history:Array.isArray(db.wheelHistory)?db.wheelHistory.slice(0,10):[],shared:round?{
+      id:round.id,mode:round.mode,status:round.status,startedAt:round.startedAt,closesAt:round.closesAt,
+      result:round.status==="complete"?round.result:null,color:round.status==="complete"?round.color:null,
+      specials:round.status==="complete"?round.specials:[],roundNumber:round.roundNumber||null,
+      playerCount:Object.keys(round.players||{}).length,
+      myBets:round.players&&round.players[telegramUser.id]?round.players[telegramUser.id].bets:[],
+      myResult:round.results&&round.results[telegramUser.id]?round.results[telegramUser.id]:null
+    }:null,settled:Boolean(settled)};
+  });
+  userDatabaseQueue=operation.catch((error)=>console.error("Shared wheel state:",error.message));
+  return operation;
+}
+
+async function joinSharedWheel(telegramUser, mode, bets) {
+  const clean=cleanWheelBets(bets);
+  const operation=userDatabaseQueue.then(async()=>{
+    const db=await readUsersDatabase();
+    const user=db.users[telegramUser.id];
+    if (!user) throw new Error("USER_NOT_FOUND");
+    const now=Date.now();
+    let round=db.sharedWheelRound||null;
+    if (round&&round.status==="open"&&now>=round.closesAt) throw new Error("ROUND_CLOSED");
+    if (round&&round.status==="open"&&round.mode!==mode) throw new Error("MODE_LOCKED");
+    if (!round||round.status!=="open") {
+      round={id:crypto.randomUUID(),mode, status:"open",startedAt:now,closesAt:now+15000,players:{}};
+      db.sharedWheelRound=round;
+    }
+    const existing=round.players[telegramUser.id];
+    const previousTotal=existing?existing.total:0;
+    if (clean.total>Number(user.balance||0)+previousTotal) throw new Error("NOT_ENOUGH_BALANCE");
+    round.players[telegramUser.id]={bets:clean.bets,total:clean.total};
+    await writeUsersDatabase(db);
+    return {balance:Number(user.balance)||0,shared:{id:round.id,mode:round.mode,status:round.status,startedAt:round.startedAt,closesAt:round.closesAt,playerCount:Object.keys(round.players).length,myBets:clean.bets}};
+  });
+  userDatabaseQueue=operation.catch((error)=>console.error("Shared wheel join:",error.message));
+  return operation;
+}
+
 const server = http.createServer(async (request, response) => {
   const requestUrl = new URL(request.url || "/", "http://localhost");
   const pathname = requestUrl.pathname;
@@ -455,6 +578,27 @@ const server = http.createServer(async (request, response) => {
     return;
   }
 
+
+  if (pathname === "/api/wheel/shared" || pathname === "/api/wheel/join") {
+    const telegramUser=verifyTelegramInitData(request.headers["x-telegram-init-data"]);
+    if (!telegramUser) { sendJson(response,401,{error:"Откройте приложение через Telegram, чтобы играть."}); return; }
+    try {
+      if (pathname==="/api/wheel/shared"&&request.method==="GET") {
+        const state=await getSharedWheelState(telegramUser);
+        sendJson(response,200,state); return;
+      }
+      if (pathname==="/api/wheel/join"&&request.method==="POST") {
+        const body=JSON.parse(await readRequestBody(request,12000)||"{}");
+        const mode=body.mode==="Wheel+"?"Wheel+":"Wheel";
+        const joined=await joinSharedWheel(telegramUser,mode,body.bets);
+        sendJson(response,200,joined); return;
+      }
+      sendJson(response,405,{error:"Method Not Allowed"}); return;
+    } catch(error) {
+      const messages={NOT_ENOUGH_BALANCE:"Недостаточно монет для этой ставки.",USER_NOT_FOUND:"Профиль не найден. Перезапусти приложение.",INVALID_BETS:"Проверь сумму и тип каждой ставки.",ROUND_CLOSED:"Время ставок уже закончилось. Дождись следующего раунда.",MODE_LOCKED:"Сейчас идёт раунд другого режима. Дождись следующего."};
+      sendJson(response,error.message==="USER_NOT_FOUND"?404:400,{error:messages[error.message]||"Не удалось присоединиться к общему раунду."}); return;
+    }
+  }
 
   if (pathname === "/api/wheel/state" || pathname === "/api/wheel/spin") {
     const telegramUser = verifyTelegramInitData(request.headers["x-telegram-init-data"]);
