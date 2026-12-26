@@ -349,14 +349,14 @@ async function getLeaderboard(currentUserId, limit) {
   const database = await readUsersDatabase();
   const players = Object.values(database.users)
     .map((user) => ({
-      id: String(user.id),
       firstName: String(user.firstName || "Игрок"),
       username: String(user.username || ""),
-      balance: Number(user.balance) || 0
+      balance: Number(user.balance) || 0,
+      isCurrentUser: String(user.id) === String(currentUserId)
     }))
     .sort((left, right) => right.balance - left.balance || left.id.localeCompare(right.id));
 
-  const rank = players.findIndex((player) => player.id === String(currentUserId));
+  const rank = players.findIndex((player) => player.isCurrentUser);
   return {
     players: players.slice(0, limit),
     totalPlayers: players.length,

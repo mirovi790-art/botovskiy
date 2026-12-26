@@ -155,7 +155,7 @@
 
     data.players.forEach((player, index) => {
       const row = document.createElement("article");
-      row.className = "leaderboard-row" + (String(player.id) === currentUserId ? " is-current" : "");
+      row.className = "leaderboard-row" + (player.isCurrentUser ? " is-current" : "");
 
       const rank = document.createElement("span");
       rank.className = "leaderboard-rank" + (index < 3 ? " is-" + ["first", "second", "third"][index] : "");
