@@ -2293,7 +2293,8 @@ body.wheel-screen-active .app-shell {
   box-shadow:none;
 }
 body.wheel-screen-active .topbar,
-body.wheel-screen-active .bottom-nav { display:none!important; }
+body.wheel-screen-active .bottom-nav,
+body.wheel-screen-active .app-version { display:none!important; }
 body.wheel-screen-active .main-content,
 body.wheel-screen-active .page-view--games {
   display:block;
@@ -2315,7 +2316,9 @@ body.wheel-screen-active #wheel-room[hidden] { display:none!important; }
   min-height:76px;
   align-items:center;
   gap:14px;
-  padding:0 22px;
+  padding:env(safe-area-inset-top) 22px 0;
+  height:calc(76px + env(safe-area-inset-top));
+  min-height:calc(76px + env(safe-area-inset-top));
   border-bottom:1px solid rgba(255,230,177,.15);
   background:linear-gradient(110deg,#3b1a34,#58243a);
   box-shadow:0 4px 14px rgba(28,10,26,.17);
