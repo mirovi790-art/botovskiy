@@ -2887,3 +2887,17 @@ body.wheel-screen-active #wheel-room[hidden] { display:none!important; }
   #wheel-room .wheel-number-toggle { min-height:52px;font-size:13px; }
   #wheel-room .wheel-number-toggle b { min-height:52px;width:33px;min-width:33px;flex-basis:33px; }
 }
+
+
+/* Resting ball position follows the visible top arc before the first spin. */
+#wheel-room .wheel-ball {
+  left:50%;
+  top:341px;
+  transform:translate(-50%,-50%) translateY(-168px);
+}
+@media(max-width:380px) {
+  #wheel-room .wheel-ball {
+    top:320px;
+    transform:translate(-50%,-50%) translateY(-158px);
+  }
+}
