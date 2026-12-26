@@ -1862,3 +1862,53 @@ button { font: inherit; }
 @media(prefers-reduced-motion:reduce) {
   .wheel-special-card,.wheel-special-card:after,.catalog-game-emblem,.bet-chip,.wheel-stake-quick button { animation:none!important;transition:none!important; }
 }
+
+
+/* v17 — shared live round status and synchronized betting lock */
+.wheel-round-status {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:0 0 10px;
+  padding:11px 14px;
+  border:1.5px solid #e8c58a;
+  border-radius:15px;
+  color:#74401f;
+  background:linear-gradient(110deg,#fff7df,#ffe5b6);
+  box-shadow:0 3px 0 rgba(167,91,36,.22),inset 0 1px 0 #fff;
+}
+.wheel-round-status strong {
+  font:1000 12px/1.2 "Nunito",sans-serif;
+  color:#71391f;
+  white-space:nowrap;
+}
+.wheel-round-status span {
+  color:#a57951;
+  font:800 9px/1.35 "Nunito",sans-serif;
+  text-align:right;
+}
+.wheel-bet-card.is-round-locked {
+  opacity:.46;
+  filter:saturate(.62);
+  pointer-events:none;
+  transform:scale(.99);
+  transform-origin:top center;
+  transition:opacity .28s ease,filter .28s ease,transform .28s ease;
+}
+.wheel-bet-card.is-round-locked:after {
+  content:"СТАВКИ ЗАКРЫТЫ • ИДЁТ ОБЩИЙ РАУНД";
+  display:block;
+  padding:13px 8px;
+  border:1px solid #e4c28e;
+  border-radius:12px;
+  color:#85502e;
+  background:rgba(255,244,218,.88);
+  font:1000 9px/1 "Nunito",sans-serif;
+  letter-spacing:.45px;
+  text-align:center;
+}
+@media(max-width:370px) {
+  .wheel-round-status { align-items:flex-start;flex-direction:column;gap:4px; }
+  .wheel-round-status span { text-align:left; }
+}
