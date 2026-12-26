@@ -1,8 +1,7 @@
 (() => {
   "use strict";
 
-  // Minimal Telegram Mini App setup.
-  // Game logic, balance updates and navigation will be added later.
+  // Start the Telegram Mini App and match its surrounding chrome to Hollow Caz.
   const webApp = window.Telegram && window.Telegram.WebApp
     ? window.Telegram.WebApp
     : null;
@@ -13,8 +12,8 @@
   webApp.expand();
 
   try {
-    webApp.setHeaderColor("#fff1d2");
-    webApp.setBackgroundColor("#fff1d2");
+    webApp.setHeaderColor("#9c431c");
+    webApp.setBackgroundColor("#9c431c");
   } catch (error) {
     // Appearance methods are not available in every Telegram client.
   }

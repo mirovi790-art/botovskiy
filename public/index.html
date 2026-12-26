@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#fff1d4" />
+    <meta name="theme-color" content="#a7471d" />
     <meta name="description" content="Hollow Caz — игровой мини-клуб." />
     <title>Hollow Caz</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,49 +17,31 @@
     <div class="app-shell">
       <header class="topbar">
         <a class="brand" href="#" aria-label="Hollow Caz — главная">
-          <span class="brand-mark" aria-hidden="true"><img src="./assets/hollow-coin.svg" alt="" /></span>
-          <span class="brand-name">Hollow Caz</span>
+          <span class="brand-crown" aria-hidden="true">
+            <svg viewBox="0 0 42 36"><path d="M5 10 13 17 21 4 29 17 37 10 33 29H9L5 10Z" fill="#FFC94A" stroke="#74321A" stroke-width="2.6" stroke-linejoin="round"/><path d="M10 24H32" stroke="#FFF1A4" stroke-width="2" stroke-linecap="round"/><circle cx="5" cy="9" r="3" fill="#FFF1A4"/><circle cx="21" cy="4" r="3" fill="#FFF1A4"/><circle cx="37" cy="9" r="3" fill="#FFF1A4"/></svg>
+          </span>
+          <span class="brand-name">Hollow <em>Caz</em></span>
         </a>
         <a class="coin-pill" href="#balance" aria-label="Твой баланс: 1250 монет">
           <img class="coin-art coin-art--small" src="./assets/hollow-coin.svg" alt="" />
           <span class="coin-value" id="top-balance">1 250</span>
-          <span class="coin-plus" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
-          </span>
+          <span class="coin-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
         </a>
       </header>
 
       <main class="main-content">
-        <section class="hero-card" aria-label="Фирменный игровой автомат Hollow Caz">
-          <div class="hero-mascot" aria-hidden="true">
-            <span class="sparkle sparkle--one">✦</span>
-            <span class="sparkle sparkle--two">✧</span>
-            <svg class="mascot-machine" viewBox="0 -24 230 254" role="img" aria-label="">
-              <ellipse cx="116" cy="210" rx="82" ry="12" fill="#d97832" opacity=".22"/>
-              <path d="M75 41c-4-19 10-34 25-32 10-17 36-7 37 10 18-3 31 12 23 29" fill="#ffbf35" stroke="#ad501c" stroke-width="5" stroke-linejoin="round"/>
-              <path d="M92 36l-8-19 22 9 13-21 12 22 22-8-8 22" fill="#ffe17a" stroke="#d77a16" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M50 76c0-20 15-35 35-35h67c20 0 35 15 35 35v91c0 25-20 45-45 45H95c-25 0-45-20-45-45z" fill="#e96b35" stroke="#9e421e" stroke-width="7"/>
-              <path d="M62 82c0-15 12-27 27-27h59c15 0 27 12 27 27v77c0 18-15 33-33 33H95c-18 0-33-15-33-33z" fill="#ffb64b" stroke="#ad501c" stroke-width="6"/>
-              <rect x="72" y="91" width="93" height="70" rx="12" fill="#fff0d6" stroke="#8d3e25" stroke-width="6"/>
-              <path d="M103 94v64M134 94v64" stroke="#e4c49b" stroke-width="4"/>
-              <g fill="#e84e36" stroke="#a72d22" stroke-width="1.5" font-family="Arial, sans-serif" font-weight="900" font-size="39" text-anchor="middle">
-                <text x="87" y="143">7</text><text x="118" y="143">7</text><text x="149" y="143">7</text>
-              </g>
-              <path d="M181 89c13-8 25-1 25 12v41c0 10-7 17-17 17h-9" fill="#f3a43c" stroke="#9e421e" stroke-width="6"/>
-              <path d="M201 91l7-21" stroke="#9e421e" stroke-width="8" stroke-linecap="round"/>
-              <circle cx="211" cy="64" r="13" fill="#f0523d" stroke="#a72d22" stroke-width="4"/>
-              <path d="M93 70c6-7 13-7 18 0M135 70c6-7 13-7 18 0" fill="none" stroke="#71351f" stroke-width="5" stroke-linecap="round"/>
-              <path d="M113 79c8 7 17 7 25 0" fill="none" stroke="#71351f" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="91" cy="81" r="5" fill="#ee8464" opacity=".8"/>
-              <circle cx="156" cy="81" r="5" fill="#ee8464" opacity=".8"/>
-              <path d="M63 181c-13 9-17 23-8 29 10 7 25-1 31-13M166 182c13 8 18 21 9 28-9 7-24 0-30-12" fill="#ffdab0" stroke="#a84e27" stroke-width="5" stroke-linecap="round"/>
-              <path d="M81 191l-7 16M157 191l7 16" stroke="#a84e27" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-          </div>
+        <section class="hero-card" aria-label="Игровой автомат Hollow Caz">
+          <div class="hero-orbit hero-orbit--one" aria-hidden="true"></div>
+          <div class="hero-orbit hero-orbit--two" aria-hidden="true"></div>
+          <span class="hero-coin hero-coin--one" aria-hidden="true">✦</span>
+          <span class="hero-coin hero-coin--two" aria-hidden="true">✦</span>
+          <span class="hero-spark hero-spark--one" aria-hidden="true">✧</span>
+          <span class="hero-spark hero-spark--two" aria-hidden="true">✦</span>
+          <img class="hero-machine" src="./assets/hero-mascot.webp" alt="" />
         </section>
 
         <section class="balance-card" id="balance" aria-label="Твой баланс">
-          <div class="balance-coin" aria-hidden="true">
+          <div class="balance-coin">
             <img class="coin-art" src="./assets/hollow-coin.svg" alt="" />
           </div>
           <div class="balance-copy">
@@ -68,37 +50,24 @@
           </div>
         </section>
 
-        <section class="games-section" aria-labelledby="games-title">
-          <div class="section-heading">
-            <div>
-              <span class="section-kicker">ВЫБИРАЙ РАЗВЛЕЧЕНИЕ</span>
-              <h2 id="games-title">Во что сыграем?</h2>
-            </div>
-            <span class="section-doodle" aria-hidden="true">✦</span>
-          </div>
-
+        <section class="games-section" aria-label="Игры">
           <div class="games-grid">
             <button class="game-card game-card--slots" type="button" data-game="Слоты">
-              <span class="game-art game-art--slots" aria-hidden="true">
-                <img class="game-art-image" src="./assets/slots-art.svg" alt="" />
+              <span class="game-art" aria-hidden="true">
+                <img src="./assets/slots-art.svg" alt="" />
               </span>
               <span class="game-card-footer">
                 <span class="game-title">Слоты</span>
-                <span class="game-arrow" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg>
-                </span>
+                <span class="game-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
               </span>
             </button>
-
             <button class="game-card game-card--more" type="button" data-game="Другие игры">
-              <span class="game-art game-art--cards" aria-hidden="true">
-                <img class="game-art-image" src="./assets/other-games-art.svg" alt="" />
+              <span class="game-art" aria-hidden="true">
+                <img src="./assets/other-games-art.svg" alt="" />
               </span>
               <span class="game-card-footer">
                 <span class="game-title">Другие игры</span>
-                <span class="game-arrow" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg>
-                </span>
+                <span class="game-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
               </span>
             </button>
           </div>
@@ -106,52 +75,46 @@
 
         <section class="bonus-card" id="daily-bonus" aria-labelledby="bonus-title">
           <div class="gift-illustration" aria-hidden="true">
-            <span class="gift-spark gift-spark--one">✦</span>
-            <span class="gift-spark gift-spark--two">✧</span>
+            <span class="gift-halo"></span>
             <svg viewBox="0 0 112 112">
-              <path d="M17 43h78v57H17z" fill="#ed6045" stroke="#a94329" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M10 35h92v18H10z" fill="#ffb43d" stroke="#a94329" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M48 36h17v64H48z" fill="#ffd45c"/>
-              <path d="M53 36c-28 1-37-7-29-18 8-11 24 0 29 18z" fill="#ffcf50" stroke="#b65a27" stroke-width="4"/>
-              <path d="M59 36c4-26 24-37 31-24 7 13-9 23-31 24z" fill="#ffcf50" stroke="#b65a27" stroke-width="4"/>
-              <path d="M17 53h78v10H17z" fill="#cf4b36" opacity=".55"/>
-              <path d="M48 53h17v47H48z" fill="#ffe17a"/>
+              <path d="M17 43h78v57H17z" fill="#E83E45" stroke="#8E2B37" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M10 35h92v18H10z" fill="#FFC044" stroke="#8E2B37" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M48 36h17v64H48z" fill="#FFE18A"/>
+              <path d="M53 36c-28 1-37-7-29-18 8-11 24 0 29 18z" fill="#FFCF50" stroke="#B65A27" stroke-width="4"/>
+              <path d="M59 36c4-26 24-37 31-24 7 13-9 23-31 24z" fill="#FFCF50" stroke="#B65A27" stroke-width="4"/>
+              <path d="M17 53h78v10H17z" fill="#B92D37" opacity=".55"/>
+              <path d="M48 53h17v47H48z" fill="#FFE18A"/>
+              <path d="M29 66h10M73 66h10" stroke="#FFB5A2" stroke-width="3" stroke-linecap="round" opacity=".8"/>
             </svg>
           </div>
           <div class="bonus-copy">
             <span class="bonus-label">ПОДАРОК ДНЯ</span>
             <h2 id="bonus-title">Ежедневный бонус</h2>
-            <p>Заглядывай за подарком каждый день!</p>
           </div>
           <button class="bonus-button" id="claim-bonus" type="button">Получить</button>
         </section>
-
       </main>
-
-      <footer class="app-version" aria-label="Версия приложения">v2</footer>
 
       <nav class="bottom-nav" aria-label="Основная навигация">
         <button class="nav-item is-active" type="button" data-tab="Главная" aria-current="page">
-          <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
-          </span><span>Главная</span>
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>
+          <span>Главная</span>
         </button>
         <button class="nav-item" type="button" data-tab="Рейтинг">
-          <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4"/><path d="M12 12v5M8 21h8M9 17h6v4H9z"/></svg>
-          </span><span>Рейтинг</span>
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4"/><path d="M12 12v5M8 21h8M9 17h6v4H9z"/></svg></span>
+          <span>Рейтинг</span>
         </button>
         <button class="nav-item" type="button" data-tab="Бонусы">
-          <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M3 10h18v11H3zM2 7h20v4H2z"/><path d="M12 7v14M12 7C7 7 4 6 5 3c1-3 5-1 7 4ZM12 7c0-4 4-6 6-4 2 3-1 4-6 4Z"/></svg>
-          </span><span>Бонусы</span>
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10h18v11H3zM2 7h20v4H2z"/><path d="M12 7v14M12 7C7 7 4 6 5 3c1-3 5-1 7 4ZM12 7c0-4 4-6 6-4 2 3-1 4-6 4Z"/></svg></span>
+          <span>Бонусы</span>
         </button>
         <button class="nav-item" type="button" data-tab="Профиль">
-          <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
-          </span><span>Профиль</span>
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span>
+          <span>Профиль</span>
         </button>
       </nav>
+
+      <footer class="app-version" aria-label="Версия приложения">v3</footer>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
