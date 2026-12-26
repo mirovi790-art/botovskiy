@@ -514,6 +514,7 @@
     if (wheelBets.has(key)) wheelBets.delete(key);
     else wheelBets.set(key, Math.max(1, Math.floor(Number(wheelStakeInput?.value) || 1)));
     renderWheelBets();
+    queueSharedBetSync();
   });
 
   document.querySelectorAll("[data-stake-quick]").forEach((button) => {
@@ -621,67 +622,158 @@
     });
   }
 
-  async function spinWheel() {
-    if (wheelBusy || !wheelBets.size) return;
-    const bets = Array.from(wheelBets.entries()).map(([key, amount]) => {
-      const split = key.indexOf(":");
-      return { type: key.slice(0, split), value: key.slice(split + 1), amount };
-    });
-    const total = bets.reduce((sum, bet) => sum + bet.amount, 0);
-    if (total > wheelBalance) {
-      showToast("Сумма ставок больше твоего баланса.");
-      return;
-    }
-    wheelBusy = true;
-    renderWheelBets();
-    wheelSpinButton.textContent = "Колесо вращается…";
-    try {
-      const response = await fetch("/api/wheel/spin", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": initData },
-        body: JSON.stringify({ mode: wheelMode, bets })
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Не удалось запустить раунд.");
-      if (wheelMode === "Wheel+") await animateSpecials(data.specials);
-      else renderSpecials([]);
-      renderWheelHistory(data.history);
-      const round = document.getElementById("wheel-round");
-      if (round) round.textContent = String(data.round);
-      await animateWheel(data.result);
-      wheelBalance = Number(data.balance) || 0;
-      const result = document.getElementById("wheel-result");
-      const colorName = data.color === "red" ? "Красное" : data.color === "black" ? "Чёрное" : "Зеро";
-      const outcomeText = data.payout > 0
-        ? "Выигрыш " + formatNumber(data.payout) + " монет • " + colorName
-        : "Ставка не сыграла • " + colorName;
-      if (result) {
-        result.querySelector("strong").textContent = String(data.result);
-        result.querySelector("small").textContent = outcomeText;
-        result.classList.toggle("has-win", data.payout > 0);
-      }
-      const pocket = Array.from(wheelNumbers.children).find((item) => item.textContent === String(data.result));
-      if (pocket) pocket.classList.add("is-winning");
-      renderWheelHistory(data.history);
-      wheelBets.clear();
-      if (document.getElementById("main-balance")) document.getElementById("main-balance").textContent = formatNumber(wheelBalance);
-      if (currentProfile) {
-        currentProfile.balance = wheelBalance;
-        setText("profile-balance", formatNumber(wheelBalance));
-        apiGet("/api/me").then((profileData) => renderProfile(profileData.user)).catch(() => {});
-      }
-      showToast(data.payout > 0 ? "Поздравляем! Ты выиграл " + formatNumber(data.payout) + " монет." : "Новый раунд — новая удача!");
-    } catch (error) {
-      showToast(error.message);
-    } finally {
-      wheelBusy = false;
-      wheelSpinButton.innerHTML = 'Крутить колесо <span>↗</span>';
-      renderWheelBets();
+  let sharedPollTimer = null;
+  let sharedSyncTimer = null;
+  let sharedRequestBusy = false;
+  let lastAnimatedSharedId = "";
+  let sharedRoundId = "";
+  let sharedClosesAt = 0;
+
+  function sharedStatus(title, detail) {
+    const box=document.getElementById("wheel-round-status");
+    if (!box) return;
+    box.replaceChildren();
+    const strong=document.createElement("strong");
+    strong.textContent=title;
+    const span=document.createElement("span");
+    span.textContent=detail;
+    box.append(strong,span);
+  }
+
+  function updateSharedCountdown() {
+    const betCard=document.getElementById("wheel-bet-card");
+    if (!sharedRoundId || !sharedClosesAt) return;
+    const left=Math.max(0,Math.ceil((sharedClosesAt-Date.now())/1000));
+    if (left>0) {
+      sharedStatus("До закрытия ставок: "+left+" сек.","Общий раунд • ставки всех игроков объединены");
+      if (betCard) betCard.classList.remove("is-round-locked");
+    } else {
+      sharedStatus("Ставки закрыты","Колесо готовится к общему вращению…");
+      if (betCard) betCard.classList.add("is-round-locked");
     }
   }
-  wheelSpinButton?.addEventListener("click", spinWheel);
+
+  async function animateSharedResult(data) {
+    if (!data || !data.shared || data.shared.status!=="complete") return;
+    const shared=data.shared;
+    if (lastAnimatedSharedId===shared.id) return;
+    lastAnimatedSharedId=shared.id;
+    wheelBusy=true;
+    const betCard=document.getElementById("wheel-bet-card");
+    if (betCard) betCard.classList.add("is-round-locked");
+    sharedStatus("Раунд №"+shared.roundNumber,"Общее вращение для всех игроков");
+    renderWheelBets();
+    if (wheelMode==="Wheel+") await animateSpecials(shared.specials||[]);
+    else renderSpecials([]);
+    await animateWheel(shared.result);
+    const mine=shared.myResult;
+    wheelBalance=Number(data.balance)||0;
+    const colorName=shared.color==="red"?"Красное":shared.color==="black"?"Чёрное":"Зеро";
+    const result=document.getElementById("wheel-result");
+    if (result) {
+      result.querySelector("strong").textContent=String(shared.result);
+      result.querySelector("small").textContent=mine
+        ? (mine.payout>0?"Твой выигрыш "+formatNumber(mine.payout)+" монет":"Твоя ставка не сыграла")+" • "+colorName
+        : "Общий результат • "+colorName;
+      result.classList.toggle("has-win",Boolean(mine&&mine.payout>0));
+    }
+    const pocket=Array.from(wheelNumbers.children).find((item)=>item.textContent===String(shared.result));
+    if (pocket) pocket.classList.add("is-winning");
+    wheelBets.clear();
+    sharedRoundId="";
+    sharedClosesAt=0;
+    renderWheelHistory(data.history);
+    const round=document.getElementById("wheel-round");
+    if (round) round.textContent=String(shared.roundNumber);
+    if (document.getElementById("main-balance")) document.getElementById("main-balance").textContent=formatNumber(wheelBalance);
+    if (currentProfile) {
+      currentProfile.balance=wheelBalance;
+      setText("profile-balance",formatNumber(wheelBalance));
+      apiGet("/api/me").then((profileData)=>renderProfile(profileData.user)).catch(()=>{});
+    }
+    sharedStatus("Раунд завершён","Выпало "+shared.result+" • следующий раунд начнётся с первой ставки");
+    if (betCard) betCard.classList.remove("is-round-locked");
+    wheelBusy=false;
+    renderWheelBets();
+    if (mine) showToast(mine.payout>0?"Твой выигрыш: "+formatNumber(mine.payout)+" монет!":"Раунд завершён. Попробуй ещё раз.");
+  }
+
+  async function syncSharedWheel() {
+    if (!initData || sharedRequestBusy) return;
+    sharedRequestBusy=true;
+    try {
+      const response=await fetch("/api/wheel/shared",{headers:{"X-Telegram-Init-Data":initData},cache:"no-store"});
+      const data=await response.json();
+      if (!response.ok) throw new Error(data.error||"Общий раунд недоступен.");
+      wheelBalance=Number(data.balance)||0;
+      wheelRound=Number(data.round)||0;
+      renderWheelHistory(data.history);
+      const shared=data.shared;
+      if (shared&&shared.status==="open") {
+        sharedRoundId=shared.id;
+        sharedClosesAt=Number(shared.closesAt)||0;
+        if (shared.mode!==wheelMode) {
+          sharedStatus("Идёт режим "+shared.mode,"Дождись завершения текущего общего раунда");
+          const betCard=document.getElementById("wheel-bet-card");
+          if (betCard) betCard.classList.add("is-round-locked");
+        } else {
+          const own=Array.isArray(shared.myBets)?shared.myBets:[];
+          wheelBets=new Map(own.map((bet)=>[wheelKey(bet.type,bet.value),Number(bet.amount)]));
+          updateSharedCountdown();
+        }
+      } else if (shared&&shared.status==="complete") {
+        await animateSharedResult(data);
+      } else {
+        sharedRoundId="";
+        sharedClosesAt=0;
+        sharedStatus("Ожидание ставок","Первая ставка откроет общий раунд на 15 секунд");
+      }
+      renderWheelBets();
+    } catch(error) {
+      if (!sharedRoundId) sharedStatus("Связь с раундом","Проверяем подключение…");
+    } finally { sharedRequestBusy=false; }
+  }
+
+  function queueSharedBetSync() {
+    if (wheelBusy) return;
+    clearTimeout(sharedSyncTimer);
+    sharedSyncTimer=setTimeout(async()=>{
+      if (!wheelBets.size) return;
+      const bets=Array.from(wheelBets.entries()).map(([key,amount])=>{
+        const split=key.indexOf(":");
+        return {type:key.slice(0,split),value:key.slice(split+1),amount};
+      });
+      try {
+        const response=await fetch("/api/wheel/join",{
+          method:"POST",
+          headers:{"Content-Type":"application/json","X-Telegram-Init-Data":initData},
+          body:JSON.stringify({mode:wheelMode,bets})
+        });
+        const data=await response.json();
+        if (!response.ok) throw new Error(data.error||"Не удалось принять ставку.");
+        wheelBalance=Number(data.balance)||0;
+        sharedRoundId=data.shared.id;
+        sharedClosesAt=Number(data.shared.closesAt)||0;
+        updateSharedCountdown();
+        renderWheelBets();
+        showToast("Ставка принята в общий раунд.");
+      } catch(error) { showToast(error.message); await syncSharedWheel(); }
+    },220);
+  }
+
+  async function spinWheel() {
+    if (wheelBusy) return;
+    if (!wheelBets.size) {
+      showToast("Сначала выбери ставку на игровом поле.");
+      return;
+    }
+    queueSharedBetSync();
+    showToast("Твоя ставка отправлена. Колесо запустится по общему таймеру.");
+  }
+    wheelSpinButton?.addEventListener("click", spinWheel);
   buildWheel();
   renderSpecials([]);
+  sharedPollTimer=setInterval(()=>{syncSharedWheel();updateSharedCountdown();},650);
 
   // Load the account immediately, so the home balance and personal data are ready.
   if (initData) {
