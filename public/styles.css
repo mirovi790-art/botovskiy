@@ -1079,3 +1079,73 @@ button { font: inherit; }
   .profile-avatar { width: 58px; height: 58px; flex-basis: 58px; }
   .stat-card { min-height: 75px; }
 }
+
+
+/* v7 final alignment and wordmark tuning */
+.topbar {
+  min-height: 68px;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.brand {
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
+.brand-name {
+  overflow: visible;
+  font-size: clamp(31px, 8.5vw, 39px);
+  letter-spacing: -1.1px;
+  line-height: .96;
+  text-overflow: clip;
+}
+
+.brand-crown {
+  top: -11px;
+  left: 52px;
+  width: 35px;
+  height: 29px;
+}
+
+.social-chevron {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  align-items: center;
+  justify-items: center;
+  padding: 0;
+  line-height: 0;
+}
+
+.social-chevron svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+
+.social-chevron svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.social-button {
+  align-items: center;
+}
+
+.social-copy {
+  align-self: center;
+}
+
+@media (max-width: 380px) {
+  .topbar { min-height: 61px; }
+  .brand-name { font-size: clamp(29px, 8vw, 34px); }
+  .brand-crown { top: -9px; left: 48px; width: 31px; height: 26px; }
+  .social-chevron { width: 24px; height: 24px; flex-basis: 24px; }
+  .social-chevron svg { width: 14px; height: 14px; }
+}
