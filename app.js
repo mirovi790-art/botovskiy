@@ -449,7 +449,7 @@ const WHEEL_TIERS = [50, 100, 150, 300, 500];
 const WHEEL_RED_NUMBERS = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 
 function cleanWheelBets(input) {
-  if (!Array.isArray(input) || input.length < 1 || input.length > 20) throw new Error("INVALID_BETS");
+  if (!Array.isArray(input) || input.length > 20) throw new Error("INVALID_BETS");
   const bets = [];
   let total = 0;
   for (const bet of input) {
@@ -552,6 +552,7 @@ async function joinSharedWheel(telegramUser, mode, bets) {
     if (round&&round.status==="open"&&now>=round.closesAt) throw new Error("ROUND_CLOSED");
     if (round&&round.status==="complete"&&now<(Number(round.animationStartAt)||now)+10000) throw new Error("ROUND_COOLDOWN");
     if (round&&round.status==="open"&&round.mode!==mode) throw new Error("MODE_LOCKED");
+    if ((!round||round.status!=="open")&&clean.bets.length===0) throw new Error("INVALID_BETS");
     if (!round||round.status!=="open") {
       round={id:crypto.randomUUID(),mode, status:"open",startedAt:now,closesAt:now+15000,players:{}};
       db.sharedWheelRound=round;
@@ -559,7 +560,8 @@ async function joinSharedWheel(telegramUser, mode, bets) {
     const existing=round.players[telegramUser.id];
     const previousTotal=existing?existing.total:0;
     if (clean.total>Number(user.balance||0)+previousTotal) throw new Error("NOT_ENOUGH_BALANCE");
-    round.players[telegramUser.id]={bets:clean.bets,total:clean.total};
+    if (clean.bets.length===0) delete round.players[telegramUser.id];
+    else round.players[telegramUser.id]={bets:clean.bets,total:clean.total};
     user.balance=(Number(user.balance)||0)+previousTotal-clean.total;
     user.updatedAt=new Date().toISOString();
     await writeUsersDatabase(db);
