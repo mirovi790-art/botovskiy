@@ -53,7 +53,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
 
     if (name === "Рейтинг" && !leaderboardData) loadLeaderboard();
-    if (name === "Игры") loadWheelState();
+    if (name === "Игры") showGamesCatalog();
     if (name === "Профиль" && !currentProfile) loadProfile();
   }
 
@@ -70,7 +70,7 @@
 
   document.querySelectorAll("[data-game]").forEach((button) => {
     button.addEventListener("click", () => {
-      if (button.dataset.game === "Другие игры") showView("Игры");
+      if (button.dataset.game === "Другие игры") { showView("Игры"); showGamesCatalog(); }
       else showToast("Слоты подключим следующим этапом.");
     });
   });
@@ -250,7 +250,7 @@
       const pocket = document.createElement("span");
       pocket.className = "wheel-pocket";
       pocket.textContent = String(number);
-      const angle = -90 + index * step;
+      const angle = (index + 0.5) * step - 90;
       const radius = 39;
       const radians = angle * Math.PI / 180;
       pocket.style.left = (50 + Math.cos(radians) * radius) + "%";
@@ -378,7 +378,7 @@
     button.addEventListener("click", () => selectWheelMode(button.dataset.wheelMode));
   });
 
-  document.getElementById("wheel-back")?.addEventListener("click", () => showView("Главная"));
+  function showGamesCatalog() {\n    const catalog = document.getElementById("games-catalog");\n    const room = document.getElementById("wheel-room");\n    if (catalog) catalog.hidden = false;\n    if (room) room.hidden = true;\n  }\n\n  function openWheelRoom(mode) {\n    const catalog = document.getElementById("games-catalog");\n    const room = document.getElementById("wheel-room");\n    if (catalog) catalog.hidden = true;\n    if (room) room.hidden = false;\n    selectWheelMode(mode);\n    loadWheelState();\n    window.scrollTo({ top: 0, behavior: "smooth" });\n  }\n\n  document.querySelectorAll("[data-open-wheel]").forEach((card) => {\n    card.addEventListener("click", () => openWheelRoom(card.dataset.openWheel));\n  });\n\n  document.getElementById("wheel-back")?.addEventListener("click", showGamesCatalog);
 
   document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-bet-type]");
@@ -415,7 +415,7 @@
     return new Promise((resolve) => {
       const index = wheelOrder.indexOf(Number(result));
       const step = 360 / wheelOrder.length;
-      const target = 360 * 7 - index * step;
+      const target = 360 * 7 - (index + 0.5) * step;
       const start = performance.now();
       const duration = 5200;
       const startBall = performance.now();
