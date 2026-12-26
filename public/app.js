@@ -496,6 +496,7 @@
     wheelBets.clear();
     const room = document.getElementById("wheel-room");
     if (room) room.dataset.activeMode = wheelMode;
+    document.getElementById("wheel-bet-card")?.classList.remove("is-round-locked");
     const title = document.getElementById("wheel-mode-title");
     const description = document.getElementById("wheel-mode-description");
     if (title) title.textContent = wheelMode === "Wheel+" ? "Wheel Plus" : "Wheel";
@@ -775,7 +776,9 @@
           updateSharedCountdown();
         }
       } else if (shared&&shared.status==="complete") {
-        await animateSharedResult(data);
+        if (document.body.classList.contains("wheel-screen-active") && shared.mode === wheelMode) {
+          await animateSharedResult(data);
+        }
       } else {
         sharedRoundId="";
         sharedClosesAt=0;
