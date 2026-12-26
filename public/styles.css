@@ -2635,7 +2635,8 @@ body.wheel-screen-active #wheel-room[hidden] { display:none!important; }
   display:flex;
   min-height:102px;
   max-height:102px;
-  align-items:center;
+  flex-direction:column;
+  align-items:stretch;
   justify-content:center;
   gap:6px;
   padding:10px 12px;
@@ -2657,6 +2658,7 @@ body.wheel-screen-active #wheel-room[hidden] { display:none!important; }
   font-size:11px;
 }
 #wheel-room .wheel-my-bet-row strong { color:#ffd57b; }
+#wheel-room .wheel-my-bets-list > span { align-self:center; }
 #wheel-room .wheel-my-bets-total {
   display:flex;
   min-height:33px;
