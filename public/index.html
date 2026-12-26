@@ -105,7 +105,16 @@
               <span class="game-art game-art--cards" aria-hidden="true">
                 <span class="playing-card playing-card--back">♦</span>
                 <span class="playing-card playing-card--front"><b>A</b><span>♥</span></span>
-                <span class="game-die">⚄</span>
+                <span class="game-die" aria-hidden="true">
+                  <svg viewBox="0 0 48 48">
+                    <rect x="5" y="5" width="38" height="38" rx="9" fill="#fff5df" stroke="#cf8a43" stroke-width="3"/>
+                    <circle cx="15" cy="15" r="3.2" fill="#8d5134"/>
+                    <circle cx="33" cy="15" r="3.2" fill="#8d5134"/>
+                    <circle cx="24" cy="24" r="3.2" fill="#8d5134"/>
+                    <circle cx="15" cy="33" r="3.2" fill="#8d5134"/>
+                    <circle cx="33" cy="33" r="3.2" fill="#8d5134"/>
+                  </svg>
+                </span>
               </span>
               <span class="game-card-footer">
                 <span class="game-title">Другие игры</span>
@@ -141,16 +150,24 @@
 
       <nav class="bottom-nav" aria-label="Основная навигация">
         <button class="nav-item is-active" type="button" data-tab="Главная" aria-current="page">
-          <span class="nav-icon" aria-hidden="true">⌂</span><span>Главная</span>
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+          </span><span>Главная</span>
         </button>
         <button class="nav-item" type="button" data-tab="Рейтинг">
-          <span class="nav-icon" aria-hidden="true">♜</span><span>Рейтинг</span>
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4"/><path d="M12 12v5M8 21h8M9 17h6v4H9z"/></svg>
+          </span><span>Рейтинг</span>
         </button>
         <button class="nav-item" type="button" data-tab="Бонусы">
-          <span class="nav-icon" aria-hidden="true">🎁</span><span>Бонусы</span>
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 10h18v11H3zM2 7h20v4H2z"/><path d="M12 7v14M12 7C7 7 4 6 5 3c1-3 5-1 7 4ZM12 7c0-4 4-6 6-4 2 3-1 4-6 4Z"/></svg>
+          </span><span>Бонусы</span>
         </button>
         <button class="nav-item" type="button" data-tab="Профиль">
-          <span class="nav-icon" aria-hidden="true">♙</span><span>Профиль</span>
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+          </span><span>Профиль</span>
         </button>
       </nav>
     </div>
