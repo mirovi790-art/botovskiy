@@ -4,18 +4,16 @@
   --paper: #fffaf0;
   --cream: #fff4dc;
   --gold: #ffc64b;
-  --gold-light: #ffe29a;
+  --gold-light: #ffe8a0;
   --orange: #f39a2e;
   --orange-dark: #d97722;
   --brown: #67391f;
   --brown-soft: #966548;
   --border: #f2d09a;
-  --shadow: 0 5px 0 rgba(220, 151, 67, .42), 0 9px 18px rgba(139, 77, 34, .09);
+  --shadow: 0 5px 0 rgba(220, 151, 67, .38), 0 9px 18px rgba(139, 77, 34, .09);
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
   min-height: 100%;
@@ -32,19 +30,14 @@ body {
     radial-gradient(ellipse at 2% 20%, rgba(255, 207, 123, .24), transparent 31%),
     radial-gradient(ellipse at 98% 52%, rgba(255, 190, 113, .16), transparent 29%),
     linear-gradient(180deg, #fff6e3 0%, #ffedc9 100%);
-  font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Nunito", ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button {
-  font: inherit;
-}
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
 
 .app-shell {
   position: relative;
@@ -61,7 +54,7 @@ button {
 
 .topbar {
   display: flex;
-  min-height: 44px;
+  min-height: 46px;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -75,32 +68,38 @@ button {
   gap: 9px;
   color: var(--brown);
   text-decoration: none;
-  font-size: 15px;
-  font-weight: 900;
-  letter-spacing: -.25px;
 }
 
 .brand-mark {
-  display: grid;
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
-  place-items: center;
-  border: 2px solid #e78d25;
-  border-radius: 12px;
-  color: #fff8df;
-  background: linear-gradient(145deg, #ffca50, #f28a27);
-  box-shadow: 0 3px 0 #d56f22, 0 5px 10px rgba(173, 91, 24, .14);
-  font-family: Georgia, serif;
-  font-size: 24px;
-  font-weight: 900;
+  display: block;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+}
+
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 3px rgba(125, 66, 20, .17));
+}
+
+.brand-name {
+  overflow: hidden;
+  color: #69391f;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.45px;
   line-height: 1;
-  text-shadow: 0 2px 0 #b75a1c;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .coin-pill {
   display: inline-flex;
-  min-height: 39px;
+  min-height: 41px;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
@@ -117,28 +116,19 @@ button {
   line-height: 1;
 }
 
-.coin-icon {
-  display: grid;
-  width: 39px;
-  height: 39px;
-  flex: 0 0 39px;
-  place-items: center;
-  border: 3px solid #e58b1f;
-  border-radius: 50%;
-  color: #fff6bf;
-  background: linear-gradient(145deg, #ffdf6e, #f5a51f);
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .45), 0 2px 3px rgba(130, 65, 20, .15);
-  font-size: 21px;
-  line-height: 1;
-  text-shadow: 0 1px 1px #c46c17;
+.coin-art {
+  display: block;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(126, 67, 22, .2));
 }
 
-.coin-icon--small {
-  width: 27px;
-  height: 27px;
-  flex-basis: 27px;
-  border-width: 2px;
-  font-size: 15px;
+.coin-art--small {
+  width: 29px;
+  height: 29px;
+  flex-basis: 29px;
 }
 
 .coin-value {
@@ -151,9 +141,9 @@ button {
 
 .coin-plus {
   display: grid;
-  width: 27px;
-  height: 27px;
-  flex: 0 0 27px;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
   place-items: center;
   border-radius: 50%;
   color: #6c3a20;
@@ -176,20 +166,20 @@ button {
 .main-content {
   display: grid;
   width: 100%;
-  gap: 12px;
+  gap: 13px;
 }
 
 .hero-card {
   position: relative;
-  display: flex;
+  display: grid;
   min-height: 166px;
-  align-items: center;
-  padding: 15px 14px 27px 16px;
+  place-items: center;
   overflow: hidden;
   border: 2px solid #ffd78c;
   border-radius: 25px;
   background:
-    radial-gradient(circle at 75% 20%, rgba(255, 255, 255, .76) 0 7%, transparent 7.5%),
+    radial-gradient(circle at 50% 43%, rgba(255, 255, 255, .55) 0 15%, transparent 16%),
+    radial-gradient(circle at 78% 12%, rgba(255, 255, 255, .38) 0 8%, transparent 8.5%),
     linear-gradient(125deg, #ffdc91 0%, #ffc66d 52%, #ff9a51 100%);
   box-shadow: 0 5px 0 #efb15c, 0 8px 18px rgba(151, 83, 34, .09);
 }
@@ -197,82 +187,42 @@ button {
 .hero-card::before,
 .hero-card::after {
   position: absolute;
+  border: 12px solid rgba(255, 255, 255, .13);
   border-radius: 50%;
-  background: rgba(255, 255, 255, .16);
   content: "";
   pointer-events: none;
 }
 
 .hero-card::before {
   top: -88px;
-  right: 4px;
-  width: 170px;
-  height: 170px;
+  right: -24px;
+  width: 190px;
+  height: 190px;
 }
 
 .hero-card::after {
-  right: 85px;
-  bottom: -72px;
-  width: 100px;
-  height: 100px;
-}
-
-.hero-copy {
-  position: relative;
-  z-index: 2;
-  width: 57%;
-  max-width: 225px;
-}
-
-.eyebrow,
-.section-kicker,
-.bonus-label {
-  display: block;
-  color: #a45b2a;
-  font-size: 8px;
-  font-weight: 950;
-  letter-spacing: 1px;
-  line-height: 1.25;
-}
-
-.hero-copy h1 {
-  max-width: 195px;
-  margin: 7px 0 6px;
-  color: #713b21;
-  font-size: clamp(22px, 5.7vw, 28px);
-  font-weight: 1000;
-  letter-spacing: -.8px;
-  line-height: 1.06;
-}
-
-.hero-copy p {
-  max-width: 175px;
-  margin: 0;
-  color: #8b4c29;
-  font-size: 10px;
-  font-weight: 750;
-  line-height: 1.4;
+  bottom: -96px;
+  left: -48px;
+  width: 150px;
+  height: 150px;
 }
 
 .hero-mascot {
   position: absolute;
   z-index: 1;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 47%;
+  inset: 0;
+  display: grid;
+  place-items: center;
   pointer-events: none;
 }
 
 .mascot-machine {
-  position: absolute;
-  right: 2px;
-  bottom: 0;
+  position: relative;
   display: block;
   width: auto;
-  height: 96%;
-  max-width: none;
-  filter: drop-shadow(0 6px 3px rgba(133, 57, 24, .16));
+  height: 94%;
+  max-width: 88%;
+  filter: drop-shadow(0 7px 4px rgba(133, 57, 24, .17));
 }
 
 .sparkle {
@@ -284,13 +234,13 @@ button {
 
 .sparkle--one {
   top: 17px;
-  right: 15px;
+  right: 15%;
   font-size: 21px;
 }
 
 .sparkle--two {
   top: 68px;
-  left: 3px;
+  left: 13%;
   font-size: 15px;
 }
 
@@ -316,44 +266,32 @@ button {
   transform: rotate(17deg);
 }
 
-.hero-caption {
-  position: absolute;
-  z-index: 3;
-  bottom: 8px;
-  left: 16px;
-  color: #9c5426;
-  font-size: 9px;
-  font-weight: 850;
-  line-height: 1;
-}
-
 .balance-card {
   display: flex;
-  min-height: 68px;
+  min-height: 72px;
   align-items: center;
-  gap: 10px;
-  padding: 9px 13px;
+  gap: 11px;
+  padding: 9px 14px;
   border: 2px solid #f6d5a2;
-  border-radius: 20px;
+  border-radius: 21px;
   background: rgba(255, 251, 240, .97);
   box-shadow: 0 4px 0 #f4d6a9, 0 7px 14px rgba(151, 83, 34, .07);
 }
 
 .balance-coin {
   display: grid;
-  width: 43px;
-  height: 43px;
-  flex: 0 0 43px;
+  width: 47px;
+  height: 47px;
+  flex: 0 0 47px;
   place-items: center;
   border-radius: 50%;
   background: #ffebbd;
 }
 
-.balance-coin .coin-icon {
-  width: 37px;
-  height: 37px;
-  flex-basis: 37px;
-  font-size: 20px;
+.balance-coin .coin-art {
+  width: 44px;
+  height: 44px;
+  flex-basis: 44px;
 }
 
 .balance-copy {
@@ -365,7 +303,7 @@ button {
 
 .balance-label {
   color: #986a4c;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   line-height: 1.2;
 }
@@ -373,16 +311,16 @@ button {
 .balance-value {
   display: block;
   color: #60331f;
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 1000;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -.6px;
+  letter-spacing: -.5px;
   line-height: 1.05;
 }
 
 .games-section {
   display: grid;
-  gap: 8px;
+  gap: 9px;
 }
 
 .section-heading {
@@ -393,17 +331,22 @@ button {
 }
 
 .section-kicker {
+  display: block;
   color: #b17a4b;
-  font-size: 8px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .8px;
+  line-height: 1.2;
 }
 
 .section-heading h2 {
   margin: 3px 0 0;
   color: #673921;
-  font-size: 18px;
-  font-weight: 1000;
-  letter-spacing: -.4px;
-  line-height: 1.15;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.3px;
+  line-height: 1.1;
 }
 
 .section-doodle {
@@ -415,21 +358,21 @@ button {
 .games-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 11px;
 }
 
 .game-card {
   position: relative;
   display: flex;
   min-width: 0;
-  height: 132px;
+  height: 147px;
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-end;
   padding: 0;
   overflow: hidden;
   border: 2px solid #f5c46f;
-  border-radius: 20px;
+  border-radius: 21px;
   color: var(--brown);
   background: #ffd77d;
   box-shadow: 0 4px 0 #eab15d, 0 7px 12px rgba(143, 78, 28, .08);
@@ -454,97 +397,34 @@ button {
 
 .game-art {
   position: absolute;
-  inset: 0 0 40px;
+  inset: 0 0 43px;
   display: grid;
   place-items: center;
-}
-
-.game-art--slots svg {
-  display: block;
-  width: auto;
-  height: 88%;
-  max-width: 84%;
-  max-height: 100%;
-  filter: drop-shadow(0 6px 3px rgba(128, 62, 24, .14));
-}
-
-.game-art--cards {
   overflow: hidden;
 }
 
-.playing-card {
-  position: absolute;
-  top: 50%;
-  display: flex;
-  width: 57px;
-  height: 77px;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 6px;
-  border: 3px solid #fff9eb;
-  border-radius: 10px;
-  background: #fffaf0;
-  box-shadow: 0 5px 7px rgba(119, 62, 30, .16);
-  font-family: Georgia, serif;
-  font-size: 21px;
-  font-weight: 900;
-}
-
-.playing-card--back {
-  left: calc(50% - 19px);
-  color: #c94b34;
-  background: repeating-linear-gradient(45deg, #f8a84a 0 5px, #ffd77b 5px 10px);
-  transform: translate(-50%, -50%) rotate(-15deg);
-}
-
-.playing-card--front {
-  left: calc(50% + 21px);
-  color: #df4736;
-  transform: translate(-50%, -50%) rotate(13deg);
-}
-
-.playing-card--front b {
-  align-self: flex-start;
-  font-size: 13px;
-  line-height: 1;
-}
-
-.playing-card--front span {
-  align-self: center;
-  font-size: 34px;
-  line-height: .8;
-}
-
-.game-die {
-  position: absolute;
-  right: 8px;
-  bottom: 3px;
+.game-art-image {
   display: block;
-  width: 27px;
-  height: 27px;
-  line-height: 0;
-  filter: drop-shadow(0 3px 2px rgba(115, 59, 23, .16));
-  transform: rotate(9deg);
-}
-
-.game-die svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+  width: 96%;
+  height: 96%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 4px rgba(128, 62, 24, .16));
 }
 
 .game-card-footer {
   position: relative;
   z-index: 2;
   display: flex;
-  min-height: 40px;
-  flex: 0 0 40px;
+  min-height: 43px;
+  flex: 0 0 43px;
   align-items: center;
   justify-content: space-between;
   gap: 7px;
-  padding: 5px 8px 5px 10px;
-  border-top: 1px solid rgba(255, 255, 255, .7);
-  background: rgba(255, 246, 222, .96);
+  padding: 5px 9px 5px 12px;
+  border-top: 1px solid rgba(255, 255, 255, .72);
+  background: rgba(255, 246, 222, .97);
 }
 
 .game-title {
@@ -554,7 +434,7 @@ button {
   color: #69391f;
   font-size: clamp(13px, 3.6vw, 16px);
   font-weight: 1000;
-  letter-spacing: -.25px;
+  letter-spacing: -.2px;
   line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -562,28 +442,29 @@ button {
 
 .game-arrow {
   display: grid;
-  width: 27px;
-  height: 27px;
-  flex: 0 0 27px;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
   place-items: center;
   padding: 0;
-  border: 2px solid #f7d19a;
+  border: 2px solid #f3cd91;
   border-radius: 50%;
   color: #d97720;
-  background: #fff9e9;
+  background: #fffaf0;
+  box-shadow: 0 2px 3px rgba(147, 83, 35, .1);
   line-height: 0;
 }
 
 .game-arrow svg {
   display: block;
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
 }
 
 .game-arrow svg path {
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.6;
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -591,13 +472,13 @@ button {
 .bonus-card {
   position: relative;
   display: flex;
-  min-height: 98px;
+  min-height: 105px;
   align-items: center;
-  gap: 7px;
-  padding: 8px 9px 8px 6px;
+  gap: 8px;
+  padding: 8px 10px 8px 7px;
   overflow: hidden;
   border: 2px solid #f6c56e;
-  border-radius: 21px;
+  border-radius: 22px;
   background: linear-gradient(112deg, #ffe08d 0%, #ffc16b 55%, #ff9b59 100%);
   box-shadow: 0 4px 0 #e9a953, 0 7px 14px rgba(151, 83, 34, .08);
 }
@@ -619,7 +500,7 @@ button {
   display: grid;
   width: 25%;
   min-width: 64px;
-  height: 78px;
+  height: 82px;
   flex: 0 0 25%;
   place-items: center;
 }
@@ -629,7 +510,7 @@ button {
   z-index: 1;
   display: block;
   width: 100%;
-  max-width: 94px;
+  max-width: 96px;
   filter: drop-shadow(0 4px 2px rgba(132, 59, 27, .14));
 }
 
@@ -663,23 +544,27 @@ button {
 }
 
 .bonus-label {
+  display: block;
   color: #a45a2a;
-  font-size: 7px;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .6px;
 }
 
 .bonus-copy h2 {
   margin: 0;
   color: #713b21;
-  font-size: 15px;
-  font-weight: 1000;
-  letter-spacing: -.25px;
-  line-height: 1.15;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.3px;
+  line-height: 1.1;
 }
 
 .bonus-copy p {
   margin: 0;
   color: #8d4e2a;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 750;
   line-height: 1.25;
 }
@@ -688,16 +573,16 @@ button {
   position: relative;
   z-index: 1;
   display: grid;
-  min-height: 36px;
+  min-height: 39px;
   flex: 0 0 auto;
   place-items: center;
-  padding: 0 10px;
+  padding: 0 12px;
   border: 2px solid #e99019;
   border-radius: 999px;
   color: #673719;
   background: linear-gradient(180deg, #ffdc64, #ffb72d);
   box-shadow: 0 3px 0 #d9801a, inset 0 2px 0 rgba(255, 255, 255, .5);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 1000;
   line-height: 1;
   white-space: nowrap;
@@ -711,7 +596,7 @@ button {
   color: #b28a68;
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: .45px;
+  letter-spacing: .5px;
   line-height: 14px;
   text-align: center;
   user-select: none;
@@ -725,7 +610,7 @@ button {
   left: 50%;
   display: grid;
   width: min(100%, 500px);
-  min-height: 67px;
+  min-height: 68px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 3px;
   padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
@@ -775,13 +660,8 @@ button {
   stroke-linejoin: round;
 }
 
-.nav-item.is-active {
-  color: #e88719;
-}
-
-.nav-item.is-active .nav-icon {
-  color: #f39a22;
-}
+.nav-item.is-active { color: #e88719; }
+.nav-item.is-active .nav-icon { color: #f39a22; }
 
 .toast {
   position: fixed;
@@ -810,167 +690,47 @@ button {
 }
 
 @media (min-width: 480px) {
-  .app-shell {
-    padding-right: 20px;
-    padding-left: 20px;
-  }
-
-  .hero-card {
-    min-height: 174px;
-  }
-
-  .game-card {
-    height: 145px;
-  }
-
-  .bonus-card {
-    min-height: 106px;
-  }
+  .app-shell { padding-right: 20px; padding-left: 20px; }
+  .hero-card { min-height: 178px; }
+  .game-card { height: 155px; }
+  .bonus-card { min-height: 110px; }
 }
 
 @media (max-width: 380px) {
-  .app-shell {
-    padding-right: 11px;
-    padding-left: 11px;
-  }
-
-  .hero-card {
-    min-height: 156px;
-    padding-left: 13px;
-  }
-
-  .hero-copy {
-    width: 58%;
-  }
-
-  .hero-copy h1 {
-    max-width: 165px;
-    font-size: 21px;
-  }
-
-  .hero-copy p {
-    max-width: 145px;
-    font-size: 9px;
-  }
-
-  .mascot-machine {
-    height: 92%;
-    right: 0;
-  }
-
-  .hero-caption {
-    left: 13px;
-    font-size: 8px;
-  }
-
-  .balance-card {
-    min-height: 64px;
-    padding-right: 10px;
-    padding-left: 10px;
-  }
-
-  .game-card {
-    height: 124px;
-  }
-
-  .game-card-footer {
-    gap: 5px;
-    padding-right: 7px;
-    padding-left: 9px;
-  }
-
-  .game-title {
-    font-size: 13px;
-  }
-
-  .game-arrow {
-    width: 25px;
-    height: 25px;
-    flex-basis: 25px;
-  }
-
-  .playing-card {
-    width: 51px;
-    height: 70px;
-  }
-
-  .bonus-card {
-    min-height: 91px;
-    gap: 5px;
-    padding-right: 7px;
-  }
-
-  .gift-illustration {
-    min-width: 57px;
-    height: 72px;
-  }
-
-  .bonus-copy h2 {
-    font-size: 13px;
-  }
-
-  .bonus-copy p {
-    font-size: 8px;
-  }
-
-  .bonus-button {
-    min-height: 33px;
-    padding: 0 8px;
-    font-size: 9px;
-  }
+  .app-shell { padding-right: 11px; padding-left: 11px; }
+  .brand-name { font-size: 19px; }
+  .coin-pill { gap: 5px; }
+  .coin-value { min-width: 35px; font-size: 13px; }
+  .hero-card { min-height: 154px; }
+  .mascot-machine { height: 92%; max-width: 90%; }
+  .balance-card { min-height: 65px; padding-right: 10px; padding-left: 10px; }
+  .game-card { height: 128px; }
+  .game-card-footer { gap: 5px; padding-right: 7px; padding-left: 9px; }
+  .game-title { font-size: 13px; }
+  .game-arrow { width: 26px; height: 26px; flex-basis: 26px; }
+  .bonus-card { min-height: 92px; gap: 5px; padding-right: 7px; }
+  .gift-illustration { min-width: 57px; height: 72px; }
+  .bonus-copy h2 { font-size: 14px; }
+  .bonus-copy p { font-size: 8px; }
+  .bonus-button { min-height: 34px; padding: 0 8px; font-size: 10px; }
 }
 
 @media (max-height: 680px) {
-  .app-shell {
-    padding-top: max(5px, env(safe-area-inset-top));
-  }
-
-  .topbar {
-    min-height: 40px;
-    margin-bottom: 8px;
-  }
-
-  .main-content {
-    gap: 9px;
-  }
-
-  .hero-card {
-    min-height: 148px;
-  }
-
-  .balance-card {
-    min-height: 61px;
-  }
-
-  .games-section {
-    gap: 6px;
-  }
-
-  .section-heading h2 {
-    font-size: 17px;
-  }
-
-  .game-card {
-    height: 116px;
-  }
-
-  .bonus-card {
-    min-height: 86px;
-  }
-
-  .gift-illustration {
-    height: 67px;
-  }
-
-  .bottom-nav {
-    min-height: 63px;
-  }
+  .app-shell { padding-top: max(5px, env(safe-area-inset-top)); }
+  .topbar { min-height: 40px; margin-bottom: 8px; }
+  .main-content { gap: 9px; }
+  .hero-card { min-height: 145px; }
+  .balance-card { min-height: 61px; }
+  .games-section { gap: 6px; }
+  .section-heading h2 { font-size: 19px; }
+  .game-card { height: 116px; }
+  .bonus-card { min-height: 86px; }
+  .gift-illustration { height: 67px; }
+  .bottom-nav { min-height: 63px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
   }
