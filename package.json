@@ -1,0 +1,13 @@
+{
+  "name": "botovskiy-mini-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Тёплый мультяшный интерфейс Telegram Mini App",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
