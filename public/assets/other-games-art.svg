@@ -3,9 +3,6 @@
     <linearGradient id="pad" x1="72" y1="69" x2="247" y2="185" gradientUnits="userSpaceOnUse">
       <stop stop-color="#FFF9EA"/><stop offset=".54" stop-color="#E7D7D1"/><stop offset="1" stop-color="#BBA5C5"/>
     </linearGradient>
-    <linearGradient id="crown" x1="130" y1="16" x2="193" y2="63" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFF2A2"/><stop offset=".55" stop-color="#FFC94A"/><stop offset="1" stop-color="#E88B20"/>
-    </linearGradient>
   </defs>
   <path d="M67 98c9-30 28-46 56-46 15 0 26 10 38 10s23-10 38-10c28 0 47 16 56 46l13 51c5 21-10 34-29 31-15-2-29-17-41-30H124c-12 13-26 28-41 30-19 3-34-10-29-31z" fill="#171033" opacity=".35" transform="translate(0 8)"/>
   <path d="M67 91c9-30 28-46 56-46 15 0 26 10 38 10s23-10 38-10c28 0 47 16 56 46l13 51c5 21-10 34-29 31-15-2-29-17-41-30H124c-12 13-26 28-41 30-19 3-34-10-29-31z" fill="url(#pad)" stroke="#4B246A" stroke-width="9" stroke-linejoin="round"/>
@@ -17,8 +14,7 @@
   <circle cx="184" cy="125" r="12" fill="#54247B" stroke="#29163F" stroke-width="4"/>
   <circle cx="215" cy="149" r="12" fill="#54247B" stroke="#29163F" stroke-width="4"/>
   <circle cx="160" cy="91" r="4.5" fill="#E8B4F7"/><circle cx="175" cy="91" r="4.5" fill="#F1A8D8"/>
-  <path d="M132 45c7-21 24-25 34-10 10-15 27-11 34 10" fill="url(#crown)" stroke="#89431D" stroke-width="4" stroke-linejoin="round"/>
-  <path d="m134 39-5-15 19 8 18-19 17 20 18-9-5 17" fill="#FFE89B" stroke="#A95719" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="m160 20 4 8 8 1-6 6 1.5 8-7.5-4-7.5 4 1.5-8-6-6 8-1z" fill="#FFE69C" opacity=".9"/>
   <path d="M47 58 59 35l12 23-12 23z" fill="#25C5FF" stroke="#9CEBFF" stroke-width="4" stroke-linejoin="round"/>
   <path d="m254 56 26-8 8 26-26 8z" fill="#F044C8" stroke="#FFB1EF" stroke-width="4" stroke-linejoin="round"/>
   <path d="m272 179 12-20 12 20-12 20z" fill="#25C5FF" stroke="#9CEBFF" stroke-width="4" stroke-linejoin="round"/>
