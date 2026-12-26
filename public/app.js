@@ -256,7 +256,8 @@
       pocket.style.left = (50 + Math.cos(radians) * radius) + "%";
       pocket.style.top = (50 + Math.sin(radians) * radius) + "%";
       pocket.style.transform = "translate(-50%,-50%)";
-      if (number === 0) pocket.style.color = "#b7ffca";
+      pocket.classList.add(wheelColor(number));
+      pocket.style.transform = "translate(-50%,-50%) rotate(" + (angle + 90) + "deg)";
       wheelNumbers.appendChild(pocket);
     });
     const segments = wheelOrder.map((number, index) => {
@@ -335,6 +336,8 @@
     if (totalLabel) totalLabel.textContent = formatNumber(total) + " монет";
     const balance = document.getElementById("wheel-balance");
     if (balance) balance.textContent = formatNumber(wheelBalance);
+    const prompt = document.getElementById("wheel-result");
+    if (prompt) prompt.hidden = wheelBets.size > 0 || wheelBusy;
     if (wheelSpinButton) wheelSpinButton.disabled = wheelBusy || wheelBets.size === 0;
   }
 
@@ -480,7 +483,7 @@
     if (room) room.dataset.activeMode = wheelMode;
     const title = document.getElementById("wheel-mode-title");
     const description = document.getElementById("wheel-mode-description");
-    if (title) title.textContent = wheelMode;
+    if (title) title.textContent = wheelMode === "Wheel+" ? "Wheel Plus" : "Wheel";
     if (description) description.textContent = wheelMode === "Wheel+"
       ? "Три особых числа • множители до ×500"
       : "Классическая европейская рулетка • 0–36";
@@ -501,6 +504,7 @@
     const room = document.getElementById("wheel-room");
     if (catalog) catalog.hidden = false;
     if (room) room.hidden = true;
+    document.body.classList.remove("wheel-screen-active");
   }
 
   function openWheelRoom(mode) {
@@ -508,6 +512,7 @@
     const room = document.getElementById("wheel-room");
     if (catalog) catalog.hidden = true;
     if (room) room.hidden = false;
+    document.body.classList.add("wheel-screen-active");
     selectWheelMode(mode);
     renderWheelHistory(wheelHistory);
     loadWheelState();
@@ -604,14 +609,15 @@
       const ballTurns = 8;
       const ballStartRadius = 43;
       const ballEndRadius = 36;
-      const stageSize = wheelDisc.parentElement
-        ? wheelDisc.parentElement.getBoundingClientRect().width
-        : wheelDisc.getBoundingClientRect().width;
-      const ballStartPx = stageSize * ballStartRadius / 100;
-      const ballEndPx = stageSize * ballEndRadius / 100;
+      const stageRect = wheelDisc.parentElement.getBoundingClientRect();
+      const discRect = wheelDisc.getBoundingClientRect();
+      const centerX = discRect.left - stageRect.left + discRect.width / 2;
+      const centerY = discRect.top - stageRect.top + discRect.height / 2;
+      const ballStartPx = discRect.width * ballStartRadius / 100;
+      const ballEndPx = discRect.width * ballEndRadius / 100;
 
-      wheelBall.style.left = "50%";
-      wheelBall.style.top = "50%";
+      wheelBall.style.left = centerX + "px";
+      wheelBall.style.top = centerY + "px";
       wheelDisc.style.willChange = "transform";
       wheelBall.style.willChange = "transform";
 
@@ -624,7 +630,7 @@
         const radiusEase = 1 - Math.pow(1 - eased, 2.2);
         const ballRadius = ballStartPx + (ballEndPx - ballStartPx) * radiusEase;
 
-        wheelDisc.style.transform = "rotate(" + wheelRotation + "deg)";
+        wheelDisc.style.transform = "translateX(-50%) rotate(" + wheelRotation + "deg)";
         wheelBall.style.transform = "translate3d(-50%,-50%,0) translate3d(" +
           (Math.cos(ballAngle) * ballRadius) + "px," +
           (Math.sin(ballAngle) * ballRadius) + "px,0)";
@@ -636,9 +642,9 @@
 
         // Snap to exact deterministic resting coordinates only after the animation has arrived.
         wheelDisc.dataset.rotation = String(finalRotation);
-        wheelDisc.style.transform = "rotate(" + finalRotation + "deg)";
-        wheelBall.style.left = "50%";
-        wheelBall.style.top = "50%";
+        wheelDisc.style.transform = "translateX(-50%) rotate(" + finalRotation + "deg)";
+        wheelBall.style.left = centerX + "px";
+        wheelBall.style.top = centerY + "px";
         wheelBall.style.transform = "translate3d(-50%,-50%,0) translate3d(0px," + (-ballEndPx) + "px,0)";
         wheelDisc.style.willChange = "auto";
         wheelBall.style.willChange = "auto";
