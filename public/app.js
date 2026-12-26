@@ -53,6 +53,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
 
     if (name === "Рейтинг" && !leaderboardData) loadLeaderboard();
+    if (name === "Игры") loadWheelState();
     if (name === "Профиль" && !currentProfile) loadProfile();
   }
 
@@ -68,7 +69,10 @@
   });
 
   document.querySelectorAll("[data-game]").forEach((button) => {
-    button.addEventListener("click", () => showToast("Игровой режим скоро появится."));
+    button.addEventListener("click", () => {
+      if (button.dataset.game === "Другие игры") showView("Игры");
+      else showToast("Слоты подключим следующим этапом.");
+    });
   });
 
   const bonusButton = document.getElementById("claim-bonus");
@@ -216,6 +220,288 @@
       setText("leaderboard-count", "Рейтинг временно недоступен");
     }
   }
+
+
+  // Roulette client: the server decides every outcome and settles virtual coins.
+  const wheelOrder = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+  const wheelRed = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+  let wheelMode = "Wheel";
+  let wheelBalance = 0;
+  let wheelRound = 0;
+  let wheelBets = new Map();
+  let wheelBusy = false;
+  let wheelHistory = [];
+
+  const wheelDisc = document.getElementById("wheel-disc");
+  const wheelNumbers = document.getElementById("wheel-numbers");
+  const wheelBall = document.getElementById("wheel-ball");
+  const wheelSpinButton = document.getElementById("wheel-spin");
+  const wheelStakeInput = document.getElementById("wheel-stake");
+
+  function wheelColor(number) {
+    return number === 0 ? "green" : wheelRed.has(number) ? "red" : "black";
+  }
+
+  function buildWheel() {
+    if (!wheelNumbers || !wheelDisc) return;
+    const step = 360 / wheelOrder.length;
+    wheelNumbers.replaceChildren();
+    wheelOrder.forEach((number, index) => {
+      const pocket = document.createElement("span");
+      pocket.className = "wheel-pocket";
+      pocket.textContent = String(number);
+      const angle = -90 + index * step;
+      const radius = 39;
+      const radians = angle * Math.PI / 180;
+      pocket.style.left = (50 + Math.cos(radians) * radius) + "%";
+      pocket.style.top = (50 + Math.sin(radians) * radius) + "%";
+      pocket.style.transform = "translate(-50%,-50%)";
+      if (number === 0) pocket.style.color = "#b7ffca";
+      wheelNumbers.appendChild(pocket);
+    });
+    const segments = wheelOrder.map((number, index) => {
+      const color = number === 0 ? "#176d4c" : wheelRed.has(number) ? "#a52d38" : "#171821";
+      return color + " " + (index * step) + "deg " + ((index + 1) * step) + "deg";
+    });
+    wheelDisc.style.background = "conic-gradient(" + segments.join(",") + ")";
+    const grid = document.getElementById("wheel-number-grid");
+    if (grid) {
+      grid.replaceChildren();
+      for (let n = 1; n <= 36; n++) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "wheel-number " + wheelColor(n);
+        button.textContent = String(n);
+        button.dataset.betType = "number";
+        button.dataset.betValue = String(n);
+        grid.appendChild(button);
+      }
+      const zero = document.createElement("button");
+      zero.type = "button";
+      zero.className = "wheel-number green zero";
+      zero.textContent = "0";
+      zero.dataset.betType = "number";
+      zero.dataset.betValue = "0";
+      grid.prepend(zero);
+    }
+  }
+
+  function wheelKey(type, value) { return type + ":" + value; }
+
+  function renderWheelBets() {
+    document.querySelectorAll("[data-bet-type]").forEach((button) => {
+      const key = wheelKey(button.dataset.betType, button.dataset.betValue);
+      button.classList.toggle("is-selected", wheelBets.has(key));
+    });
+    const total = Array.from(wheelBets.values()).reduce((sum, amount) => sum + amount, 0);
+    const selected = document.getElementById("wheel-selected");
+    if (selected) {
+      selected.textContent = wheelBets.size
+        ? "Полей: " + wheelBets.size + " • Общая ставка: " + formatNumber(total) + " монет"
+        : "Выбери одно или несколько полей ставки";
+    }
+    const balance = document.getElementById("wheel-balance");
+    if (balance) balance.textContent = formatNumber(wheelBalance);
+    if (wheelSpinButton) wheelSpinButton.disabled = wheelBusy || wheelBets.size === 0;
+  }
+
+  function renderWheelHistory(items) {
+    wheelHistory = Array.isArray(items) ? items : [];
+    const root = document.querySelector(".wheel-history-items");
+    if (!root) return;
+    root.replaceChildren();
+    if (!wheelHistory.length) {
+      root.textContent = "—";
+      return;
+    }
+    wheelHistory.slice(0, 9).forEach((item) => {
+      const chip = document.createElement("b");
+      chip.className = wheelColor(Number(item.number));
+      chip.textContent = String(item.number);
+      chip.title = item.mode || "Wheel";
+      root.appendChild(chip);
+    });
+  }
+
+  function renderSpecials(items) {
+    const root = document.getElementById("wheel-specials");
+    if (!root) return;
+    root.replaceChildren();
+    if (wheelMode !== "Wheel+" || !Array.isArray(items) || !items.length) {
+      const hint = document.createElement("span");
+      hint.className = "wheel-special-placeholder";
+      hint.textContent = wheelMode === "Wheel+" ? "Три случайных числа получат множители перед каждым раундом" : "Классический режим • выплата за число ×30";
+      root.appendChild(hint);
+      return;
+    }
+    items.forEach((item) => {
+      const badge = document.createElement("span");
+      badge.className = "wheel-multiplier";
+      badge.innerHTML = "<strong>" + Number(item.number) + "</strong> ×" + Number(item.multiplier);
+      root.appendChild(badge);
+    });
+  }
+
+  async function loadWheelState() {
+    if (!initData) {
+      showToast("Открой Hollow Caz через Telegram, чтобы играть.");
+      return;
+    }
+    try {
+      const response = await fetch("/api/wheel/state", {
+        headers: { "X-Telegram-Init-Data": initData }, cache: "no-store"
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Рулетка временно недоступна.");
+      wheelBalance = Number(data.balance) || 0;
+      wheelRound = Number(data.round) || 0;
+      const round = document.getElementById("wheel-round");
+      if (round) round.textContent = String(wheelRound + 1);
+      renderWheelHistory(data.history);
+      renderWheelBets();
+    } catch (error) {
+      showToast(error.message);
+    }
+  }
+
+  function selectWheelMode(mode) {
+    wheelMode = mode === "Wheel+" ? "Wheel+" : "Wheel";
+    wheelBets.clear();
+    document.querySelectorAll("[data-wheel-mode]").forEach((button) => {
+      button.classList.toggle("is-active", button.dataset.wheelMode === wheelMode);
+    });
+    renderSpecials([]);
+    renderWheelBets();
+  }
+
+  document.querySelectorAll("[data-wheel-mode]").forEach((button) => {
+    button.addEventListener("click", () => selectWheelMode(button.dataset.wheelMode));
+  });
+
+  document.getElementById("wheel-back")?.addEventListener("click", () => showView("Главная"));
+
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-bet-type]");
+    if (!button || !button.dataset.betType || wheelBusy) return;
+    const type = button.dataset.betType;
+    const value = button.dataset.betValue;
+    const key = wheelKey(type, value);
+    if (wheelBets.has(key)) wheelBets.delete(key);
+    else wheelBets.set(key, Math.max(1, Math.floor(Number(wheelStakeInput?.value) || 1)));
+    renderWheelBets();
+  });
+
+  wheelStakeInput?.addEventListener("change", () => {
+    const amount = Math.max(1, Math.min(1000000, Math.floor(Number(wheelStakeInput.value) || 1)));
+    wheelStakeInput.value = String(amount);
+    wheelBets.forEach((value, key) => wheelBets.set(key, amount));
+    renderWheelBets();
+  });
+  document.getElementById("wheel-stake-minus")?.addEventListener("click", () => {
+    if (wheelStakeInput) wheelStakeInput.value = String(Math.max(1, (Number(wheelStakeInput.value) || 1) - 1));
+    wheelStakeInput?.dispatchEvent(new Event("change"));
+  });
+  document.getElementById("wheel-stake-plus")?.addEventListener("click", () => {
+    if (wheelStakeInput) wheelStakeInput.value = String(Math.min(1000000, (Number(wheelStakeInput.value) || 1) + 1));
+    wheelStakeInput?.dispatchEvent(new Event("change"));
+  });
+  document.getElementById("wheel-clear")?.addEventListener("click", () => {
+    if (wheelBusy) return;
+    wheelBets.clear();
+    renderWheelBets();
+  });
+
+  function animateWheel(result) {
+    return new Promise((resolve) => {
+      const index = wheelOrder.indexOf(Number(result));
+      const step = 360 / wheelOrder.length;
+      const target = 360 * 7 - index * step;
+      const start = performance.now();
+      const duration = 5200;
+      const startBall = performance.now();
+      const initial = Number(wheelDisc.dataset.rotation || 0);
+      const finalRotation = initial + target;
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const actualDuration = reduceMotion ? 700 : duration;
+      function frame(now) {
+        const progress = Math.min(1, (now - start) / actualDuration);
+        const eased = 1 - Math.pow(1 - progress, 4);
+        wheelDisc.style.transform = "rotate(" + (initial + (finalRotation - initial) * eased) + "deg)";
+        const orbit = (1 - eased) * 1450 + 26;
+        const angle = -Math.PI / 2 + (now - startBall) / 170 * (1 - progress * .94);
+        const radius = 46 + orbit / 1450 * 8;
+        wheelBall.style.left = (50 + Math.cos(angle) * radius) + "%";
+        wheelBall.style.top = (50 + Math.sin(angle) * radius) + "%";
+        if (progress < 1) requestAnimationFrame(frame);
+        else {
+          wheelDisc.dataset.rotation = String(finalRotation % 360);
+          wheelBall.style.left = "50%";
+          wheelBall.style.top = "5%";
+          resolve();
+        }
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  async function spinWheel() {
+    if (wheelBusy || !wheelBets.size) return;
+    const bets = Array.from(wheelBets.entries()).map(([key, amount]) => {
+      const split = key.indexOf(":");
+      return { type: key.slice(0, split), value: key.slice(split + 1), amount };
+    });
+    const total = bets.reduce((sum, bet) => sum + bet.amount, 0);
+    if (total > wheelBalance) {
+      showToast("Сумма ставок больше твоего баланса.");
+      return;
+    }
+    wheelBusy = true;
+    renderWheelBets();
+    wheelSpinButton.textContent = "Колесо вращается…";
+    try {
+      const response = await fetch("/api/wheel/spin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": initData },
+        body: JSON.stringify({ mode: wheelMode, bets })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Не удалось запустить раунд.");
+      renderSpecials(data.specials);
+      const round = document.getElementById("wheel-round");
+      if (round) round.textContent = String(data.round);
+      await animateWheel(data.result);
+      wheelBalance = Number(data.balance) || 0;
+      const result = document.getElementById("wheel-result");
+      const colorName = data.color === "red" ? "Красное" : data.color === "black" ? "Чёрное" : "Зеро";
+      const outcomeText = data.payout > 0
+        ? "Выигрыш " + formatNumber(data.payout) + " монет • " + colorName
+        : "Ставка не сыграла • " + colorName;
+      if (result) {
+        result.querySelector("strong").textContent = String(data.result);
+        result.querySelector("small").textContent = outcomeText;
+        result.classList.toggle("has-win", data.payout > 0);
+      }
+      const pocket = Array.from(wheelNumbers.children).find((item) => item.textContent === String(data.result));
+      if (pocket) pocket.classList.add("is-winning");
+      renderWheelHistory(data.history);
+      wheelBets.clear();
+      if (document.getElementById("main-balance")) document.getElementById("main-balance").textContent = formatNumber(wheelBalance);
+      if (currentProfile) {
+        currentProfile.balance = wheelBalance;
+        setText("profile-balance", formatNumber(wheelBalance));
+      }
+      showToast(data.payout > 0 ? "Поздравляем! Ты выиграл " + formatNumber(data.payout) + " монет." : "Новый раунд — новая удача!");
+    } catch (error) {
+      showToast(error.message);
+    } finally {
+      wheelBusy = false;
+      wheelSpinButton.innerHTML = 'Крутить колесо <span>↗</span>';
+      renderWheelBets();
+    }
+  }
+  wheelSpinButton?.addEventListener("click", spinWheel);
+  buildWheel();
+  renderSpecials([]);
 
   // Load the account immediately, so the home balance and personal data are ready.
   if (initData) {
