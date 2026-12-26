@@ -533,6 +533,7 @@
     document.querySelectorAll("[data-stake-quick]").forEach((button) => button.classList.toggle("is-active", Number(button.dataset.stakeQuick) === amount));
     wheelBets.forEach((value, key) => wheelBets.set(key, amount));
     renderWheelBets();
+    queueSharedBetSync();
   });
   document.getElementById("wheel-stake-minus")?.addEventListener("click", () => {
     if (wheelStakeInput) wheelStakeInput.value = String(Math.max(1, (Number(wheelStakeInput.value) || 1) - 1));
@@ -741,7 +742,7 @@
     if (wheelBusy) return;
     clearTimeout(sharedSyncTimer);
     sharedSyncTimer=setTimeout(async()=>{
-      if (!wheelBets.size) return;
+      if (!wheelBets.size && !sharedRoundId) return;
       const bets=Array.from(wheelBets.entries()).map(([key,amount])=>{
         const split=key.indexOf(":");
         return {type:key.slice(0,split),value:key.slice(split+1),amount};
@@ -755,6 +756,7 @@
         const data=await response.json();
         if (!response.ok) throw new Error(data.error||"Не удалось принять ставку.");
         wheelBalance=Number(data.balance)||0;
+        if (document.getElementById("main-balance")) document.getElementById("main-balance").textContent=formatNumber(wheelBalance);
         sharedRoundId=data.shared.id;
         sharedClosesAt=Number(data.shared.closesAt)||0;
         updateSharedCountdown();
