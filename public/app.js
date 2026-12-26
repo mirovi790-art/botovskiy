@@ -417,9 +417,7 @@
       const multiplier = document.createElement("span");
       multiplier.className = "wheel-special-value";
       multiplier.textContent = "× —";
-      const caption = document.createElement("small");
-      caption.textContent = "БОНУСНОЕ ЧИСЛО " + (index + 1);
-      card.append(caption, number, multiplier);
+      card.append(number, multiplier);
       root.appendChild(card);
       return { card, number, multiplier, item, delay: index * 430, lastTick: 0, settled: false };
     });
