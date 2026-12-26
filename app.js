@@ -455,6 +455,153 @@ const server = http.createServer(async (request, response) => {
     return;
   }
 
+
+  if (pathname === "/api/wheel/state" || pathname === "/api/wheel/spin") {
+    const telegramUser = verifyTelegramInitData(request.headers["x-telegram-init-data"]);
+    if (!telegramUser) {
+      sendJson(response, 401, { error: "Откройте приложение через Telegram, чтобы играть." });
+      return;
+    }
+    if (pathname === "/api/wheel/state" && request.method === "GET") {
+      try {
+        const user = await getOrCreateUser(telegramUser);
+        await userDatabaseQueue;
+        const database = await readUsersDatabase();
+        sendJson(response, 200, {
+          balance: Number(user.balance) || 0,
+          round: Number(database.wheelRound) || 0,
+          history: Array.isArray(database.wheelHistory) ? database.wheelHistory.slice(0, 10) : []
+        });
+      } catch (error) {
+        console.error("Wheel state error:", error.message);
+        sendJson(response, 500, { error: "Не удалось загрузить рулетку." });
+      }
+      return;
+    }
+    if (pathname === "/api/wheel/spin" && request.method === "POST") {
+      try {
+        const rawBody = await readRequestBody(request, 12000);
+        const payload = JSON.parse(rawBody || "{}");
+        const mode = payload.mode === "Wheel+" ? "Wheel+" : "Wheel";
+        const bets = payload.bets;
+        if (!Array.isArray(bets) || bets.length < 1 || bets.length > 20) {
+          sendJson(response, 400, { error: "Добавь от 1 до 20 ставок перед вращением." });
+          return;
+        }
+        const allowed = new Set(["number", "color", "parity", "range", "dozen"]);
+        const cleanBets = [];
+        let totalStake = 0;
+        for (const bet of bets) {
+          const type = String(bet && bet.type || "");
+          const value = String(bet && bet.value || "");
+          const amount = Number(bet && bet.amount);
+          if (!allowed.has(type) || !Number.isSafeInteger(amount) || amount < 1 || amount > 1000000) {
+            sendJson(response, 400, { error: "Проверь сумму и тип каждой ставки." });
+            return;
+          }
+          let valid = false;
+          if (type === "number") valid = /^(?:[0-9]|[1-2][0-9]|3[0-6])$/.test(value);
+          if (type === "color") valid = value === "red" || value === "black";
+          if (type === "parity") valid = value === "even" || value === "odd";
+          if (type === "range") valid = value === "low" || value === "high";
+          if (type === "dozen") valid = value === "1" || value === "2" || value === "3";
+          if (!valid) {
+            sendJson(response, 400, { error: "Одна из ставок заполнена неверно." });
+            return;
+          }
+          totalStake += amount;
+          if (!Number.isSafeInteger(totalStake)) {
+            sendJson(response, 400, { error: "Слишком большая сумма ставок." });
+            return;
+          }
+          cleanBets.push({ type, value, amount });
+        }
+
+        const operation = userDatabaseQueue.then(async () => {
+          const database = await readUsersDatabase();
+          const user = database.users[telegramUser.id];
+          if (!user) throw new Error("USER_NOT_FOUND");
+          const balance = Number(user.balance) || 0;
+          if (totalStake > balance) throw new Error("NOT_ENOUGH_BALANCE");
+
+          const result = crypto.randomInt(0, 37);
+          const tiers = [50, 100, 150, 300, 500];
+          const specials = [];
+          if (mode === "Wheel+") {
+            const availableNumbers = Array.from({ length: 37 }, (_, i) => i);
+            for (let i = availableNumbers.length - 1; i > 0; i--) {
+              const j = crypto.randomInt(0, i + 1);
+              [availableNumbers[i], availableNumbers[j]] = [availableNumbers[j], availableNumbers[i]];
+            }
+            const shuffledTiers = tiers.slice();
+            for (let i = shuffledTiers.length - 1; i > 0; i--) {
+              const j = crypto.randomInt(0, i + 1);
+              [shuffledTiers[i], shuffledTiers[j]] = [shuffledTiers[j], shuffledTiers[i]];
+            }
+            for (let i = 0; i < 3; i++) specials.push({ number: availableNumbers[i], multiplier: shuffledTiers[i] });
+          }
+          const special = specials.find((item) => item.number === result);
+          const color = result === 0 ? "green" : ([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36].includes(result) ? "red" : "black");
+          let payout = 0;
+          let winningMultiplier = 0;
+          for (const bet of cleanBets) {
+            let hit = false;
+            let multiplier = 0;
+            if (bet.type === "number") {
+              hit = Number(bet.value) === result;
+              multiplier = special ? special.multiplier : 30;
+            } else if (bet.type === "color") {
+              hit = color === bet.value;
+              multiplier = 2;
+            } else if (bet.type === "parity") {
+              hit = result !== 0 && (result % 2 === 0 ? "even" : "odd") === bet.value;
+              multiplier = 2;
+            } else if (bet.type === "range") {
+              hit = result !== 0 && (result <= 18 ? "low" : "high") === bet.value;
+              multiplier = 2;
+            } else if (bet.type === "dozen") {
+              hit = result !== 0 && Math.ceil(result / 12) === Number(bet.value);
+              multiplier = 3;
+            }
+            if (hit) {
+              payout += bet.amount * multiplier;
+              winningMultiplier = Math.max(winningMultiplier, multiplier);
+            }
+          }
+          user.balance = balance - totalStake + payout;
+          user.gamesPlayed = (Number(user.gamesPlayed) || 0) + 1;
+          user.totalWon = (Number(user.totalWon) || 0) + payout;
+          user.totalLost = (Number(user.totalLost) || 0) + Math.max(0, totalStake - payout);
+          user.biggestWin = Math.max(Number(user.biggestWin) || 0, payout);
+          user.maxMultiplier = Math.max(Number(user.maxMultiplier) || 0, winningMultiplier);
+          user.maxBalance = Math.max(Number(user.maxBalance) || 0, user.balance);
+          user.updatedAt = new Date().toISOString();
+          database.wheelRound = (Number(database.wheelRound) || 0) + 1;
+          const historyItem = { number: result, color, mode, round: database.wheelRound, createdAt: user.updatedAt };
+          database.wheelHistory = [historyItem, ...(Array.isArray(database.wheelHistory) ? database.wheelHistory : [])].slice(0, 30);
+          await writeUsersDatabase(database);
+          return {
+            result, color, payout, stake: totalStake, balance: user.balance,
+            round: database.wheelRound, mode, specials, winningMultiplier,
+            net: payout - totalStake, history: database.wheelHistory.slice(0, 10)
+          };
+        });
+        userDatabaseQueue = operation.catch((error) => console.error("Wheel database queue:", error.message));
+        const outcome = await operation;
+        sendJson(response, 200, outcome);
+      } catch (error) {
+        const status = error.message === "NOT_ENOUGH_BALANCE" ? 400 : error.message === "USER_NOT_FOUND" ? 404 : 400;
+        const message = error.message === "NOT_ENOUGH_BALANCE" ? "Недостаточно монет для этой ставки." :
+          error.message === "USER_NOT_FOUND" ? "Профиль не найден. Перезапусти приложение." :
+          "Не удалось провести раунд. Проверь ставки и попробуй ещё раз.";
+        sendJson(response, status, { error: message });
+      }
+      return;
+    }
+    sendJson(response, 405, { error: "Method Not Allowed" });
+    return;
+  }
+
   if (pathname === "/api/me" || pathname === "/api/leaderboard") {
     if (request.method !== "GET") {
       sendJson(response, 405, { error: "Method Not Allowed" });
