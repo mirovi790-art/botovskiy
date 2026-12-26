@@ -193,7 +193,7 @@
       renderProfile(data.user);
       const note = document.getElementById("profile-note");
       if (note && Number(data.user.gamesPlayed) === 0) {
-        note.textContent = "Счётчики готовы. Победы, проигрыши и рекорды начнут записываться после подключения игровых режимов.";
+        note.textContent = "Статистика обновляется автоматически после каждого игрового раунда.";
       }
       if (!leaderboardData) await loadLeaderboard();
     } catch (error) {
@@ -489,6 +489,7 @@
       if (currentProfile) {
         currentProfile.balance = wheelBalance;
         setText("profile-balance", formatNumber(wheelBalance));
+        apiGet("/api/me").then((profileData) => renderProfile(profileData.user)).catch(() => {});
       }
       showToast(data.payout > 0 ? "Поздравляем! Ты выиграл " + formatNumber(data.payout) + " монет." : "Новый раунд — новая удача!");
     } catch (error) {
