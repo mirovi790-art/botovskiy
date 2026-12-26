@@ -611,6 +611,7 @@ const server = http.createServer(async (request, response) => {
       sendJson(response, 401, { error: "Откройте приложение через Telegram, чтобы играть." });
       return;
     }
+    if (pathname === "/api/wheel/spin") { sendJson(response,410,{error:"Используй общий синхронизированный раунд."}); return; }
     if (pathname === "/api/wheel/state" && request.method === "GET") {
       try {
         const user = await getOrCreateUser(telegramUser);
