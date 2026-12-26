@@ -658,6 +658,9 @@
     const shared=data.shared;
     if (lastAnimatedSharedId===shared.id) return;
     lastAnimatedSharedId=shared.id;
+    const sharedStart=Number(shared.animationStartAt)||Date.now();
+    const waitForStart=Math.max(0,sharedStart-Date.now());
+    if (waitForStart) await new Promise((resolve)=>setTimeout(resolve,waitForStart));
     wheelBusy=true;
     const betCard=document.getElementById("wheel-bet-card");
     if (betCard) betCard.classList.add("is-round-locked");
