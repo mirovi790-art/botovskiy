@@ -467,7 +467,6 @@
       wheelRound = Number(data.round) || 0;
       const round = document.getElementById("wheel-round");
       if (round) round.textContent = String(wheelRound + 1);
-      renderWheelHistory(data.history);
       renderWheelBets();
     } catch (error) {
       showToast(error.message);
