@@ -550,6 +550,7 @@ async function joinSharedWheel(telegramUser, mode, bets) {
     const now=Date.now();
     let round=db.sharedWheelRound||null;
     if (round&&round.status==="open"&&now>=round.closesAt) throw new Error("ROUND_CLOSED");
+    if (round&&round.status==="complete"&&now<(Number(round.animationStartAt)||now)+10000) throw new Error("ROUND_COOLDOWN");
     if (round&&round.status==="open"&&round.mode!==mode) throw new Error("MODE_LOCKED");
     if (!round||round.status!=="open") {
       round={id:crypto.randomUUID(),mode, status:"open",startedAt:now,closesAt:now+15000,players:{}};
@@ -597,7 +598,7 @@ const server = http.createServer(async (request, response) => {
       }
       sendJson(response,405,{error:"Method Not Allowed"}); return;
     } catch(error) {
-      const messages={NOT_ENOUGH_BALANCE:"Недостаточно монет для этой ставки.",USER_NOT_FOUND:"Профиль не найден. Перезапусти приложение.",INVALID_BETS:"Проверь сумму и тип каждой ставки.",ROUND_CLOSED:"Время ставок уже закончилось. Дождись следующего раунда.",MODE_LOCKED:"Сейчас идёт раунд другого режима. Дождись следующего."};
+      const messages={NOT_ENOUGH_BALANCE:"Недостаточно монет для этой ставки.",USER_NOT_FOUND:"Профиль не найден. Перезапусти приложение.",INVALID_BETS:"Проверь сумму и тип каждой ставки.",ROUND_CLOSED:"Время ставок уже закончилось. Дождись следующего раунда.",MODE_LOCKED:"Сейчас идёт раунд другого режима. Дождись следующего.",ROUND_COOLDOWN:"Подожди, пока общее колесо завершит вращение."};
       sendJson(response,error.message==="USER_NOT_FOUND"?404:400,{error:messages[error.message]||"Не удалось присоединиться к общему раунду."}); return;
     }
   }
