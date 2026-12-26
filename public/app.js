@@ -301,9 +301,11 @@
     const selected = document.getElementById("wheel-selected");
     if (selected) {
       selected.textContent = wheelBets.size
-        ? "Полей: " + wheelBets.size + " • Общая ставка: " + formatNumber(total) + " монет"
-        : "Выбери одно или несколько полей ставки";
+        ? "Выбрано полей: " + wheelBets.size
+        : "Выбери поля ставки на игровом столе";
     }
+    const totalLabel = document.getElementById("wheel-total-stake");
+    if (totalLabel) totalLabel.textContent = formatNumber(total) + " монет";
     const balance = document.getElementById("wheel-balance");
     if (balance) balance.textContent = formatNumber(wheelBalance);
     if (wheelSpinButton) wheelSpinButton.disabled = wheelBusy || wheelBets.size === 0;
@@ -334,15 +336,92 @@
     if (wheelMode !== "Wheel+" || !Array.isArray(items) || !items.length) {
       const hint = document.createElement("span");
       hint.className = "wheel-special-placeholder";
-      hint.textContent = wheelMode === "Wheel+" ? "Три случайных числа получат множители перед каждым раундом" : "Классический режим • выплата за число ×30";
+      hint.textContent = wheelMode === "Wheel+" ? "Перед раундом определятся три особых числа" : "Классический режим • выплата за число ×30";
       root.appendChild(hint);
       return;
     }
     items.forEach((item) => {
-      const badge = document.createElement("span");
-      badge.className = "wheel-multiplier";
-      badge.innerHTML = "<strong>" + Number(item.number) + "</strong> ×" + Number(item.multiplier);
-      root.appendChild(badge);
+      const card = document.createElement("div");
+      card.className = "wheel-special-card";
+      const number = document.createElement("strong");
+      number.className = "wheel-special-number";
+      number.textContent = String(Number(item.number));
+      const multiplier = document.createElement("span");
+      multiplier.className = "wheel-special-value";
+      multiplier.textContent = "×" + Number(item.multiplier);
+      card.append(number, multiplier);
+      root.appendChild(card);
+    });
+  }
+
+  function animateSpecials(items) {
+    if (wheelMode !== "Wheel+" || !Array.isArray(items) || !items.length) {
+      renderSpecials([]);
+      return Promise.resolve();
+    }
+    const root = document.getElementById("wheel-specials");
+    if (!root) return Promise.resolve();
+    root.replaceChildren();
+    const tiers = [50, 100, 150, 300, 500];
+    const cards = items.slice(0, 3).map((item, index) => {
+      const card = document.createElement("div");
+      card.className = "wheel-special-card is-rolling";
+      const number = document.createElement("strong");
+      number.className = "wheel-special-number";
+      number.textContent = "—";
+      const multiplier = document.createElement("span");
+      multiplier.className = "wheel-special-value";
+      multiplier.textContent = "× —";
+      const caption = document.createElement("small");
+      caption.textContent = "БОНУСНОЕ ЧИСЛО " + (index + 1);
+      card.append(caption, number, multiplier);
+      root.appendChild(card);
+      return { card, number, multiplier, item, delay: index * 430, lastTick: 0, settled: false };
+    });
+    root.classList.add("is-revealing");
+    const start = performance.now();
+    const duration = 2750;
+    return new Promise((resolve) => {
+      function frame(now) {
+        const elapsed = now - start;
+        let complete = true;
+        cards.forEach((entry) => {
+          const local = elapsed - entry.delay;
+          if (local < 0) { complete = false; return; }
+          const revealAt = 1120;
+          if (local >= revealAt) {
+            if (!entry.settled) {
+              entry.settled = true;
+              entry.number.textContent = String(Number(entry.item.number));
+              entry.multiplier.textContent = "×" + Number(entry.item.multiplier);
+              entry.card.classList.remove("is-rolling");
+              entry.card.classList.add("is-revealed");
+            }
+            return;
+          }
+          complete = false;
+          if (now - entry.lastTick >= 64) {
+            entry.lastTick = now;
+            entry.number.textContent = String(Math.floor(Math.random() * 37));
+            entry.multiplier.textContent = "×" + tiers[Math.floor(Math.random() * tiers.length)];
+            entry.card.classList.remove("is-revealed");
+            entry.card.classList.add("is-rolling");
+          }
+        });
+        if (complete || elapsed >= duration) {
+          cards.forEach((entry) => {
+            entry.number.textContent = String(Number(entry.item.number));
+            entry.multiplier.textContent = "×" + Number(entry.item.multiplier);
+            entry.card.classList.remove("is-rolling");
+            entry.card.classList.add("is-revealed");
+          });
+          root.classList.remove("is-revealing");
+          resolve();
+          return;
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
     });
   }
 
@@ -437,18 +516,31 @@
     renderWheelBets();
   });
 
-  wheelStakeInput?.addEventListener("change", () => {
+  document.querySelectorAll("[data-stake-quick]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (wheelBusy || !wheelStakeInput) return;
+      const amount = Math.max(1, Math.min(1000000, Number(button.dataset.stakeQuick) || 10));
+      wheelStakeInput.value = String(amount);
+      document.querySelectorAll("[data-stake-quick]").forEach((item) => item.classList.toggle("is-active", item === button));
+      wheelStakeInput.dispatchEvent(new Event("change"));
+    });
+  });
+
+    wheelStakeInput?.addEventListener("change", () => {
     const amount = Math.max(1, Math.min(1000000, Math.floor(Number(wheelStakeInput.value) || 1)));
     wheelStakeInput.value = String(amount);
+    document.querySelectorAll("[data-stake-quick]").forEach((button) => button.classList.toggle("is-active", Number(button.dataset.stakeQuick) === amount));
     wheelBets.forEach((value, key) => wheelBets.set(key, amount));
     renderWheelBets();
   });
   document.getElementById("wheel-stake-minus")?.addEventListener("click", () => {
     if (wheelStakeInput) wheelStakeInput.value = String(Math.max(1, (Number(wheelStakeInput.value) || 1) - 1));
+    document.querySelectorAll("[data-stake-quick]").forEach((button) => button.classList.remove("is-active"));
     wheelStakeInput?.dispatchEvent(new Event("change"));
   });
   document.getElementById("wheel-stake-plus")?.addEventListener("click", () => {
     if (wheelStakeInput) wheelStakeInput.value = String(Math.min(1000000, (Number(wheelStakeInput.value) || 1) + 1));
+    document.querySelectorAll("[data-stake-quick]").forEach((button) => button.classList.remove("is-active"));
     wheelStakeInput?.dispatchEvent(new Event("change"));
   });
   document.getElementById("wheel-clear")?.addEventListener("click", () => {
@@ -551,7 +643,8 @@
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Не удалось запустить раунд.");
-      renderSpecials(data.specials);
+      if (wheelMode === "Wheel+") await animateSpecials(data.specials);
+      else renderSpecials([]);
       renderWheelHistory(data.history);
       const round = document.getElementById("wheel-round");
       if (round) round.textContent = String(data.round);
