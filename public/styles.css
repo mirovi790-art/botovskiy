@@ -1070,3 +1070,35 @@ button { font: inherit; }
     font-size: 29px;
   }
 }
+
+
+/* Crisp SVG die illustration replaces a font glyph. */
+.game-die {
+  width: 35px;
+  height: 35px;
+  display: block;
+  line-height: 0;
+  filter: drop-shadow(0 3px 2px rgba(115, 59, 23, .18));
+  transform: rotate(9deg);
+}
+
+.game-die svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-height: 760px) {
+  .game-die {
+    width: 29px;
+    height: 29px;
+    font-size: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .game-die {
+    width: 27px;
+    height: 27px;
+  }
+}
