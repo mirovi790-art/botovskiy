@@ -647,7 +647,7 @@
         const radiusEase = 1 - Math.pow(1 - eased, 2.2);
         const ballRadius = ballStartPx + (ballEndPx - ballStartPx) * radiusEase;
 
-        wheelDisc.style.transform = "translateX(-50%) rotate(" + wheelRotation + "deg)";
+        wheelDisc.style.transform = "translate(-50%,-50%) rotate(" + wheelRotation + "deg)";
         wheelBall.style.transform = "translate3d(-50%,-50%,0) translate3d(" +
           (Math.cos(ballAngle) * ballRadius) + "px," +
           (Math.sin(ballAngle) * ballRadius) + "px,0)";
@@ -659,7 +659,7 @@
 
         // Snap to exact deterministic resting coordinates only after the animation has arrived.
         wheelDisc.dataset.rotation = String(finalRotation);
-        wheelDisc.style.transform = "translateX(-50%) rotate(" + finalRotation + "deg)";
+        wheelDisc.style.transform = "translate(-50%,-50%) rotate(" + finalRotation + "deg)";
         wheelBall.style.left = centerX + "px";
         wheelBall.style.top = centerY + "px";
         wheelBall.style.transform = "translate3d(-50%,-50%,0) translate3d(0px," + (-ballEndPx) + "px,0)";
@@ -719,6 +719,10 @@
     if (wheelMode==="Wheel+") await animateSpecials(shared.specials||[]);
     else renderSpecials([]);
     await animateWheel(shared.result);
+    // Keep the settled result visible briefly, then clear the previous round's multipliers.
+    window.setTimeout(() => {
+      if (lastAnimatedSharedId === shared.id) renderSpecials([]);
+    }, 2600);
     const mine=shared.myResult;
     wheelBalance=Number(data.balance)||0;
     const colorName=shared.color==="red"?"Красное":shared.color==="black"?"Чёрное":"Зеро";
