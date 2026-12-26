@@ -354,7 +354,7 @@ async function getLeaderboard(currentUserId, limit) {
       balance: Number(user.balance) || 0,
       isCurrentUser: String(user.id) === String(currentUserId)
     }))
-    .sort((left, right) => right.balance - left.balance || left.id.localeCompare(right.id));
+    .sort((left, right) => right.balance - left.balance || left.firstName.localeCompare(right.firstName) || left.username.localeCompare(right.username));
 
   const rank = players.findIndex((player) => player.isCurrentUser);
   return {
