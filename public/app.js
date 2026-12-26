@@ -314,7 +314,7 @@
       root.textContent = "—";
       return;
     }
-    wheelHistory.slice(0, 9).forEach((item) => {
+    wheelHistory.filter((item) => !item.mode || item.mode === wheelMode).slice(0, 9).forEach((item) => {
       const chip = document.createElement("b");
       chip.className = wheelColor(Number(item.number));
       chip.textContent = String(item.number);
@@ -367,16 +367,25 @@
   function selectWheelMode(mode) {
     wheelMode = mode === "Wheel+" ? "Wheel+" : "Wheel";
     wheelBets.clear();
-    document.querySelectorAll("[data-wheel-mode]").forEach((button) => {
-      button.classList.toggle("is-active", button.dataset.wheelMode === wheelMode);
-    });
+    const room = document.getElementById("wheel-room");
+    if (room) room.dataset.activeMode = wheelMode;
+    const title = document.getElementById("wheel-mode-title");
+    const description = document.getElementById("wheel-mode-description");
+    if (title) title.textContent = wheelMode;
+    if (description) description.textContent = wheelMode === "Wheel+"
+      ? "Три особых числа • множители до ×500"
+      : "Классическая европейская рулетка • 0–36";
+    const grid = document.getElementById("wheel-number-grid");
+    const toggle = document.getElementById("wheel-number-toggle");
+    if (grid) grid.hidden = true;
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", "false");
+      const count = document.getElementById("wheel-number-toggle-count");
+      if (count) count.textContent = "Открыть";
+    }
     renderSpecials([]);
     renderWheelBets();
   }
-
-  document.querySelectorAll("[data-wheel-mode]").forEach((button) => {
-    button.addEventListener("click", () => selectWheelMode(button.dataset.wheelMode));
-  });
 
   function showGamesCatalog() {
     const catalog = document.getElementById("games-catalog");
@@ -391,6 +400,7 @@
     if (catalog) catalog.hidden = true;
     if (room) room.hidden = false;
     selectWheelMode(mode);
+    renderWheelHistory(wheelHistory);
     loadWheelState();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -400,6 +410,17 @@
   });
 
   document.getElementById("wheel-back")?.addEventListener("click", showGamesCatalog);
+
+  const numberToggle = document.getElementById("wheel-number-toggle");
+  numberToggle?.addEventListener("click", () => {
+    const grid = document.getElementById("wheel-number-grid");
+    if (!grid || wheelBusy) return;
+    const expanded = !grid.hidden;
+    grid.hidden = expanded;
+    numberToggle.setAttribute("aria-expanded", String(!expanded));
+    const label = document.getElementById("wheel-number-toggle-count");
+    if (label) label.textContent = expanded ? "Открыть" : "Скрыть";
+  });
 
   document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-bet-type]");
@@ -488,6 +509,7 @@
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Не удалось запустить раунд.");
       renderSpecials(data.specials);
+      renderWheelHistory(data.history);
       const round = document.getElementById("wheel-round");
       if (round) round.textContent = String(data.round);
       await animateWheel(data.result);
