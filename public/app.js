@@ -339,6 +339,8 @@
     const prompt = document.getElementById("wheel-result");
     if (prompt) prompt.hidden = wheelBets.size > 0 || wheelBusy;
     if (wheelSpinButton) wheelSpinButton.disabled = wheelBusy || wheelBets.size === 0;
+    const emptyPrompt = document.getElementById("wheel-result");
+    if (emptyPrompt) emptyPrompt.hidden = wheelBets.size > 0 || wheelBusy;
   }
 
   function renderWheelHistory(items) {
@@ -347,7 +349,10 @@
     if (!root) return;
     root.replaceChildren();
     if (!wheelHistory.length) {
-      root.textContent = "—";
+      const empty = document.createElement("span");
+      empty.className = "wheel-history-empty";
+      empty.textContent = "Пока нет раундов";
+      root.appendChild(empty);
       return;
     }
     wheelHistory.filter((item) => !item.mode || item.mode === wheelMode).slice(0, 9).forEach((item) => {
@@ -364,10 +369,20 @@
     if (!root) return;
     root.replaceChildren();
     if (wheelMode !== "Wheel+" || !Array.isArray(items) || !items.length) {
-      const hint = document.createElement("span");
-      hint.className = "wheel-special-placeholder";
-      hint.textContent = wheelMode === "Wheel+" ? "Перед раундом определятся три особых числа" : "Классический режим • выплата за число ×30";
-      root.appendChild(hint);
+      if (wheelMode === "Wheel+") {
+        for (let index = 0; index < 3; index++) {
+          const card = document.createElement("div");
+          card.className = "wheel-special-card is-placeholder";
+          const number = document.createElement("strong");
+          number.className = "wheel-special-number";
+          number.textContent = "XX";
+          const multiplier = document.createElement("span");
+          multiplier.className = "wheel-special-value";
+          multiplier.textContent = "× —";
+          card.append(number, multiplier);
+          root.appendChild(card);
+        }
+      }
       return;
     }
     items.forEach((item) => {
@@ -543,7 +558,7 @@
     const value = button.dataset.betValue;
     const key = wheelKey(type, value);
     if (wheelBets.has(key)) wheelBets.delete(key);
-    else wheelBets.set(key, Math.max(1, Math.floor(Number(wheelStakeInput?.value) || 1)));
+    else wheelBets.set(key, Math.max(1, Math.floor(Number(wheelStakeInput?.value) || 10)));
     renderWheelBets();
     queueSharedBetSync();
   });
@@ -559,27 +574,30 @@
   });
 
     wheelStakeInput?.addEventListener("change", () => {
-    const amount = Math.max(1, Math.min(1000000, Math.floor(Number(wheelStakeInput.value) || 1)));
+    const amount = Math.max(1, Math.min(1000000, Math.floor(Number(wheelStakeInput.value) || 10)));
     wheelStakeInput.value = String(amount);
     document.querySelectorAll("[data-stake-quick]").forEach((button) => button.classList.toggle("is-active", Number(button.dataset.stakeQuick) === amount));
     wheelBets.forEach((value, key) => wheelBets.set(key, amount));
     renderWheelBets();
     queueSharedBetSync();
   });
-  document.getElementById("wheel-stake-minus")?.addEventListener("click", () => {
-    if (wheelStakeInput) wheelStakeInput.value = String(Math.max(1, (Number(wheelStakeInput.value) || 1) - 1));
-    document.querySelectorAll("[data-stake-quick]").forEach((button) => button.classList.remove("is-active"));
-    wheelStakeInput?.dispatchEvent(new Event("change"));
+  document.getElementById("wheel-stake-double")?.addEventListener("click", () => {
+    if (wheelBusy || !wheelStakeInput) return;
+    wheelStakeInput.value = String(Math.min(1000000, Math.max(10, (Number(wheelStakeInput.value) || 10) * 2)));
+    wheelStakeInput.dispatchEvent(new Event("change"));
   });
-  document.getElementById("wheel-stake-plus")?.addEventListener("click", () => {
-    if (wheelStakeInput) wheelStakeInput.value = String(Math.min(1000000, (Number(wheelStakeInput.value) || 1) + 1));
-    document.querySelectorAll("[data-stake-quick]").forEach((button) => button.classList.remove("is-active"));
-    wheelStakeInput?.dispatchEvent(new Event("change"));
+  document.getElementById("wheel-stake-half")?.addEventListener("click", () => {
+    if (wheelBusy || !wheelStakeInput) return;
+    wheelStakeInput.value = String(Math.max(1, Math.floor((Number(wheelStakeInput.value) || 10) / 2)));
+    wheelStakeInput.dispatchEvent(new Event("change"));
   });
-  document.getElementById("wheel-clear")?.addEventListener("click", () => {
-    if (wheelBusy) return;
-    wheelBets.clear();
-    renderWheelBets();
+  document.querySelectorAll("[data-stake-add]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (wheelBusy || !wheelStakeInput) return;
+      const next = Math.min(1000000, (Number(wheelStakeInput.value) || 0) + Number(button.dataset.stakeAdd || 0));
+      wheelStakeInput.value = String(Math.max(1, next));
+      wheelStakeInput.dispatchEvent(new Event("change"));
+    });
   });
 
   function animateWheel(result) {
