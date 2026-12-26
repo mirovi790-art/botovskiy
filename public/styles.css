@@ -2910,3 +2910,174 @@ body.wheel-screen-active #wheel-room[hidden] { display:none!important; }
 /* Pointer tip meets the outer edge of the roulette arc. */
 #wheel-room .wheel-pointer { top:126px; }
 @media(max-width:380px) { #wheel-room .wheel-pointer { top:116px; } }
+
+
+/* v22 — complete roulette wheel, not a cropped half-wheel */
+#wheel-room .wheel-arena-card {
+  position:relative;
+  display:flex;
+  height:auto;
+  min-height:0;
+  flex-direction:column;
+  gap:6px;
+  margin:0 22px;
+  padding:12px 12px 15px;
+  overflow:visible;
+  border:1px solid rgba(255,224,164,.16);
+  border-radius:20px;
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(255,180,73,.13),transparent 62%),
+    linear-gradient(180deg,#422039 0%,#2d1b32 66%,#251b30 100%);
+}
+#wheel-room .wheel-arena-card:before { pointer-events:none; }
+#wheel-room .wheel-round-status {
+  position:relative;
+  inset:auto;
+  display:flex;
+  min-height:18px;
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:0;
+  background:transparent;
+}
+#wheel-room .wheel-specials {
+  position:relative;
+  inset:auto;
+  display:grid;
+  min-height:60px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin:0 auto;
+  width:min(100%,290px);
+}
+#wheel-room .wheel-special-card {
+  min-height:58px;
+  padding:5px 4px;
+  border-radius:12px;
+}
+#wheel-room .wheel-special-card.is-placeholder {
+  border-color:rgba(255,230,180,.12);
+  background:rgba(255,255,255,.035);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+}
+#wheel-room .wheel-special-card.is-placeholder .wheel-special-number {
+  color:rgba(255,235,194,.35);
+  font-size:22px;
+  letter-spacing:2px;
+}
+#wheel-room .wheel-special-card.is-placeholder .wheel-special-value { display:none; }
+#wheel-room .wheel-stage {
+  position:relative;
+  inset:auto;
+  display:block;
+  width:min(78vw,320px);
+  height:auto;
+  aspect-ratio:1/1;
+  flex:0 0 auto;
+  margin:7px auto 5px;
+  padding:0;
+  overflow:visible;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,224,149,.14),rgba(255,224,149,0) 69%);
+  filter:drop-shadow(0 8px 8px rgba(8,4,20,.36));
+}
+#wheel-room .wheel-disc {
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:100%;
+  height:100%;
+  margin:0;
+  border:8px solid #e8ad4c;
+  border-radius:50%;
+  outline:3px solid #fff0b5;
+  outline-offset:-2px;
+  transform:translate(-50%,-50%) rotate(0deg);
+  transform-origin:50% 50%;
+  overflow:hidden;
+}
+#wheel-room .wheel-pointer {
+  top:-8px;
+  left:50%;
+  border-left:12px solid transparent;
+  border-right:12px solid transparent;
+  border-top:23px solid #fff0ad;
+  transform:translateX(-50%);
+}
+#wheel-room .wheel-ball {
+  left:50%;
+  top:14%;
+  width:13px;
+  height:13px;
+  transform:translate(-50%,-50%);
+}
+#wheel-room .wheel-result.wheel-empty-overlay {
+  top:50%;
+  left:50%;
+  width:min(76%,230px);
+  min-height:130px;
+  transform:translate(-50%,-50%);
+}
+#wheel-room .wheel-result.wheel-empty-overlay[hidden] { display:none!important; }
+#wheel-room .wheel-stage .wheel-result:not([hidden]) { display:flex; }
+
+/* Card art for Slots and Other Games now fills the artwork area cleanly. */
+.games-grid .game-card {
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:20px;
+  box-shadow:0 4px 0 #9c451f,0 8px 16px rgba(62,23,20,.2),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.games-grid .game-art {
+  inset:0 0 42px;
+  display:block;
+  padding:0;
+  overflow:hidden;
+}
+.games-grid .game-art img {
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:cover;
+  object-position:center 53%;
+  padding:0;
+  transform:scale(1.13) translateZ(0);
+  transform-origin:center;
+  filter:drop-shadow(0 5px 4px rgba(24,10,26,.28));
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),filter .24s ease;
+}
+.games-grid .game-card--slots .game-art img { transform:scale(1.2) translateZ(0); }
+.games-grid .game-card--more .game-art img { transform:scale(1.16) translateZ(0); }
+.games-grid .game-card:active .game-art img { transform:scale(1.08) translateZ(0); }
+.games-grid .game-card--slots .game-art {
+  background:radial-gradient(circle at 50% 45%,rgba(255,210,90,.18),transparent 68%);
+}
+.games-grid .game-card--more .game-art {
+  background:radial-gradient(circle at 50% 45%,rgba(143,102,255,.2),transparent 68%);
+}
+.games-grid .game-card-footer {
+  min-height:42px;
+  flex-basis:42px;
+  padding:4px 8px 4px 11px;
+}
+.games-grid .game-title {
+  color:#fff6e3;
+  font-size:clamp(15px,3.8vw,18px);
+  text-shadow:0 2px 0 rgba(48,18,24,.5);
+}
+.games-grid .game-arrow {
+  width:29px;height:29px;flex-basis:29px;
+  border-width:1.5px;
+}
+@media(max-width:380px) {
+  #wheel-room .wheel-arena-card { margin:0 17px;padding:10px 9px 13px; }
+  #wheel-room .wheel-stage { width:min(82vw,300px); }
+  #wheel-room .wheel-specials { min-height:54px;gap:6px; }
+  #wheel-room .wheel-special-card { min-height:52px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .games-grid .game-art img { transition:none; }
+}
