@@ -1380,13 +1380,13 @@ button { font: inherit; }
 }
 .wheel-ball {
   left: 50%;
-  top: 50%;
+  top: 7%;
   width: 13px;
   height: 13px;
   border: 1px solid #8b6948;
   background: radial-gradient(circle at 32% 26%, #fff 0%, #f8f2df 42%, #c7b9a2 76%, #81715f 100%);
   box-shadow: 0 0 0 2px rgba(255,244,213,.38), 0 2px 5px rgba(25,15,12,.55), 0 0 10px rgba(255,241,199,.55);
-  transform: translate3d(-50%,-50%,0) translate3d(0,-43%,0);
+  transform: translate3d(-50%,-50%,0);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   will-change: auto;
