@@ -1351,3 +1351,69 @@ button { font: inherit; }
 @keyframes numberGridIn { from { opacity:0;transform:translateY(-5px) } to { opacity:1;transform:translateY(0) } }
 @media(max-width:370px){.catalog-game-card{border-radius:18px}.catalog-game-copy{padding:5px 8px}.catalog-game-copy small{font-size:8px}.wheel-stage{width:min(78vw,280px)}.wheel-number-grid{gap:4px}.wheel-number{min-height:32px}.wheel-bet-card,.wheel-game-card{padding:10px}}
 @media(prefers-reduced-motion:reduce){.catalog-game-card,.bet-chip,.wheel-number-toggle,.wheel-spin{transition:none}.wheel-number-grid{animation:none}}
+
+
+/* v15 — polished roulette motion and depth */
+.wheel-stage {
+  transform: translateZ(0);
+  isolation: isolate;
+}
+.wheel-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,222,145,.24) 0%, rgba(205,116,43,.12) 52%, transparent 72%);
+  filter: blur(7px);
+  pointer-events: none;
+}
+.wheel-disc {
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: auto;
+}
+.wheel-numbers {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.wheel-ball {
+  left: 50%;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  border: 1px solid #8b6948;
+  background: radial-gradient(circle at 32% 26%, #fff 0%, #f8f2df 42%, #c7b9a2 76%, #81715f 100%);
+  box-shadow: 0 0 0 2px rgba(255,244,213,.38), 0 2px 5px rgba(25,15,12,.55), 0 0 10px rgba(255,241,199,.55);
+  transform: translate3d(-50%,-50%,0) translate3d(0,-43%,0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: auto;
+}
+.wheel-pointer {
+  filter: drop-shadow(0 2px 2px rgba(67,30,15,.55)) drop-shadow(0 0 5px rgba(255,226,155,.35));
+}
+.wheel-spin:not(:disabled) {
+  animation: wheelButtonGlow 2.8s ease-in-out infinite;
+}
+.wheel-spin:active:not(:disabled) {
+  animation: none;
+  box-shadow: 0 1px 0 #a34a1c, inset 0 1px white;
+}
+.wheel-result.has-win strong {
+  animation: wheelWinPop .42s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes wheelButtonGlow {
+  0%,100% { filter: brightness(1); }
+  50% { filter: brightness(1.055); }
+}
+@keyframes wheelWinPop {
+  0% { opacity: .35; transform: translateY(5px) scale(.86); }
+  75% { opacity: 1; transform: translateY(-1px) scale(1.07); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wheel-spin:not(:disabled) { animation: none; }
+  .wheel-result.has-win strong { animation: none; }
+}
