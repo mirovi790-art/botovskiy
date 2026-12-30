@@ -756,14 +756,8 @@ async function spinDogHouse(telegramUser, requestedLineBet) {
       session.freeSpins=Math.max(0,session.freeSpins-1);
       session.stickyWilds=outcome.stickyWilds;
       session.lastGrid=outcome.grid;
-      session.totalWin=(Number(session.totalWin)||0)+payout;
       freeSpinsRemaining=session.freeSpins;
-      if (session.freeSpins===0) {
-        bonusComplete=true;
-        user.dogHouseRound=null;
-      } else {
-        user.dogHouseRound=session;
-      }
+      user.dogHouseRound=session;
     } else {
       user.dogHouseRound=null;
     }
@@ -775,18 +769,19 @@ async function spinDogHouse(telegramUser, requestedLineBet) {
     const allowedPayout=Math.max(0,maxWinLimit-previousFeatureWin);
     const uncappedPayout=payout;
     payout=Math.min(payout,allowedPayout);
-    const maxWinReached=uncappedPayout>=allowedPayout && allowedPayout>0;
-    if (!isFreeSpin && user.dogHouseRound) {
+    const maxWinReached=uncappedPayout>=allowedPayout && uncappedPayout>0 && allowedPayout>=0;
+    const featureTotalWin=previousFeatureWin+payout;
+    if (user.dogHouseRound) {
       user.dogHouseRound.roundBet=roundBet;
-      user.dogHouseRound.totalWin=payout;
-    } else if (isFreeSpin && user.dogHouseRound) {
-      user.dogHouseRound.roundBet=roundBet;
-      user.dogHouseRound.totalWin=previousFeatureWin+payout;
-      if (maxWinReached) {
-        user.dogHouseRound=null;
-        bonusComplete=true;
-        freeSpinsRemaining=0;
-      }
+      user.dogHouseRound.totalWin=featureTotalWin;
+    }
+    if (maxWinReached) {
+      user.dogHouseRound=null;
+      bonusComplete=true;
+      freeSpinsRemaining=0;
+    } else if (isFreeSpin && session.freeSpins===0) {
+      user.dogHouseRound=null;
+      bonusComplete=true;
     }
 
     user.dogHouseLastGrid=outcome.grid;
@@ -819,6 +814,8 @@ async function spinDogHouse(telegramUser, requestedLineBet) {
       freeSpinsAwarded,
       freeSpinsRemaining,
       bonusComplete,
+      maxWinReached,
+      maxWinLimit,
       stickyWilds:isFreeSpin?outcome.stickyWilds:(user.dogHouseRound?.stickyWilds||[]),
       session:doghousePublicSession(user),
       balance:Number(user.balance)||0,
