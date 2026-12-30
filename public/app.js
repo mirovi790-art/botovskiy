@@ -376,6 +376,7 @@
     try{
       const data=await dogHouseRequest("/api/doghouse/state","GET");
       dogHouseRenderState(data);
+      if(Array.isArray(data.grid))dogHouseRenderGrid(data.grid,[],false);
       if(Array.isArray(data.history)&&data.history.length){
         const last=data.history[0];
         dogHouseSetText("doghouse-win-detail",last.isFreeSpin?"Последнее действие: бесплатное вращение":"Последний раунд загружен");
@@ -441,8 +442,9 @@
       const request=dogHouseRequest("/api/doghouse/spin","POST",{lineBet});
       const data=await request;
       await dogHouseAnimateToResult(data);
-      dogHouseData={...dogHouseData,balance:data.balance,session:data.session,history:data.history};
+      dogHouseData={...dogHouseData,balance:data.balance,session:data.session,grid:data.grid,history:data.history};
       dogHouseRenderState(dogHouseData);
+      dogHouseRenderGrid(data.grid,data.wins,false);
       dogHouseShowResult(data);
       if(currentProfile){
         currentProfile.balance=data.balance;
