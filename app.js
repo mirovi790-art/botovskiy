@@ -588,16 +588,26 @@ const DOGHOUSE_SYMBOLS = {
   T: { label: "10", pay: {3:2,4:5,5:25}, weight: 10 }
 };
 const DOGHOUSE_LINES = [
-  [1,1,1,1,1], [0,0,0,0,0], [2,2,2,2,2],
-  [0,1,2,1,0], [2,1,0,1,2],
-  [0,0,1,2,2], [2,2,1,0,0],
-  [1,0,0,0,1], [1,2,2,2,1],
-  [0,1,0,1,0], [2,1,2,1,2],
-  [1,0,1,2,1], [1,2,1,0,1],
-  [0,0,1,0,0], [2,2,1,2,2],
-  [0,1,1,1,0], [2,1,1,1,2],
-  [0,1,2,2,1], [2,1,0,0,1],
-  [1,0,1,0,1]
+  [1,1,1,1,1], // 1 middle
+  [0,0,0,0,0], // 2 top
+  [2,2,2,2,2], // 3 bottom
+  [0,1,2,1,0], // 4
+  [1,0,1,0,1], // 5
+  [1,0,0,0,1], // 6
+  [1,2,2,2,1], // 7
+  [0,0,1,2,2], // 8
+  [2,2,1,0,0], // 9
+  [2,1,0,1,2], // 10
+  [1,0,1,2,1], // 11
+  [0,1,1,1,0], // 12 (diagram correction; rules text duplicates line 1)
+  [2,1,1,1,2], // 13
+  [0,1,0,1,0], // 14
+  [1,2,1,2,1], // 15
+  [1,1,0,1,1], // 16
+  [1,1,2,1,1], // 17
+  [0,0,1,0,0], // 18
+  [1,2,0,2,1], // 19
+  [0,2,2,2,0]  // 20
 ];
 const DOGHOUSE_SCATTER_REELS = new Set([0,2,4]);
 const DOGHOUSE_WILD_REELS = new Set([1,2,3]);
@@ -741,7 +751,7 @@ async function spinDogHouse(telegramUser, requestedLineBet) {
       bonusCells=bonus.cells;
       freeSpinsAwarded=bonus.spins;
       freeSpinsRemaining=bonus.spins;
-      user.dogHouseRound={freeSpins:bonus.spins,lineBet,stickyWilds:[],totalWin:0,lastGrid:outcome.grid,startedAt:Date.now()};
+      user.dogHouseRound={freeSpins:bonus.spins,lineBet,roundBet:totalBet,stickyWilds:[],totalWin:0,lastGrid:outcome.grid,startedAt:Date.now()};
     } else if (isFreeSpin) {
       session.freeSpins=Math.max(0,session.freeSpins-1);
       session.stickyWilds=outcome.stickyWilds;
@@ -756,6 +766,27 @@ async function spinDogHouse(telegramUser, requestedLineBet) {
       }
     } else {
       user.dogHouseRound=null;
+    }
+
+    // Classic Dog House maximum win: 6,750x total spin stake across the full bonus feature.
+    const roundBet=isFreeSpin ? (Number(session.roundBet)||lineBet*20) : totalBet;
+    const maxWinLimit=roundBet*6750;
+    const previousFeatureWin=isFreeSpin ? (Number(session.totalWin)||0) : 0;
+    const allowedPayout=Math.max(0,maxWinLimit-previousFeatureWin);
+    const uncappedPayout=payout;
+    payout=Math.min(payout,allowedPayout);
+    const maxWinReached=uncappedPayout>=allowedPayout && allowedPayout>0;
+    if (!isFreeSpin && user.dogHouseRound) {
+      user.dogHouseRound.roundBet=roundBet;
+      user.dogHouseRound.totalWin=payout;
+    } else if (isFreeSpin && user.dogHouseRound) {
+      user.dogHouseRound.roundBet=roundBet;
+      user.dogHouseRound.totalWin=previousFeatureWin+payout;
+      if (maxWinReached) {
+        user.dogHouseRound=null;
+        bonusComplete=true;
+        freeSpinsRemaining=0;
+      }
     }
 
     user.dogHouseLastGrid=outcome.grid;
