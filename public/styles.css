@@ -3081,3 +3081,324 @@ body.wheel-screen-active #wheel-room[hidden] { display:none!important; }
 @media(prefers-reduced-motion:reduce) {
   .games-grid .game-art img { transition:none; }
 }
+
+
+/* v24 — Paw House original slot + clean, correctly-proportioned game art */
+.games-grid .game-art {
+  inset:0 0 44px;
+  display:grid;
+  place-items:center;
+  padding:5px;
+  background:transparent;
+}
+.games-grid .game-art img {
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  object-position:center;
+  padding:0;
+  transform:none!important;
+  filter:drop-shadow(0 4px 3px rgba(24,10,26,.22));
+  image-rendering:auto;
+}
+.games-grid .game-card:active .game-art img { transform:none!important; }
+#games-catalog .catalog-game-art {
+  display:grid;
+  place-items:center;
+  padding:5px;
+}
+#games-catalog .catalog-game-art img {
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  object-position:center;
+  filter:drop-shadow(0 6px 5px rgba(34,12,24,.25));
+}
+#games-catalog .catalog-game-card--wheel .catalog-game-art img { transform:none; }
+#games-catalog .catalog-game-card--wheelplus .catalog-game-art img { transform:none; }
+
+/* Paw House gets its own immersive screen in Hollow Caz colors. */
+body.doghouse-screen-active {
+  background:#281728;
+  overscroll-behavior-y:contain;
+}
+body.doghouse-screen-active .app-shell {
+  width:min(100%,520px);
+  min-height:100dvh;
+  padding:0 0 max(20px,env(safe-area-inset-bottom));
+  overflow:visible;
+  border:0;
+  border-radius:0;
+  background:linear-gradient(180deg,#391b34 0%,#4b2038 45%,#732f28 100%);
+  box-shadow:none;
+}
+body.doghouse-screen-active .topbar,
+body.doghouse-screen-active .bottom-nav,
+body.doghouse-screen-active .app-version { display:none!important; }
+body.doghouse-screen-active .main-content,
+body.doghouse-screen-active .page-view--slots {
+  display:block;
+  width:100%;
+  padding:0;
+  gap:0;
+}
+body.doghouse-screen-active .page-view--slots[hidden] { display:none!important; }
+.doghouse-room { display:flex;flex-direction:column;gap:12px;padding:0 15px 20px; }
+.doghouse-header {
+  display:flex;
+  min-height:68px;
+  align-items:center;
+  gap:12px;
+  margin:0 -15px;
+  padding:env(safe-area-inset-top) 18px 0;
+  border-bottom:1px solid rgba(255,230,177,.15);
+  background:linear-gradient(110deg,#3b1a34,#58243a);
+  box-shadow:0 4px 14px rgba(28,10,26,.17);
+}
+.doghouse-header>button {
+  display:grid;width:30px;height:40px;flex:0 0 30px;place-items:center;
+  padding:0;border:0;color:#ffe7b0;background:transparent;
+}
+.doghouse-header>button svg { width:24px;height:24px; }
+.doghouse-header h1 {
+  margin:0;color:#fff4dd;font:800 22px/1 "Baloo 2","Nunito",sans-serif;
+  text-shadow:0 2px 0 rgba(79,30,26,.45);
+}
+.doghouse-header p { margin:4px 0 0;color:#eac3b2;font:900 8px/1 "Nunito",sans-serif;letter-spacing:1.15px; }
+.doghouse-header-badge {
+  display:grid;min-width:42px;height:31px;place-items:center;margin-left:auto;
+  border:1px solid #ffdc8c;border-radius:999px;color:#69351f;
+  background:linear-gradient(#fff0ac,#f9bc51);font:1000 11px/1 "Nunito",sans-serif;
+  box-shadow:0 2px 0 #8e3b24;
+}
+.doghouse-info-strip {
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  min-height:27px;color:#f8dfc0;font:900 8px/1 "Nunito",sans-serif;letter-spacing:.65px;
+}
+.doghouse-info-strip b { color:#ffdc79;font-size:10px; }
+.doghouse-info-dot { width:4px;height:4px;border-radius:50%;background:#ffcb6a;opacity:.8; }
+.doghouse-machine {
+  position:relative;
+  display:grid;
+  gap:0;
+  padding:10px 10px 9px;
+  border:2px solid #f8d77f;
+  border-radius:23px;
+  background:linear-gradient(160deg,#8a4729 0%,#642c2b 40%,#391d34 100%);
+  box-shadow:0 5px 0 #522321,0 10px 18px rgba(23,9,23,.28),inset 0 1px 0 rgba(255,255,255,.25);
+}
+.doghouse-machine:before {
+  content:"";position:absolute;inset:5px;border:1px solid rgba(255,238,188,.25);border-radius:17px;pointer-events:none;
+}
+.doghouse-machine-roof {
+  display:flex;align-items:center;justify-content:center;gap:13px;
+  min-height:30px;margin:0 4px 8px;color:#fff0b3;
+}
+.doghouse-machine-roof strong {
+  color:#fff0b3;font:1000 14px/1 "Baloo 2","Nunito",sans-serif;
+  letter-spacing:1.25px;text-shadow:0 2px 0 #6b2e20,0 0 7px rgba(255,215,112,.25);
+}
+.doghouse-roof-paw { color:#ffd16b;font-size:13px; }
+.doghouse-reel-frame {
+  position:relative;
+  padding:7px;
+  border:2px solid #e8b857;
+  border-radius:15px;
+  background:linear-gradient(180deg,#24172c,#3c1f37);
+  box-shadow:inset 0 3px 8px rgba(0,0,0,.4),0 2px 0 rgba(255,240,182,.3);
+}
+.doghouse-reels {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-rows:repeat(3,minmax(0,1fr));
+  gap:4px;
+  min-height:213px;
+  overflow:hidden;
+  border-radius:9px;
+  background:#342039;
+}
+.doghouse-loading {
+  grid-column:1/-1;display:grid;min-height:213px;place-items:center;
+  color:#f6dcb4;font-size:12px;font-weight:800;
+}
+.doghouse-cell {
+  position:relative;
+  display:grid;
+  min-width:0;
+  min-height:66px;
+  place-items:center;
+  overflow:hidden;
+  border:1px solid rgba(140,83,56,.25);
+  border-radius:7px;
+  background:linear-gradient(145deg,#fff3d4,#f0d7ae);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -3px 5px rgba(125,75,46,.08);
+  animation:doghouseReelStop .25s cubic-bezier(.18,.8,.2,1) both;
+  animation-delay:var(--reel-delay,0ms);
+}
+.doghouse-cell:nth-child(5n+1),.doghouse-cell:nth-child(5n+3),.doghouse-cell:nth-child(5n+5) { background:linear-gradient(145deg,#fff7df,#f0dcbf); }
+.doghouse-cell svg { display:block;width:82%;height:82%;max-width:62px;max-height:62px;overflow:visible;filter:drop-shadow(0 2px 2px rgba(62,34,28,.16)); }
+.doghouse-cell.sym-A,.doghouse-cell.sym-K,.doghouse-cell.sym-Q,.doghouse-cell.sym-J,.doghouse-cell.sym-T { background:linear-gradient(145deg,#fff1ce,#e7c89d); }
+.doghouse-cell.sym-wild {
+  border-color:#ffdc7f;
+  background:radial-gradient(circle,#fff0b3 0%,#e0a345 58%,#8d4829 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,246,195,.6),0 0 10px rgba(255,209,94,.42);
+}
+.doghouse-cell.sym-scatter {
+  border-color:#f6c966;
+  background:radial-gradient(circle,#fff2ba 0%,#d58b39 68%,#79382b 100%);
+}
+.doghouse-symbol-tag {
+  position:absolute;right:2px;bottom:2px;z-index:2;
+  min-width:22px;padding:2px 4px;border:1px solid #fff0b5;border-radius:999px;
+  color:#fff6d8;background:#71331f;font:1000 8px/1 "Nunito",sans-serif;text-align:center;
+}
+.doghouse-symbol-tag--scatter { background:#a64b34; }
+.doghouse-cell.is-sticky { outline:2px solid #ffd66f;outline-offset:-3px; }
+.doghouse-cell.is-winning {
+  z-index:2;
+  outline:2px solid #ffcb4b;outline-offset:-2px;
+  box-shadow:inset 0 0 0 2px rgba(255,248,207,.7),0 0 10px rgba(255,209,76,.6);
+}
+.doghouse-cell.is-win-pulse { animation:doghouseWinPulse .65s ease-in-out infinite alternate; }
+.doghouse-reels.is-spinning .doghouse-cell { filter:blur(.45px); }
+.doghouse-machine-base {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:7px 4px 0;color:#f8d88d;font:900 8px/1 "Nunito",sans-serif;letter-spacing:.75px;
+}
+.doghouse-lines-label { color:#d5a28a; }
+.doghouse-winbar {
+  display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center;
+  padding:9px 13px;border:1px solid rgba(255,225,172,.15);border-radius:14px;
+  color:#fff2df;background:linear-gradient(110deg,#633047,#43253f);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.doghouse-winbar-label { grid-column:1/-1;color:#d7b4b1;font:900 8px/1 "Nunito",sans-serif;letter-spacing:.9px; }
+.doghouse-winbar strong { color:#ffe49b;font:900 17px/1 "Baloo 2","Nunito",sans-serif; }
+.doghouse-winbar>span:last-child { color:#e4c8bd;font-size:9px;font-weight:800;text-align:right; }
+.doghouse-winbar.has-win { border-color:#f4c767;background:linear-gradient(110deg,#74402f,#633044); }
+.doghouse-feature-row { display:flex;flex-wrap:wrap;gap:7px;min-height:23px; }
+.doghouse-feature-chip {
+  display:flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid rgba(255,223,164,.18);
+  border-radius:999px;color:#f7d8b7;background:rgba(255,255,255,.055);
+  font:900 8px/1 "Nunito",sans-serif;letter-spacing:.3px;
+}
+.doghouse-feature-chip[hidden] { display:none!important; }
+.doghouse-feature-chip b { color:#ffdb78;font-size:10px; }
+.doghouse-feature-icon { color:#ffdc84;font-size:11px; }
+.doghouse-wallet { display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 2px;color:#ffe8ce; }
+.doghouse-wallet>div { display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800; }
+.doghouse-wallet>div:first-child strong { display:none; }
+.doghouse-wallet>div:last-child { margin-left:auto;color:#e1c0ae;font-size:10px; }
+.doghouse-wallet>div:last-child strong { color:#fff1dc;font-size:11px; }
+.doghouse-wallet>div:first-child { font-size:14px; }
+.doghouse-wallet>div:first-child:after { content:""; }
+.doghouse-wallet img { width:18px;height:18px;vertical-align:middle; }
+.doghouse-wallet>div:first-child { }
+.doghouse-controls {
+  display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:9px;align-items:stretch;
+  padding:10px;border:1px solid rgba(255,225,172,.16);border-radius:17px;
+  background:linear-gradient(160deg,#603149,#43233c);
+  box-shadow:0 3px 0 rgba(25,10,25,.3),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.doghouse-bet-control { display:grid;gap:6px;align-content:center;min-width:0; }
+.doghouse-bet-control label { color:#f7dfc7;font-size:10px;font-weight:900; }
+.doghouse-bet-entry { display:grid;grid-template-columns:31px minmax(0,1fr) 31px;gap:5px; }
+.doghouse-bet-entry button {
+  height:37px;border:1px solid rgba(255,224,164,.2);border-radius:10px;color:#fff1d4;
+  background:rgba(255,255,255,.09);font:900 18px/1 "Nunito",sans-serif;
+}
+.doghouse-bet-entry input {
+  width:100%;min-width:0;height:37px;border:1px solid rgba(255,224,164,.18);border-radius:10px;
+  outline:none;color:#fff3dc;background:rgba(25,13,31,.35);text-align:center;
+  font:900 14px/1 "Nunito",sans-serif;
+}
+.doghouse-bet-entry input:disabled { opacity:.6; }
+.doghouse-bet-control small { color:#d7b2a7;font-size:8px;font-weight:700; }
+.doghouse-spin-button {
+  display:flex;min-width:0;min-height:78px;align-items:center;justify-content:center;gap:7px;
+  border:1.5px solid #fff0a5;border-radius:14px;color:#60301d;
+  background:linear-gradient(180deg,#ffe78e 0%,#ffb83d 100%);
+  box-shadow:0 4px 0 #9c431e,inset 0 1px 0 #fff8d8;
+  text-align:left;transition:transform .14s ease,filter .14s ease;
+}
+.doghouse-spin-button:active:not(:disabled) { transform:translateY(2px);filter:brightness(1.05);box-shadow:0 2px 0 #9c431e; }
+.doghouse-spin-button:disabled { opacity:.55;filter:saturate(.6); }
+.doghouse-spin-button .doghouse-spin-icon { font:900 28px/1 "Nunito",sans-serif; }
+.doghouse-spin-button span:last-child { display:grid;gap:3px; }
+.doghouse-spin-button b { font:1000 11px/1 "Nunito",sans-serif; }
+.doghouse-spin-button small { color:#80502c;font:1000 7px/1 "Nunito",sans-serif;letter-spacing:.6px; }
+.doghouse-spin-button.is-free-spin { background:linear-gradient(180deg,#d9f6b6,#72c76e);border-color:#e4ffb2; }
+.doghouse-bottom-tools { display:flex;align-items:center;justify-content:space-between;gap:8px; }
+.doghouse-bottom-tools button {
+  display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid rgba(255,224,164,.2);
+  border-radius:10px;color:#f9ddc2;background:rgba(255,255,255,.055);
+  font:900 8px/1 "Nunito",sans-serif;letter-spacing:.45px;
+}
+.doghouse-bottom-tools button span { color:#ffd575;font-size:12px; }
+.doghouse-bottom-tools>span { color:#c49c9e;font-size:8px;font-weight:700; }
+.doghouse-paytable {
+  display:grid;gap:9px;padding:11px;border:1px solid rgba(255,224,164,.2);
+  border-radius:15px;color:#f9e3cb;background:rgba(37,18,37,.55);
+}
+.doghouse-paytable[hidden] { display:none!important; }
+.doghouse-paytable-title { color:#ffe6a9;font-size:10px;font-weight:1000; }
+.doghouse-paytable-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px; }
+.doghouse-paytable-grid>div {
+  display:flex;align-items:center;gap:6px;min-width:0;padding:5px 7px;
+  border:1px solid rgba(255,226,168,.1);border-radius:9px;background:rgba(255,255,255,.045);
+}
+.doghouse-paytable-grid svg { width:29px;height:29px;flex:0 0 29px; }
+.doghouse-paytable-grid b { color:#ffe4ae;font-size:8px;line-height:1.3; }
+.doghouse-letter { color:#ffd976;font:1000 12px/1 "Nunito",sans-serif; }
+.doghouse-paytable p { margin:0;color:#d6b7b2;font-size:8px;font-weight:700;line-height:1.45; }
+.doghouse-bonus-modal {
+  position:fixed;z-index:90;inset:0;display:grid;place-items:center;padding:20px;
+  background:rgba(20,9,23,.76);backdrop-filter:blur(8px);
+}
+.doghouse-bonus-modal[hidden] { display:none!important; }
+.doghouse-bonus-dialog {
+  display:grid;width:min(100%,330px);justify-items:center;gap:9px;padding:22px 18px 18px;
+  border:2px solid #ffe08b;border-radius:23px;color:#65301f;
+  background:linear-gradient(180deg,#fff5d8,#f4c98e);
+  box-shadow:0 8px 0 #7f341f,0 18px 45px rgba(0,0,0,.35);
+  animation:doghouseBonusIn .32s cubic-bezier(.2,.8,.2,1) both;
+}
+.doghouse-bonus-paw { display:grid;width:54px;height:54px;place-items:center;border-radius:50%;background:linear-gradient(#ffedaa,#e79b37);font-size:30px; }
+.doghouse-bonus-dialog>span { color:#a05d2c;font-size:8px;font-weight:1000;letter-spacing:1px; }
+.doghouse-bonus-dialog h2 { margin:0;color:#73371f;font:900 22px/1.1 "Baloo 2","Nunito",sans-serif;text-align:center; }
+.doghouse-bonus-dialog p { margin:0;color:#9e7554;font-size:10px;font-weight:800; }
+.doghouse-bonus-grid { display:grid;grid-template-columns:repeat(3,45px);gap:6px;margin:5px 0; }
+.doghouse-bonus-tile {
+  display:grid;width:45px;height:45px;place-items:center;border:1px solid #e0a54b;border-radius:11px;
+  color:#fff7d9;background:linear-gradient(#bd6934,#813b25);box-shadow:0 2px 0 #6d2d20;
+  font:1000 19px/1 "Baloo 2","Nunito",sans-serif;
+  animation:doghouseTileIn .28s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--tile-delay);
+}
+.doghouse-bonus-total { color:#7e421f;font:1000 16px/1 "Nunito",sans-serif; }
+.doghouse-bonus-dialog button {
+  width:100%;min-height:43px;border:1px solid #fff1ad;border-radius:13px;color:#67301c;
+  background:linear-gradient(#ffe78f,#ffb43b);box-shadow:0 3px 0 #9c431e;
+  font:1000 11px/1 "Nunito",sans-serif;
+}
+@keyframes doghouseReelStop { from{opacity:.55;transform:translateY(-8px) scale(.96)} to{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes doghouseWinPulse { from{filter:brightness(1)} to{filter:brightness(1.25);box-shadow:inset 0 0 0 2px #fff3a8,0 0 14px rgba(255,205,70,.85)} }
+@keyframes doghouseBonusIn { from{opacity:0;transform:translateY(10px) scale(.94)} to{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes doghouseTileIn { from{opacity:0;transform:scale(.75)} to{opacity:1;transform:scale(1)} }
+@media(max-width:380px) {
+  .doghouse-room { gap:9px;padding:0 10px 18px; }
+  .doghouse-header { margin:0 -10px;padding-left:13px;padding-right:13px; }
+  .doghouse-reels { min-height:190px;gap:3px; }
+  .doghouse-cell { min-height:59px; }
+  .doghouse-machine { padding:8px; }
+  .doghouse-controls { grid-template-columns:minmax(0,1fr) 116px;padding:8px; }
+  .doghouse-spin-button { min-height:72px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .doghouse-cell,.doghouse-bonus-tile,.doghouse-bonus-dialog { animation:none!important; }
+}
