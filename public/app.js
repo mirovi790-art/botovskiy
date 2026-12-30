@@ -39,6 +39,8 @@
   }
 
   function showView(name) {
+    if (name !== "Слоты") document.body.classList.remove("doghouse-screen-active");
+    if (name !== "Игры") document.body.classList.remove("wheel-screen-active");
     views.forEach((view) => {
       const active = view.dataset.view === name;
       view.hidden = !active;
@@ -71,7 +73,7 @@
   document.querySelectorAll("[data-game]").forEach((button) => {
     button.addEventListener("click", () => {
       if (button.dataset.game === "Другие игры") { showView("Игры"); showGamesCatalog(); }
-      else showToast("Слоты подключим следующим этапом.");
+      else if (button.dataset.game === "Слоты") openDogHouse();
     });
   });
 
@@ -221,6 +223,283 @@
     }
   }
 
+
+
+  // Paw House slot — client only renders and animates the server-authoritative result.
+  let dogHouseData = null;
+  let dogHouseBusy = false;
+  let dogHouseAnimationTimer = null;
+  let dogHouseLineBet = 1;
+
+  const dogHouseSymbolMeta = {
+    rottie:{label:"Ротвейлер",sprite:"ph-rottie"},
+    shih:{label:"Ши-тцу",sprite:"ph-shih"},
+    pug:{label:"Мопс",sprite:"ph-pug"},
+    dachshund:{label:"Такса",sprite:"ph-dachshund"},
+    collar:{label:"Ошейник",sprite:"ph-collar"},
+    bone:{label:"Кость",sprite:"ph-bone"},
+    A:{label:"A",sprite:"ph-letter-a"},
+    K:{label:"K",sprite:"ph-letter-k"},
+    Q:{label:"Q",sprite:"ph-letter-q"},
+    J:{label:"J",sprite:"ph-letter-j"},
+    T:{label:"10",sprite:"ph-letter-10"},
+    wild:{label:"WILD",sprite:"ph-wild"},
+    scatter:{label:"BONUS",sprite:"ph-scatter"}
+  };
+  const dogHouseFakeSymbols=["rottie","shih","pug","dachshund","collar","bone","A","K","Q","J","T"];
+
+  async function dogHouseRequest(endpoint, method, body) {
+    if (!initData) throw new Error("Открой Mini App через Telegram, чтобы играть.");
+    const response=await fetch(endpoint,{
+      method:method||"GET",
+      headers:{
+        "X-Telegram-Init-Data":initData,
+        ...(body?{"Content-Type":"application/json"}:{})
+      },
+      body:body?JSON.stringify(body):undefined,
+      cache:"no-store"
+    });
+    const data=await response.json().catch(()=>({}));
+    if (!response.ok) throw new Error(data.error||"Не удалось связаться с игровым сервером.");
+    return data;
+  }
+
+  function dogHouseSetText(id,value) {
+    const node=document.getElementById(id);
+    if(node)node.textContent=value;
+  }
+
+  function dogHouseRenderGrid(grid,wins,spinning) {
+    const root=document.getElementById("doghouse-grid");
+    if(!root||!Array.isArray(grid))return;
+    root.replaceChildren();
+    const winningPositions=new Set();
+    (wins||[]).forEach((win)=>(win.positions||[]).forEach((pos)=>winningPositions.add(pos.reel+":"+pos.row)));
+    const stickyPositions=new Set((dogHouseData&&dogHouseData.session&&dogHouseData.session.stickyWilds||[]).map((pos)=>pos.reel+":"+pos.row));
+    for(let row=0;row<3;row++){
+      for(let reel=0;reel<5;reel++){
+        const cellData=grid[reel]&&grid[reel][row]?grid[reel][row]:{symbol:"Q",multiplier:0};
+        const id=cellData.symbol||"Q";
+        const meta=dogHouseSymbolMeta[id]||dogHouseSymbolMeta.Q;
+        const cell=document.createElement("div");
+        cell.className="doghouse-cell sym-"+id+(spinning?" is-spinning":"");
+        if(winningPositions.has(reel+":"+row))cell.classList.add("is-winning");
+        if(stickyPositions.has(reel+":"+row))cell.classList.add("is-sticky");
+        cell.style.setProperty("--reel-delay",(reel*92)+"ms");
+        const art=document.createElementNS("http://www.w3.org/2000/svg","svg");
+        art.setAttribute("viewBox","0 0 100 100");
+        art.setAttribute("aria-hidden","true");
+        const use=document.createElementNS("http://www.w3.org/2000/svg","use");
+        use.setAttribute("href","./assets/pawhouse-symbols.svg#"+meta.sprite);
+        art.appendChild(use);
+        cell.appendChild(art);
+        if(id==="wild"){
+          const tag=document.createElement("span");
+          tag.className="doghouse-symbol-tag";
+          tag.textContent="×"+(Number(cellData.multiplier)||2);
+          cell.appendChild(tag);
+        }else if(id==="scatter"){
+          const tag=document.createElement("span");
+          tag.className="doghouse-symbol-tag doghouse-symbol-tag--scatter";
+          tag.textContent="BONUS";
+          cell.appendChild(tag);
+        }
+        root.appendChild(cell);
+      }
+    }
+  }
+
+  function dogHouseRenderState(data) {
+    dogHouseData=data||dogHouseData;
+    if(!dogHouseData)return;
+    const balance=Number(dogHouseData.balance)||0;
+    dogHouseSetText("doghouse-balance",formatNumber(balance));
+    if(document.getElementById("main-balance"))document.getElementById("main-balance").textContent=formatNumber(balance);
+    const session=dogHouseData.session||null;
+    const freeCount=session?Number(session.freeSpins)||0:0;
+    const freeState=document.getElementById("doghouse-free-state");
+    if(freeState)freeState.hidden=freeCount<=0;
+    dogHouseSetText("doghouse-free-count",String(freeCount));
+    dogHouseSetText("doghouse-sticky-count",String(session&&session.stickyWilds?session.stickyWilds.length:0));
+    const input=document.getElementById("doghouse-line-bet");
+    if(input){
+      if(session&&session.lineBet)input.value=String(session.lineBet);
+      else if(!dogHouseBusy)input.value=String(dogHouseLineBet||1);
+      input.disabled=Boolean(session)||dogHouseBusy;
+      dogHouseLineBet=Math.max(1,Number(input.value)||1);
+    }
+    const total=dogHouseLineBet*20;
+    dogHouseSetText("doghouse-total-bet",formatNumber(total)+" монет");
+    const spin=document.getElementById("doghouse-spin");
+    if(spin){
+      spin.disabled=dogHouseBusy||(!session&&balance<total);
+      const label=spin.querySelector("b");
+      const small=spin.querySelector("small");
+      if(label)label.textContent=session?"БЕСПЛАТНЫЙ СПИН":"КРУТИТЬ";
+      if(small)small.textContent=session?(freeCount+" ОСТАЛОСЬ"):"20 ЛИНИЙ";
+      spin.classList.toggle("is-free-spin",Boolean(session));
+    }
+  }
+
+  function dogHouseRenderBonus(data) {
+    const modal=document.getElementById("doghouse-bonus-modal");
+    const grid=document.getElementById("doghouse-bonus-grid");
+    if(!modal||!grid||!Array.isArray(data.bonusCells))return;
+    grid.replaceChildren();
+    data.bonusCells.forEach((value,index)=>{
+      const tile=document.createElement("div");
+      tile.className="doghouse-bonus-tile";
+      tile.style.setProperty("--tile-delay",(index*55)+"ms");
+      tile.textContent=String(value);
+      grid.appendChild(tile);
+    });
+    dogHouseSetText("doghouse-bonus-total",data.freeSpinsAwarded+" бесплатных вращений");
+    modal.hidden=false;
+  }
+
+  function dogHouseShowResult(data) {
+    const win=Number(data.payout)||0;
+    const lineWin=Number(data.linePayout)||0;
+    const bonusWin=Number(data.bonusWin)||0;
+    dogHouseSetText("doghouse-win-value",formatNumber(win)+" монет");
+    let detail=win>0?"Выигрыш по линиям: "+formatNumber(lineWin):"В этот раз без выигрыша";
+    if(bonusWin>0)detail+=" • бонус Scatter "+formatNumber(bonusWin);
+    if(data.isFreeSpin)detail="Бесплатное вращение • "+detail;
+    dogHouseSetText("doghouse-win-detail",detail);
+    const bar=document.getElementById("doghouse-winbar");
+    if(bar)bar.classList.toggle("has-win",win>0);
+    if(data.bonusCells)dogHouseRenderBonus(data);
+    if(data.bonusComplete)showToast("Бонус завершён! Итог начислен на баланс.");
+  }
+
+  async function dogHouseLoadState() {
+    try{
+      const data=await dogHouseRequest("/api/doghouse/state","GET");
+      dogHouseRenderState(data);
+      if(Array.isArray(data.history)&&data.history.length){
+        const last=data.history[0];
+        dogHouseSetText("doghouse-win-detail",last.isFreeSpin?"Последнее действие: бесплатное вращение":"Последний раунд загружен");
+      }
+    }catch(error){showToast(error.message);}
+  }
+
+  async function openDogHouse() {
+    document.body.classList.remove("wheel-screen-active");
+    document.body.classList.add("doghouse-screen-active");
+    showView("Слоты");
+    const root=document.getElementById("doghouse-grid");
+    if(root&&!root.children.length){
+      const initial=Array.from({length:5},()=>Array.from({length:3},()=>({symbol:"Q",multiplier:0})));
+      dogHouseRenderGrid(initial,[],false);
+    }
+    window.scrollTo({top:0,behavior:"instant"});
+    await dogHouseLoadState();
+  }
+
+  function dogHouseRandomPreviewGrid() {
+    return Array.from({length:5},()=>Array.from({length:3},()=>({
+      symbol:dogHouseFakeSymbols[Math.floor(Math.random()*dogHouseFakeSymbols.length)],multiplier:0
+    })));
+  }
+
+  function dogHouseAnimateToResult(data) {
+    return new Promise((resolve)=>{
+      const root=document.getElementById("doghouse-grid");
+      if(!root){resolve();return;}
+      root.classList.add("is-spinning");
+      let ticks=0;
+      dogHouseAnimationTimer=window.setInterval(()=>{
+        dogHouseRenderGrid(dogHouseRandomPreviewGrid(),[],true);
+        ticks++;
+        if(ticks>=12){
+          window.clearInterval(dogHouseAnimationTimer);
+          dogHouseAnimationTimer=null;
+          dogHouseRenderGrid(data.grid,data.wins,false);
+          root.classList.remove("is-spinning");
+          window.setTimeout(resolve,760);
+        }
+      },58);
+    });
+  }
+
+  async function dogHouseSpin() {
+    if(dogHouseBusy)return;
+    const input=document.getElementById("doghouse-line-bet");
+    const currentSession=dogHouseData&&dogHouseData.session;
+    const lineBet=currentSession?Number(currentSession.lineBet):Math.max(1,Math.min(10000,Math.floor(Number(input&&input.value)||1)));
+    if(!currentSession&&(!Number.isSafeInteger(lineBet)||lineBet<1||lineBet>10000)){
+      showToast("Укажи ставку от 1 до 10 000 монет за линию.");return;
+    }
+    dogHouseLineBet=lineBet;
+    dogHouseBusy=true;
+    dogHouseRenderState(dogHouseData);
+    dogHouseSetText("doghouse-win-value","…");
+    dogHouseSetText("doghouse-win-detail","Барабаны вращаются");
+    const spinButton=document.getElementById("doghouse-spin");
+    if(spinButton)spinButton.disabled=true;
+    try{
+      const request=dogHouseRequest("/api/doghouse/spin","POST",{lineBet});
+      const data=await request;
+      await dogHouseAnimateToResult(data);
+      dogHouseData={...dogHouseData,balance:data.balance,session:data.session,history:data.history};
+      dogHouseRenderState(dogHouseData);
+      dogHouseShowResult(data);
+      if(currentProfile){
+        currentProfile.balance=data.balance;
+        setText("profile-balance",formatNumber(data.balance));
+        apiGet("/api/me").then((profileData)=>renderProfile(profileData.user)).catch(()=>{});
+      }
+      const root=document.getElementById("doghouse-grid");
+      if(root)root.querySelectorAll(".doghouse-cell.is-winning").forEach((cell)=>cell.classList.add("is-win-pulse"));
+    }catch(error){
+      if(dogHouseAnimationTimer){window.clearInterval(dogHouseAnimationTimer);dogHouseAnimationTimer=null;}
+      showToast(error.message);
+      await dogHouseLoadState();
+    }finally{
+      dogHouseBusy=false;
+      dogHouseRenderState(dogHouseData);
+    }
+  }
+
+  document.getElementById("doghouse-back")?.addEventListener("click",()=>{
+    document.body.classList.remove("doghouse-screen-active");
+    showView("Главная");
+  });
+  document.getElementById("doghouse-spin")?.addEventListener("click",dogHouseSpin);
+  document.getElementById("doghouse-bet-minus")?.addEventListener("click",()=>{
+    if(dogHouseBusy||!document.getElementById("doghouse-line-bet"))return;
+    const input=document.getElementById("doghouse-line-bet");
+    input.value=String(Math.max(1,(Number(input.value)||1)-1));
+    dogHouseLineBet=Number(input.value);
+    dogHouseRenderState(dogHouseData);
+  });
+  document.getElementById("doghouse-bet-plus")?.addEventListener("click",()=>{
+    if(dogHouseBusy||!document.getElementById("doghouse-line-bet"))return;
+    const input=document.getElementById("doghouse-line-bet");
+    input.value=String(Math.min(10000,(Number(input.value)||1)+1));
+    dogHouseLineBet=Number(input.value);
+    dogHouseRenderState(dogHouseData);
+  });
+  document.getElementById("doghouse-line-bet")?.addEventListener("change",()=>{
+    const input=document.getElementById("doghouse-line-bet");
+    if(!input)return;
+    dogHouseLineBet=Math.max(1,Math.min(10000,Math.floor(Number(input.value)||1)));
+    input.value=String(dogHouseLineBet);
+    dogHouseRenderState(dogHouseData);
+  });
+  document.getElementById("doghouse-paytable-toggle")?.addEventListener("click",()=>{
+    const panel=document.getElementById("doghouse-paytable");
+    const button=document.getElementById("doghouse-paytable-toggle");
+    if(!panel||!button)return;
+    panel.hidden=!panel.hidden;
+    button.setAttribute("aria-expanded",String(!panel.hidden));
+    button.querySelector("span").textContent=panel.hidden?"⌄":"⌃";
+  });
+  document.getElementById("doghouse-bonus-continue")?.addEventListener("click",()=>{
+    const modal=document.getElementById("doghouse-bonus-modal");
+    if(modal)modal.hidden=true;
+    showToast("Бонус активен! Бесплатные вращения готовы.");
+  });
 
   // Roulette client: the server decides every outcome and settles virtual coins.
   const wheelOrder = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
