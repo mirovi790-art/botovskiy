@@ -777,7 +777,7 @@ async function spinDogHouse(telegramUser, requestedLineBet) {
     }
     if (maxWinReached) {
       user.dogHouseRound=null;
-      bonusComplete=true;
+      bonusComplete=isFreeSpin || freeSpinsAwarded>0;
       freeSpinsRemaining=0;
     } else if (isFreeSpin && session.freeSpins===0) {
       user.dogHouseRound=null;
@@ -802,8 +802,8 @@ async function spinDogHouse(telegramUser, requestedLineBet) {
     const result={
       grid:outcome.grid,
       wins:evaluated.wins,
-      linePayout:evaluated.linePayout,
-      bonusWin,
+      linePayout:Math.min(evaluated.linePayout,payout),
+      bonusWin:Math.max(0,payout-Math.min(evaluated.linePayout,payout)),
       payout,
       lineBet,
       totalBet,
