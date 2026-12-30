@@ -291,6 +291,7 @@
         art.setAttribute("aria-hidden","true");
         const use=document.createElementNS("http://www.w3.org/2000/svg","use");
         use.setAttribute("href","./assets/pawhouse-symbols.svg#"+meta.sprite);
+        use.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href","./assets/pawhouse-symbols.svg#"+meta.sprite);
         art.appendChild(use);
         cell.appendChild(art);
         if(id==="wild"){
