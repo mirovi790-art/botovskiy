@@ -3293,7 +3293,7 @@ body.doghouse-screen-active .page-view--slots[hidden] { display:none!important; 
 .doghouse-feature-icon { color:#ffdc84;font-size:11px; }
 .doghouse-wallet { display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 2px;color:#ffe8ce; }
 .doghouse-wallet>div { display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800; }
-.doghouse-wallet>div:first-child strong { display:none; }
+.doghouse-wallet>div:first-child strong { display:flex;align-items:center;gap:6px;color:#ffe8b6;font-size:13px;font-weight:1000; }
 .doghouse-wallet>div:last-child { margin-left:auto;color:#e1c0ae;font-size:10px; }
 .doghouse-wallet>div:last-child strong { color:#fff1dc;font-size:11px; }
 .doghouse-wallet>div:first-child { font-size:14px; }
@@ -3402,3 +3402,6 @@ body.doghouse-screen-active .page-view--slots[hidden] { display:none!important; 
 @media(prefers-reduced-motion:reduce) {
   .doghouse-cell,.doghouse-bonus-tile,.doghouse-bonus-dialog { animation:none!important; }
 }
+
+.doghouse-wallet>div:first-child { display:flex;align-items:center;gap:10px; }
+.doghouse-wallet>div:first-child strong { display:flex; }
