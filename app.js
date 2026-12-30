@@ -687,7 +687,8 @@ function doghousePublicSession(user) {
     freeSpins:session.freeSpins,
     lineBet:session.lineBet,
     stickyWilds:session.stickyWilds||[],
-    totalWin:session.totalWin||0
+    totalWin:session.totalWin||0,
+    lastGrid:session.lastGrid||null
   } : null;
 }
 
