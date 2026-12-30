@@ -571,6 +571,234 @@ async function joinSharedWheel(telegramUser, mode, bets) {
   return operation;
 }
 
+
+/* Paw House — original Hollow Caz slot engine.
+   5x3 grid, 20 fixed paylines, multiplier wilds and sticky free spins. */
+const DOGHOUSE_SYMBOLS = {
+  rottie: { label: "Ротвейлер", pay: {3:50,4:150,5:750}, weight: 2 },
+  shih: { label: "Ши-тцу", pay: {3:35,4:100,5:500}, weight: 3 },
+  pug: { label: "Мопс", pay: {3:25,4:60,5:300}, weight: 4 },
+  dachshund: { label: "Такса", pay: {3:20,4:40,5:200}, weight: 5 },
+  collar: { label: "Ошейник", pay: {3:12,4:25,5:150}, weight: 7 },
+  bone: { label: "Кость", pay: {3:8,4:20,5:100}, weight: 8 },
+  A: { label: "A", pay: {3:5,4:10,5:50}, weight: 9 },
+  K: { label: "K", pay: {3:5,4:10,5:50}, weight: 9 },
+  Q: { label: "Q", pay: {3:2,4:5,5:25}, weight: 10 },
+  J: { label: "J", pay: {3:2,4:5,5:25}, weight: 10 },
+  T: { label: "10", pay: {3:2,4:5,5:25}, weight: 10 }
+};
+const DOGHOUSE_LINES = [
+  [1,1,1,1,1], [0,0,0,0,0], [2,2,2,2,2],
+  [0,1,2,1,0], [2,1,0,1,2],
+  [0,0,1,2,2], [2,2,1,0,0],
+  [1,0,0,0,1], [1,2,2,2,1],
+  [0,1,0,1,0], [2,1,2,1,2],
+  [1,0,1,2,1], [1,2,1,0,1],
+  [0,0,1,0,0], [2,2,1,2,2],
+  [0,1,1,1,0], [2,1,1,1,2],
+  [0,1,2,2,1], [2,1,0,0,1],
+  [1,0,1,0,1]
+];
+const DOGHOUSE_SCATTER_REELS = new Set([0,2,4]);
+const DOGHOUSE_WILD_REELS = new Set([1,2,3]);
+
+function doghouseWeightedSymbol(reel) {
+  const entries = Object.entries(DOGHOUSE_SYMBOLS).map(([id, data]) => [id, data.weight]);
+  if (DOGHOUSE_WILD_REELS.has(reel)) entries.push(["wild", 3]);
+  if (DOGHOUSE_SCATTER_REELS.has(reel)) entries.push(["scatter", 2]);
+  const total = entries.reduce((sum, entry) => sum + entry[1], 0);
+  let roll = crypto.randomInt(total);
+  for (const [id, weight] of entries) {
+    roll -= weight;
+    if (roll < 0) return id;
+  }
+  return "Q";
+}
+
+function doghouseMakeBonusCells() {
+  const cells = Array.from({length:9}, () => crypto.randomInt(1,4));
+  return { cells, spins: cells.reduce((sum, value) => sum + value, 0) };
+}
+
+function doghouseSpinGrid(isFreeSpin, stickyWilds) {
+  const stickyMap = new Map((stickyWilds || []).map((item) => [item.reel + ":" + item.row, item.multiplier]));
+  const grid = Array.from({length:5}, () => Array(3));
+  const reelWildMultipliers = Array(5).fill(null);
+  for (let reel=0; reel<5; reel++) {
+    for (let row=0; row<3; row++) {
+      const key = reel + ":" + row;
+      if (isFreeSpin && stickyMap.has(key)) {
+        const multiplier = stickyMap.get(key);
+        grid[reel][row] = { symbol:"wild", multiplier };
+        reelWildMultipliers[reel] = multiplier;
+        continue;
+      }
+      let symbol = doghouseWeightedSymbol(reel);
+      if (isFreeSpin && symbol === "scatter") symbol = "Q";
+      if (symbol === "wild") {
+        if (reelWildMultipliers[reel] === null) reelWildMultipliers[reel] = crypto.randomInt(2,4);
+        grid[reel][row] = { symbol, multiplier:reelWildMultipliers[reel] };
+      } else {
+        grid[reel][row] = { symbol, multiplier:0 };
+      }
+    }
+  }
+  const nextSticky = [];
+  if (isFreeSpin) {
+    for (let reel=0; reel<5; reel++) for (let row=0; row<3; row++) {
+      const cell=grid[reel][row];
+      if (cell.symbol==="wild") nextSticky.push({reel,row,multiplier:cell.multiplier});
+    }
+  }
+  return {grid,stickyWilds:nextSticky};
+}
+
+function doghouseEvaluate(grid, lineBet) {
+  const wins=[];
+  let linePayout=0;
+  for (let lineIndex=0; lineIndex<DOGHOUSE_LINES.length; lineIndex++) {
+    const rows=DOGHOUSE_LINES[lineIndex];
+    const first=grid[0][rows[0]].symbol;
+    if (!DOGHOUSE_SYMBOLS[first]) continue;
+    const matched=[];
+    let count=0;
+    for (let reel=0; reel<5; reel++) {
+      const cell=grid[reel][rows[reel]];
+      if (cell.symbol===first || cell.symbol==="wild") {
+        matched.push({reel,row:rows[reel],symbol:cell.symbol,multiplier:cell.multiplier||0});
+        count++;
+      } else break;
+    }
+    if (count<3) continue;
+    const base= DOGHOUSE_SYMBOLS[first].pay[count];
+    if (!base) continue;
+    const wilds=matched.filter((cell)=>cell.symbol==="wild");
+    const wildMultiplier=wilds.length ? wilds.reduce((sum,cell)=>sum+cell.multiplier,0) : 1;
+    const payout=lineBet*base*wildMultiplier;
+    linePayout+=payout;
+    wins.push({line:lineIndex+1,symbol:first,count,payout,wildMultiplier,positions:matched.map(({reel,row})=>({reel,row}))});
+  }
+  return {wins,linePayout};
+}
+
+function doghousePublicSession(user) {
+  const session=user.dogHouseRound||null;
+  return session&&session.freeSpins>0 ? {
+    freeSpins:session.freeSpins,
+    lineBet:session.lineBet,
+    stickyWilds:session.stickyWilds||[],
+    totalWin:session.totalWin||0
+  } : null;
+}
+
+async function getDogHouseState(telegramUser) {
+  const operation=userDatabaseQueue.then(async()=>{
+    const db=await readUsersDatabase();
+    const user=db.users[telegramUser.id];
+    if (!user) throw new Error("USER_NOT_FOUND");
+    return {
+      balance:Number(user.balance)||0,
+      session:doghousePublicSession(user),
+      history:Array.isArray(user.dogHouseHistory)?user.dogHouseHistory.slice(0,8):[]
+    };
+  });
+  userDatabaseQueue=operation.catch((error)=>console.error("Dog House state:",error.message));
+  return operation;
+}
+
+async function spinDogHouse(telegramUser, requestedLineBet) {
+  const operation=userDatabaseQueue.then(async()=>{
+    const db=await readUsersDatabase();
+    const user=db.users[telegramUser.id];
+    if (!user) throw new Error("USER_NOT_FOUND");
+    let session=user.dogHouseRound||null;
+    const isFreeSpin=Boolean(session&&session.freeSpins>0);
+    const lineBet=isFreeSpin?Number(session.lineBet):Number(requestedLineBet);
+    if (!Number.isSafeInteger(lineBet)||lineBet<1||lineBet>10000) throw new Error("INVALID_BET");
+    const totalBet=isFreeSpin?0:lineBet*20;
+    if (!isFreeSpin&&Number(user.balance||0)<totalBet) throw new Error("NOT_ENOUGH_BALANCE");
+
+    if (!isFreeSpin) user.balance=(Number(user.balance)||0)-totalBet;
+    const previousSticky=isFreeSpin?(session.stickyWilds||[]):[];
+    const outcome=doghouseSpinGrid(isFreeSpin,previousSticky);
+    const evaluated=doghouseEvaluate(outcome.grid,lineBet);
+    const scatterCount=isFreeSpin?0:outcome.grid.reduce((sum,reel,index)=>{
+      return sum+(DOGHOUSE_SCATTER_REELS.has(index)?reel.filter((cell)=>cell.symbol==="scatter").length:0);
+    },0);
+    let payout=evaluated.linePayout;
+    let bonusCells=null;
+    let freeSpinsAwarded=0;
+    let freeSpinsRemaining=0;
+    let bonusWin=0;
+    let bonusComplete=false;
+    if (!isFreeSpin&&scatterCount>=3) {
+      bonusWin=totalBet*5;
+      payout+=bonusWin;
+      const bonus=doghouseMakeBonusCells();
+      bonusCells=bonus.cells;
+      freeSpinsAwarded=bonus.spins;
+      freeSpinsRemaining=bonus.spins;
+      user.dogHouseRound={freeSpins:bonus.spins,lineBet,stickyWilds:[],totalWin:0,startedAt:Date.now()};
+    } else if (isFreeSpin) {
+      session.freeSpins=Math.max(0,session.freeSpins-1);
+      session.stickyWilds=outcome.stickyWilds;
+      session.totalWin=(Number(session.totalWin)||0)+payout;
+      freeSpinsRemaining=session.freeSpins;
+      if (session.freeSpins===0) {
+        bonusComplete=true;
+        user.dogHouseRound=null;
+      } else {
+        user.dogHouseRound=session;
+      }
+    } else {
+      user.dogHouseRound=null;
+    }
+
+    user.balance=(Number(user.balance)||0)+payout;
+    user.gamesPlayed=(Number(user.gamesPlayed)||0)+1;
+    user.totalWon=(Number(user.totalWon)||0)+payout;
+    user.totalLost=(Number(user.totalLost)||0)+(isFreeSpin?0:Math.max(0,totalBet-payout));
+    user.biggestWin=Math.max(Number(user.biggestWin)||0,payout);
+    const stakeReference=isFreeSpin?lineBet*20:totalBet;
+    if (stakeReference>0) user.maxMultiplier=Math.max(Number(user.maxMultiplier)||0,payout/stakeReference);
+    user.maxBalance=Math.max(Number(user.maxBalance)||0,Number(user.balance)||0);
+    user.updatedAt=new Date().toISOString();
+
+    const scatterPositions=[];
+    for (let reel=0;reel<5;reel++) for (let row=0;row<3;row++) {
+      if (outcome.grid[reel][row].symbol==="scatter") scatterPositions.push({reel,row});
+    }
+    const result={
+      grid:outcome.grid,
+      wins:evaluated.wins,
+      linePayout:evaluated.linePayout,
+      bonusWin,
+      payout,
+      lineBet,
+      totalBet,
+      isFreeSpin,
+      scatterCount,
+      scatterPositions,
+      bonusCells,
+      freeSpinsAwarded,
+      freeSpinsRemaining,
+      bonusComplete,
+      stickyWilds:isFreeSpin?outcome.stickyWilds:(user.dogHouseRound?.stickyWilds||[]),
+      session:doghousePublicSession(user),
+      balance:Number(user.balance)||0,
+      spinNumber:(Number(user.dogHouseSpins)||0)+1
+    };
+    user.dogHouseSpins=result.spinNumber;
+    const history=Array.isArray(user.dogHouseHistory)?user.dogHouseHistory:[];
+    history.unshift({payout,totalBet,lineBet,isFreeSpin,scatterCount,createdAt:new Date().toISOString()});
+    user.dogHouseHistory=history.slice(0,20);
+    await writeUsersDatabase(db);
+    return { ...result, history:user.dogHouseHistory.slice(0,8) };
+  });
+  userDatabaseQueue=operation.catch((error)=>console.error("Dog House spin:",error.message));
+  return operation;
+}
+
 const server = http.createServer(async (request, response) => {
   const requestUrl = new URL(request.url || "/", "http://localhost");
   const pathname = requestUrl.pathname;
@@ -583,6 +811,27 @@ const server = http.createServer(async (request, response) => {
     return;
   }
 
+
+  if (pathname === "/api/doghouse/state" || pathname === "/api/doghouse/spin") {
+    const telegramUser=verifyTelegramInitData(request.headers["x-telegram-init-data"]);
+    if (!telegramUser) { sendJson(response,401,{error:"Открой приложение через Telegram, чтобы играть."}); return; }
+    try {
+      await getOrCreateUser(telegramUser);
+      if (pathname==="/api/doghouse/state"&&request.method==="GET") {
+        sendJson(response,200,await getDogHouseState(telegramUser)); return;
+      }
+      if (pathname==="/api/doghouse/spin"&&request.method==="POST") {
+        const body=JSON.parse(await readRequestBody(request,4000)||"{}");
+        const result=await spinDogHouse(telegramUser,body.lineBet);
+        sendJson(response,200,result); return;
+      }
+      sendJson(response,405,{error:"Method Not Allowed"}); return;
+    } catch(error) {
+      const messages={USER_NOT_FOUND:"Профиль не найден. Перезапусти приложение.",INVALID_BET:"Ставка должна быть целым числом от 1 до 10 000 монет за линию.",NOT_ENOUGH_BALANCE:"Недостаточно монет для ставки на 20 линий."};
+      const status=error.message==="USER_NOT_FOUND"?404:400;
+      sendJson(response,status,{error:messages[error.message]||"Не удалось выполнить вращение. Попробуй ещё раз."}); return;
+    }
+  }
 
   if (pathname === "/api/wheel/shared" || pathname === "/api/wheel/join") {
     const telegramUser=verifyTelegramInitData(request.headers["x-telegram-init-data"]);
