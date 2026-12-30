@@ -699,6 +699,7 @@ async function getDogHouseState(telegramUser) {
     return {
       balance:Number(user.balance)||0,
       session:doghousePublicSession(user),
+      grid:user.dogHouseLastGrid||null,
       history:Array.isArray(user.dogHouseHistory)?user.dogHouseHistory.slice(0,8):[]
     };
   });
@@ -722,26 +723,28 @@ async function spinDogHouse(telegramUser, requestedLineBet) {
     const previousSticky=isFreeSpin?(session.stickyWilds||[]):[];
     const outcome=doghouseSpinGrid(isFreeSpin,previousSticky);
     const evaluated=doghouseEvaluate(outcome.grid,lineBet);
-    const scatterCount=isFreeSpin?0:outcome.grid.reduce((sum,reel,index)=>{
-      return sum+(DOGHOUSE_SCATTER_REELS.has(index)?reel.filter((cell)=>cell.symbol==="scatter").length:0);
-    },0);
+    const scatterReelsHit=isFreeSpin?[]:[0,2,4].filter((reelIndex)=>
+      outcome.grid[reelIndex].some((cell)=>cell.symbol==="scatter")
+    );
+    const scatterCount=isFreeSpin?0:scatterReelsHit.length;
     let payout=evaluated.linePayout;
     let bonusCells=null;
     let freeSpinsAwarded=0;
     let freeSpinsRemaining=0;
     let bonusWin=0;
     let bonusComplete=false;
-    if (!isFreeSpin&&scatterCount>=3) {
+    if (!isFreeSpin&&scatterReelsHit.length===3) {
       bonusWin=totalBet*5;
       payout+=bonusWin;
       const bonus=doghouseMakeBonusCells();
       bonusCells=bonus.cells;
       freeSpinsAwarded=bonus.spins;
       freeSpinsRemaining=bonus.spins;
-      user.dogHouseRound={freeSpins:bonus.spins,lineBet,stickyWilds:[],totalWin:0,startedAt:Date.now()};
+      user.dogHouseRound={freeSpins:bonus.spins,lineBet,stickyWilds:[],totalWin:0,lastGrid:outcome.grid,startedAt:Date.now()};
     } else if (isFreeSpin) {
       session.freeSpins=Math.max(0,session.freeSpins-1);
       session.stickyWilds=outcome.stickyWilds;
+      session.lastGrid=outcome.grid;
       session.totalWin=(Number(session.totalWin)||0)+payout;
       freeSpinsRemaining=session.freeSpins;
       if (session.freeSpins===0) {
@@ -754,6 +757,7 @@ async function spinDogHouse(telegramUser, requestedLineBet) {
       user.dogHouseRound=null;
     }
 
+    user.dogHouseLastGrid=outcome.grid;
     user.balance=(Number(user.balance)||0)+payout;
     user.gamesPlayed=(Number(user.gamesPlayed)||0)+1;
     user.totalWon=(Number(user.totalWon)||0)+payout;
